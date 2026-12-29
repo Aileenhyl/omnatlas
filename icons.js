@@ -1,0 +1,27 @@
+const paths={
+home:'<path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/>',
+search:'<circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/>',
+save:'<path d="M5 4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v17l-7-4.6L5 21Z"/>',
+compass:'<circle cx="12" cy="12" r="9.5"/><path d="M16.7 7.3 13.6 13.6 7.3 16.7l3.1-6.3Z"/>',
+book:'<path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/>',
+compare:'<rect x="3" y="5" width="7" height="15" rx="1.4"/><rect x="14" y="4" width="7" height="15" rx="1.4"/>',
+stars:'<path d="M10 3q1 8 8 10-7 1-8 9-1-8-8-9 7-2 8-10ZM19 2v6m-3-3h6"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/>',
+list:'<path d="M8.5 5H21M8.5 12H21M8.5 19H21M3 5h.8M3 12h.8M3 19h.8" stroke-width="2.2"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+close:'<path d="M6 6l12 12M6 18 18 6"/>',prev:'<path d="m15 5-7 7 7 7"/>',next:'<path d="m9 5 7 7-7 7"/>',plus:'<path d="M12 4v16M4 12H20"/>',check:'<path d="m4 12 5 5L20 6"/>',
+expand:'<path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/>',
+globe:'<circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4" ry="9.2"/><path d="M3 12h18"/>',
+info:'<circle cx="12" cy="12" r="9.2"/><path d="M12 11v6m0-10v.8"/>',
+random:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7.5 7.5h.1m8.9 9h.1M12 12h.1" stroke-width="3"/>',
+link:'<path d="M9 15l6-6m-5 0 3-3a4.3 4.3 0 0 1 6 6l-3 3m-2 0-3 3a4.3 4.3 0 0 1-6-6l3-3"/>',
+orbit:'<circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="12" ry="3.5" transform="rotate(-32 12 12)"/>',
+paw:'<ellipse cx="5" cy="10" rx="2" ry="2.7" transform="rotate(-25 5 10)"/><ellipse cx="19" cy="10" rx="2" ry="2.7" transform="rotate(25 19 10)"/><ellipse cx="9" cy="5.7" rx="2" ry="2.7"/><ellipse cx="15" cy="5.7" rx="2" ry="2.7"/><path d="M5 18c0-2 4-7 7-7s7 5 7 7c0 5-5 2-7 2s-7 3-7-2Z"/>',
+leaf:'<path d="M5 18C0 5 13 7 20 3c1 12-3 18-13 16M3 22 15 10"/>',
+fungi:'<path d="M4 14c-5-2 1-11 8-11s13 9 8 11H4Zm6 0-1 6q3 2 6 0l-1-6m-3-7h.3M7 10h.3m8-1h.3"/>',
+gem:'<path d="m3 9 4-5h10l4 5-9 12ZM3 9h18m-9 12L8 9l4-5 4 5-4 12"/>',
+fossil:'<path d="M14 21C2 23-2 7 9 3c10-4 18 10 8 15-7 4-14-5-8-9s10 5 4 5q-2 0-2-2M11 3l1 4M4 7l4 3M3 14l4-1m-1 6 3-3M17 4l-2 4m6 3-4 1"/>',
+mount:'<path d="m2 20 8-15 5 9 3-5 5 11H2Zm5-9 3 2 3-2"/>',
+atom:'<circle cx="12" cy="12" r="1"/><ellipse cx="12" cy="12" rx="11" ry="4"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(120 12 12)"/>'
+};
+const I=(k,size=20)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[k]+'</svg>';
