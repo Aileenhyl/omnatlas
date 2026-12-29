@@ -77,3 +77,13 @@
 }
 @media(max-width:370px){.g19halls a{font-size:11px}.g19filters{gap:4px}.g19new{font-size:11px}.g19filters select{font-size:11px;padding-left:5px;padding-right:13px}.g19nav a svg{display:none}.g19pic{aspect-ratio:1.3}}
 @media(max-height:510px) and (orientation:landscape){#zoom:has(.g19nav) .g14-inner img{max-height:40dvh}.g19nav,.g19nav button,.g19nav a{height:29px;padding-top:0}}
+/* 古生物的图版、图解与复原插画保留全幅，浅底衬出透明线稿。 */
+.g19tile.h5 .g19pic img,.visual.h5.haspic>img{object-fit:contain}
+.g19tile.h5 .g19pic:hover img,.tile:hover .visual.h5.haspic>img{transform:none}
+img[data-img]:is([alt*="复原插画"],[alt*="结构图解"],[alt*="骨骼与复原示意图"]){background:#fff}
+.g19tile.h5 .g19pic:has(>span) img{padding:7px 7px 23px}
+.g19tile.h5 .g19pic>span{left:6px;bottom:4px;font-size:10px;padding:1px 6px}
+@media(max-width:560px){.g19tile.h5 .g19pic:has(>span) img{padding:5px 4px 20px}.g19tile.h5 .g19pic>span{font-size:9px;bottom:3px;left:4px}}
+.g19tile.h5:has(.g19pic>span)>.bookmark{top:2px;right:2px;width:28px;height:28px}
+.g19tile.h5:has(.g19pic>span)>.bookmark svg{width:16px;height:16px}
+@media(max-width:560px){.g19tile.h5 .g19pic:has(>span) img{padding-top:19px}}
