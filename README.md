@@ -2,7 +2,34 @@
 
 **[打开万象志](https://aileenhyl.github.io/omnatlas/)**
 
-V1.7「微观世界」收录 **101,424 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+V1.9「自然影像」收录 **105,546 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+
+## V1.9 · 自然影像
+
+首页「探索图鉴」旁可打开[影像图库](https://aileenhyl.github.io/omnatlas/#gallery)。可[只看新增](https://aileenhyl.github.io/omnatlas/#gallery?fresh=1)，按分馆、类型和许可组合筛选，也能按名称、学名、编号和署名检索。点图片打开大图，点名称进入图鉴。可用左右方向键或翻图按钮连续查看。手机双指缩放，电脑滚轮缩放。
+
+八馆的配图记录由 31,912 条增至 **69,573 条**，占当前名录的 65.9%。按图鉴条目统计，每条只计一幅主图。新增的 37,661 条中有 **21,654 张来源图片**，另有 **16,007 幅按坐标取景的天区图和区域图**。前者含化石图版、复原图和结构图解，后者需要联网。已有照片的地理条目可另外展开「查看卫星合成图」，不重复计数。原有元素分层图、分子结构和数据示意图也不计入配图数。
+
+| 分馆 | 新增来源图片 | 新增按坐标取景主图 | 现有配图 / 收录 |
+| --- | ---: | ---: | ---: |
+| [宇宙天体](https://aileenhyl.github.io/omnatlas/#gallery?h=0) | 0 | 14,514 | 14,829 / 25,048 |
+| [动物世界](https://aileenhyl.github.io/omnatlas/#gallery?h=1) | 12,145 | 0 | 27,453 / 41,452 |
+| [植物王国](https://aileenhyl.github.io/omnatlas/#gallery?h=2) | 6,605 | 0 | 17,737 / 22,791 |
+| [真菌与微生物](https://aileenhyl.github.io/omnatlas/#gallery?h=3) | 749 | 0 | 3,085 / 5,478 |
+| [矿物与地质](https://aileenhyl.github.io/omnatlas/#gallery?h=4) | 43 | 0 | 2,672 / 6,323 |
+| [古生物](https://aileenhyl.github.io/omnatlas/#gallery?h=5) | 1,018 | 0 | 1,170 / 1,629 |
+| [地球与自然](https://aileenhyl.github.io/omnatlas/#gallery?h=6) | 1,060 | 1,493 | 2,593 / 2,593 |
+| [元素与物质](https://aileenhyl.github.io/omnatlas/#gallery?h=7) | 34 | 0 | 34 / 232 |
+
+### 查证影像与资料
+
+- [配图与许可](https://aileenhyl.github.io/omnatlas/#credits)保留逐图来源和署名。新增来源图片中 17,088 张来自 [iNaturalist](https://registry.opendata.aws/inaturalist-open-data/)，部分观测经 [GBIF 研究级数据](https://doi.org/10.15468/ab3s5x)核对。4,554 张来自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia)，12 张矿物标本来自 [Smithsonian Open Access](https://www.si.edu/openaccess) 的 NMNH Mineral Sciences 馆藏。按许可分为 CC0 5,759 张、CC BY 11,521 张、CC BY-SA 4,354 张以及明确标记公有领域的 20 张。转载前请打开原始页面核对适用的版本、署名及条件。
+- [恐龙导读](https://aileenhyl.github.io/omnatlas/#browse?kind=notes19)新增 104 篇中文解说，各篇链接伦敦自然史博物馆对应的名录页。古生物图片按属匹配，可能只展示属内某一种。新增古生物配图中，[567 幅插画与图解](https://aileenhyl.github.io/omnatlas/#gallery?h=5&type=art&fresh=1)包括推测性复原、骨骼示意和结构图解。标本、装架与翻模按原记录分别标示。
+- [亮星名录](https://aileenhyl.github.io/omnatlas/#browse?kind=stars19)补入 4,122 颗恒星。取自 David Nash 的 [HYG 4.1](https://github.com/astronexus/HYG-Database/tree/main/hyg)，选取视星等不超过 6 且已有名录未收录的 HIP 编号。整理字段、翻译星座名并将秒差距换算为光年，衍生星表继续按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。
+- [天区图](https://aileenhyl.github.io/omnatlas/#gallery?type=sky)由 CDS [HiPS2FITS](https://alasky.cds.unistra.fr/hips-image-services/hips2fits) 按星表坐标取景，为 2MASS 近红外 J、H、Kₛ 三波段合成。天体可能过亮、过暗或超出取景框，画面也可能有其他天体。本站未用宿主星照片替代系外行星。[2MASS](https://www.ipac.caltech.edu/project/2mass) 由马萨诸塞大学和加州理工学院 IPAC 合作开展，NASA 与 NSF 资助。HiPS 制作人 A. Oberto、T. Boch（CDS），[HiPS 数据库](https://alasky.cds.unistra.fr/2MASS/Color/properties) © CNRS/Unistra，DOI 10.26093/cds/aladin/bzc8-nw。[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 适用于数据库。观测产品使用条件见项目说明。
+- [卫星区域图](https://aileenhyl.github.io/omnatlas/#gallery?type=ground)使用 NASA Earth Observatory 的 [Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/)，署名 Reto Stöckli / NASA GSFC。通过 [GIBS](https://nasa-gibs.github.io/gibs-api-docs/) 的 BlueMarble_ShadedRelief_Bathymetry 图层按 Natural Earth 代表点附近取景，带有地形和水深晕渲。图像仅供辨识区域环境，可能只覆盖地貌的一部分。使用条件见 [NASA 影像指引](https://www.nasa.gov/nasa-brand-center/images-and-media/)。
+
+目前还有 **35,973 条**没有主图。缺少可核对的配图时保留原有数据和示意。在线影像由浏览器按需访问来源站，原图授权、地址或可用性可能变化。大图未载入时可重试或打开来源页。
 
 ## V1.7 · 微观世界
 
@@ -16,7 +43,7 @@ V1.7「微观世界」收录 **101,424 条记录**，覆盖八个分馆。可按
 
 ### 本次补图与授权
 
-[本版新增配图](https://aileenhyl.github.io/omnatlas/#browse?kind=images17)共 12,247 条，分别为[动物 5,382 条](https://aileenhyl.github.io/omnatlas/#browse?kind=images17&h=1)、[植物 3,657 条](https://aileenhyl.github.io/omnatlas/#browse?kind=images17&h=2)、[真菌与微生物 876 条](https://aileenhyl.github.io/omnatlas/#browse?kind=images17&h=3)、[矿物 2,332 条](https://aileenhyl.github.io/omnatlas/#browse?kind=images17&h=4)。全站已有 31,912 条配图记录，包含在线图片。模型和结构示意单独展示。
+[V1.7 新增配图](https://aileenhyl.github.io/omnatlas/#browse?kind=images17)共 12,247 条，分别为[动物 5,382 条](https://aileenhyl.github.io/omnatlas/#browse?kind=images17&h=1)、[植物 3,657 条](https://aileenhyl.github.io/omnatlas/#browse?kind=images17&h=2)、[真菌与微生物 876 条](https://aileenhyl.github.io/omnatlas/#browse?kind=images17&h=3)、[矿物 2,332 条](https://aileenhyl.github.io/omnatlas/#browse?kind=images17&h=4)。全站已有 31,912 条配图记录，包含在线图片。模型和结构示意单独展示。
 
 - 生物照片来自 [iNaturalist Open Data](https://registry.opendata.aws/inaturalist-open-data/)。部分照片通过 iNaturalist contributors, iNaturalist (2026). [iNaturalist Research-grade Observations](https://doi.org/10.15468/ab3s5x). iNaturalist.org. Occurrence dataset accessed via GBIF.org on 2026-12-30 匹配。照片另按单张媒体记录的许可提供。采用亚种观测时列出所示亚种。
 - 矿物图像通过 [Wikidata P18](https://www.wikidata.org/wiki/Property:P18) 关联，核对矿物名、符号、文件名与 [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) 作者及许可信息。标本可能包含共生矿物，原文件名随署名列出。
@@ -117,3 +144,5 @@ V1.5.1 的 world151.js 共享底图和图例。relief151.js、climate151.js、hy
 V1.6 的 orbits160.js 保存轨道与物理参数，space160.js、scale160.js、era160.js 负责宇宙探索视图。photos160.js 和 essay160.js 按原目录索引和名称补充资料，须在名录载入后执行。
 
 V1.7 的 molecules17.js 和 crystals17.js 存放几何数据，micro17.js 与 cells170.js 绘制微观世界。animalPics17.js、plantPics17.js 和 mineralPics17.js 在原名录完成装载后补充照片信息。
+
+V1.9 的 star19.js 追加恒星，随后载入逐图资料与恐龙导读。fields19.js 在来源图之后为缺图条目附加坐标取景功能。gallery19.js 和 gallery19.css 提供独立图库，app.js 最后载入。
