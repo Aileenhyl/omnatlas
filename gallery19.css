@@ -87,3 +87,19 @@ img[data-img]:is([alt*="复原插画"],[alt*="结构图解"],[alt*="骨骼与复
 .g19tile.h5:has(.g19pic>span)>.bookmark{top:2px;right:2px;width:28px;height:28px}
 .g19tile.h5:has(.g19pic>span)>.bookmark svg{width:16px;height:16px}
 @media(max-width:560px){.g19tile.h5 .g19pic:has(>span) img{padding-top:19px}}
+
+.g19tile.h0 .g19pic img,.g19tile.h7 .g19pic img,.g19tile .g19pic img[alt*="标本"],.tile .visual.h7>img[data-img],.tile .visual img[alt*="标本"]{object-fit:contain}
+.g19tile.h0 .g19pic:hover img,.g19tile.h7 .g19pic:hover img,.g19tile .g19pic:hover img[alt*="标本"]{transform:none}
+.g19tile.h0 .g19pic{background:#020609}
+.g19tile.h7 .g19pic,.g19pic:has(img[alt*="标本"]){background:#101927}
+.byline .use191{flex:none;color:var(--gold);font-size:inherit}
+.audit191{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.audit191>a{display:block;border-radius:13px;border:1px solid var(--line);padding:15px;background:#0f1b2a}
+.audit191>a:hover{border-color:var(--gold)}
+.audit191 span{font-size:.9rem;color:#dbe3ea}
+.audit191 b{display:block;font-weight:500;font-variant-numeric:tabular-nums;color:var(--gold);margin:5px 0}
+.audit191 small{color:#9eb2c8;font-size:12px}
+.audit191 meter{display:block;width:100%;height:7px;accent-color:#96c9c2;margin:6px 0}
+.audit191 meter::-webkit-meter-bar{background:#2a3548;border:none}
+.audit191 meter::-webkit-meter-optimum-value{background:#9ccfc4}
+@media(max-width:740px){.audit191{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.audit191>a{padding:10px}.audit191 b{font-size:14px}}

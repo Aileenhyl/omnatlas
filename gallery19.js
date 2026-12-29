@@ -2,11 +2,12 @@
 // 只索引有来源的图像。独立于全站的搜索、分页和排序。
 const gallery19=(()=>{
  const types=[['','全部影像类型'],['photo','实物与观测影像'],['sky','近红外天区图'],['ground','卫星区域图'],['art','插画与图解']];
- const terms=[['','全部许可与来源'],['zero','CC0'],['by','CC BY'],['sa','CC BY-SA'],['pd','公有领域标记'],['source','机构使用说明']];
+ const terms=[['','全部许可与来源'],['zero','CC0'],['by','CC BY'],['sa','CC BY-SA'],['pd','公有领域标记'],['fal','自由艺术许可'],['source','机构使用说明']];
  const tags={sky:'天区图',ground:'区域图',art:'插画与图解'};
  const type=r=>r.field19||(isArt(r)?'art':'photo');
  function license(r){
   const l=r.m[2],u=r.m[4]||'';
+  if(l.startsWith('FAL'))return 'fal';
   if(/CC0/.test(l)||u.includes('/zero/'))return 'zero';
   if(/CC BY-SA/.test(l)||u.includes('/by-sa/'))return 'sa';
   if(/CC BY/.test(l)||u.includes('/licenses/by/'))return 'by';
@@ -19,7 +20,7 @@ const gallery19=(()=>{
   return isArt(r)?'艺术想象图':''
  }
  function tile19(r,i){
-  const tag=label(r);
+  const tag=label(r)||(r.image191&&/系统合影|多卫星同框/.test(r.kind)?'同框观测':'');
   return `<article class="g19tile h${r.h}">
    <button class="g19pic" aria-label="查看${esc(r.n)}大图" data-gpic="${i}">${picture(r,false)}${tag?`<span>${tag}</span>`:''}</button>
    ${bm(r)}
@@ -47,9 +48,9 @@ const gallery19=(()=>{
   const buckets=halls.map(()=>[]);
   let total=0;
   for(const r of order){
-   if(!r.m||fresh&&!r.image19||state.type&&type(r)!==state.type||state.lic&&license(r)!==state.lic)continue;
+   if(!r.m||fresh&&!r.image191||state.type&&type(r)!==state.type||state.lic&&license(r)!==state.lic)continue;
    if(words.length){
-    const line=norm([r.n,r.e,r.a,r.c,r.m[1],r.artTitle,r.f.星表编号,r.f.元素符号,r.f.梅西耶编号].join('|'));
+    const line=norm([r.n,r.e,r.a,r.c,r.kind,r.m[1],r.artTitle,r.f.星表编号,r.f.元素符号,r.f.梅西耶编号].join('|'));
     if(!words.every(w=>line.includes(w)))continue
    }
    buckets[r.h].push(r);total++

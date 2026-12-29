@@ -2,11 +2,35 @@
 
 **[打开万象志](https://aileenhyl.github.io/omnatlas/)**
 
-V1.9「自然影像」收录 **105,546 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+V1.9.1「自然影像」收录 **105,546 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+
+## V1.9.1 · 主图补录
+
+[只看这次补图](https://aileenhyl.github.io/omnatlas/#gallery?fresh=1) · [各馆配图统计](https://aileenhyl.github.io/omnatlas/#about) · [核对署名和使用条件](https://aileenhyl.github.io/omnatlas/#credits)
+
+本次为 **9,817 条**原先缺图的记录补入主图，沿用原条目链接。已有主图的记录从 69,573 条增至 **79,390 条**，占名录的 **75.2%**。覆盖率沿用 V1.9 的统计方法，包含已标明类型的天区图、区域图、图解和复原图。仅有元素符号、结构式或占位图的条目不计入。
+
+| 分馆 | 本次补图 | 已配图 / 总条目 | 仍缺主图 |
+| --- | ---: | ---: | ---: |
+| [宇宙天体](https://aileenhyl.github.io/omnatlas/#gallery?h=0&fresh=1) | 246 | 15,075 / 25,048 | 9,973 |
+| [动物世界](https://aileenhyl.github.io/omnatlas/#gallery?h=1&fresh=1) | 4,347 | 31,800 / 41,452 | 9,652 |
+| [植物王国](https://aileenhyl.github.io/omnatlas/#gallery?h=2&fresh=1) | 3,391 | 21,128 / 22,791 | 1,663 |
+| [真菌与微生物](https://aileenhyl.github.io/omnatlas/#gallery?h=3&fresh=1) | 528 | 3,613 / 5,478 | 1,865 |
+| [矿物与地质](https://aileenhyl.github.io/omnatlas/#gallery?h=4&fresh=1) | 1,114 | 3,786 / 6,323 | 2,537 |
+| [古生物](https://aileenhyl.github.io/omnatlas/#gallery?h=5&fresh=1) | 75 | 1,245 / 1,629 | 384 |
+| [地球与自然](https://aileenhyl.github.io/omnatlas/#gallery?h=6) | 0 | 2,593 / 2,593 | 0 |
+| [元素与物质](https://aileenhyl.github.io/omnatlas/#gallery?h=7&fresh=1) | 116 | 150 / 232 | 82 |
+| **合计** | **9,817** | **79,390 / 105,546** | **26,156** |
+
+- 生物图像来自 iNaturalist、GBIF 馆藏或观测档案与 Wikimedia Commons。按学名或分类标识匹配，亚种和馆藏标本在图注里区分。矿物标本可能伴有其他矿物，化石按属对应，骨架展陈可能含复制件。
+- 天文影像含 175 条彗星、32 条系外行星、30 条小行星、7 条卫星、妊神星与星际天体奥陌陌。部分图中只能辨认光点、轨迹或周围的盘。HR 8799 的四颗行星与 WISPIT 2 的两颗行星分别共用对应系统的观测图，因此本次补图对应 9,813 个不同的来源页面。
+- 元素与物质区分样品、放电管、晶体、溶液等类型。可在详情中展开原有的电子层或分子结构示意。
+- 图片从来源站按需加载。请逐图查看原作者、出处和许可，留意不同版本的 CC 许可、[自由艺术许可](https://artlibre.org/licence/lal/en/)、[NASA 影像指引](https://www.nasa.gov/nasa-brand-center/images-and-media/)和 [IRSA 数据使用条件](https://irsa.ipac.caltech.edu/data_use_terms.html)。图鉴不统一授予图片使用权。
+- 缺图数包含本轮检索未找到合适候选、许可或对应关系尚待确认、缺少合适实拍等情况。已检查新增记录的来源、署名与许可字段，并抽测预览地址。外部地址可能变化，缺图统计不涵盖临时加载失败。
 
 ## V1.9 · 自然影像
 
-首页「探索图鉴」旁可打开[影像图库](https://aileenhyl.github.io/omnatlas/#gallery)。可[只看新增](https://aileenhyl.github.io/omnatlas/#gallery?fresh=1)，按分馆、类型和许可组合筛选，也能按名称、学名、编号和署名检索。点图片打开大图，点名称进入图鉴。可用左右方向键或翻图按钮连续查看。手机双指缩放，电脑滚轮缩放。
+首页「探索图鉴」旁可打开[影像图库](https://aileenhyl.github.io/omnatlas/#gallery)。可[查看 V1.9 新增条目](https://aileenhyl.github.io/omnatlas/#browse?kind=images19)，按分馆、类型和许可组合筛选，也能按名称、学名、编号和署名检索。点图片打开大图，点名称进入图鉴。可用左右方向键或翻图按钮连续查看。手机双指缩放，电脑滚轮缩放。
 
 八馆的配图记录由 31,912 条增至 **69,573 条**，占当前名录的 65.9%。按图鉴条目统计，每条只计一幅主图。新增的 37,661 条中有 **21,654 张来源图片**，另有 **16,007 幅按坐标取景的天区图和区域图**。前者含化石图版、复原图和结构图解，后者需要联网。已有照片的地理条目可另外展开「查看卫星合成图」，不重复计数。原有元素分层图、分子结构和数据示意图也不计入配图数。
 
@@ -29,7 +53,7 @@ V1.9「自然影像」收录 **105,546 条记录**，覆盖八个分馆。可按
 - [天区图](https://aileenhyl.github.io/omnatlas/#gallery?type=sky)由 CDS [HiPS2FITS](https://alasky.cds.unistra.fr/hips-image-services/hips2fits) 按星表坐标取景，为 2MASS 近红外 J、H、Kₛ 三波段合成。天体可能过亮、过暗或超出取景框，画面也可能有其他天体。本站未用宿主星照片替代系外行星。[2MASS](https://www.ipac.caltech.edu/project/2mass) 由马萨诸塞大学和加州理工学院 IPAC 合作开展，NASA 与 NSF 资助。HiPS 制作人 A. Oberto、T. Boch（CDS），[HiPS 数据库](https://alasky.cds.unistra.fr/2MASS/Color/properties) © CNRS/Unistra，DOI 10.26093/cds/aladin/bzc8-nw。[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 适用于数据库。观测产品使用条件见项目说明。
 - [卫星区域图](https://aileenhyl.github.io/omnatlas/#gallery?type=ground)使用 NASA Earth Observatory 的 [Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/)，署名 Reto Stöckli / NASA GSFC。通过 [GIBS](https://nasa-gibs.github.io/gibs-api-docs/) 的 BlueMarble_ShadedRelief_Bathymetry 图层按 Natural Earth 代表点附近取景，带有地形和水深晕渲。图像仅供辨识区域环境，可能只覆盖地貌的一部分。使用条件见 [NASA 影像指引](https://www.nasa.gov/nasa-brand-center/images-and-media/)。
 
-目前还有 **35,973 条**没有主图。缺少可核对的配图时保留原有数据和示意。在线影像由浏览器按需访问来源站，原图授权、地址或可用性可能变化。大图未载入时可重试或打开来源页。
+V1.9 时还有 **35,973 条**没有主图。缺少可核对的配图时保留原有数据和示意。在线影像由浏览器按需访问来源站，原图授权、地址或可用性可能变化。大图未载入时可重试或打开来源页。
 
 ## V1.7 · 微观世界
 
