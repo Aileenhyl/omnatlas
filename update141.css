@@ -1,0 +1,155 @@
+/* 所有图谱使用同一栏，移动端六个入口始终可见 */
+.sharedAtlas{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;margin:0 0 24px}
+.sharedAtlas h1{font-size:clamp(29px,2.6vw,42px);white-space:nowrap}
+.sharedAtlas .modes{display:grid;grid-template-columns:repeat(6,1fr);border-radius:18px;background:#0e1826;gap:3px;height:auto;padding:5px}
+.sharedAtlas .modes a{display:flex;align-items:center;justify-content:center;font-size:15px;gap:7px;padding:9px 13px;white-space:nowrap;border-radius:13px;color:#becbdd;line-height:1.5}
+.sharedAtlas .modes a:hover{color:var(--gold);background:#ffffff08}
+.sharedAtlas .modes a.pick{background:#e5c28122;color:#f5d59b;box-shadow:inset 0 0 0 1px #f0ca8214}
+.sharedAtlas+.mapTools{margin-top:0}
+.atomHint{display:none}
+@media(min-width:711px){.atlas .fitAtoms #periodic{min-width:0}}
+@media(max-width:1210px){.sharedAtlas .modes a{font-size:14px;padding:8px;gap:5px}}
+@media(max-width:1040px){
+ .sharedAtlas{grid-template-columns:100%;gap:16px}
+ .sharedAtlas .modes a{padding:9px 3px}
+}
+@media(max-width:805px){.sharedAtlas .modes a svg{display:none}}
+@media(max-width:710px){
+ .sharedAtlas{margin-bottom:17px;gap:14px}.sharedAtlas h1{font-size:27px}
+ .sharedAtlas .modes{grid-template-columns:repeat(3,1fr);padding:4px;gap:2px;border-radius:16px}
+ .sharedAtlas .modes a{padding:8px 0;border-radius:11px;font-size:14px}
+ .sharedAtlas .modes a svg{display:block;width:15px}
+ .atomHint{display:inline}
+}
+@media(max-width:375px){.sharedAtlas .modes a{font-size:13px}.sharedAtlas .modes a svg{display:none}}
+
+/* 收藏、收藏夹与成员选择 */
+#notice.live button{pointer-events:auto;flex:none;border-left:1px solid #ffffff33;color:var(--gold);margin-left:12px;padding-left:12px}
+#notice.live{overflow-wrap:anywhere}
+.shelfPage .pagehead p{font-size:14px;line-height:1.65}
+#sfCreate{background:#ecd2a0;color:#15202b;border:1px solid #f1d49c;font-weight:600}
+#sfCreate:hover{background:#f7e0b7}
+.shelfLayout{display:grid;grid-template-columns:clamp(203px,18vw,264px) minmax(0,1fr);gap:clamp(20px,2.5vw,42px);align-items:start;margin-top:28px}
+.shelfLayout.sfHistory{grid-template-columns:100%}
+.shelfList{position:relative;display:grid;gap:4px;grid-template-columns:minmax(0,1fr);padding:9px;background:linear-gradient(150deg,#14202f,#0e1724);border:1px solid var(--line);border-radius:17px}
+.shelfList a,.shelfCard,.shelfLabel,.shelfTools,.sfHead,.sfActions,.sfObject,.sfOptions label,.sfChoices{display:flex;align-items:center}
+.shelfList a{border-radius:11px;gap:11px;padding:12px 13px;line-height:1.5;color:#c3cfe0;font-size:15px;min-width:0}
+.shelfList a span,.shelfCard span{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.shelfList a:hover,.sfOptions label:hover{background:#ffffff08}
+.shelfList a[aria-current]{color:var(--gold);background:#e6bf801c}
+.shelfList small{margin-left:auto;font:500 13px/1.4 system-ui;color:inherit;opacity:.86;font-variant-numeric:tabular-nums}
+.shelfLabel{gap:15px;flex-wrap:wrap;max-width:100%;row-gap:4px}
+.shelfLabel h2{font-size:23px;overflow-wrap:anywhere;max-width:100%}
+.shelfLabel button{font-size:13px;color:var(--muted);padding:6px 0}
+.shelfLabel button:hover{color:var(--gold)}
+.shelfLabel #sfDelete:hover,#folderBox .sfDanger{color:#ffc0b2}
+.shelfTools{flex-wrap:wrap;gap:13px;margin:0 0 18px;min-height:44px;justify-content:space-between}
+.shelfMain{min-width:0}
+.shelfMain .empty{border:1px dashed #a9c1de36;border-radius:20px;padding:66px 18px;background:radial-gradient(ellipse at 50% 5%,#1b304653,transparent)}
+.shelfMain .empty>svg{color:var(--gold)}
+.shelfMain .empty button{margin:21px auto 0}
+.shelfMain .controls{gap:10px}
+#sfAdd,#adjustFolders{border-radius:11px;background:#debf8014;color:var(--gold);border:1px solid #debf8050;gap:5px;padding:0 13px;font-size:14px;height:40px}
+.shelfMain .tile{display:flex;flex-direction:column}
+.shelfMain .items:not(.rowlist) .tile .shelfCard{margin-top:auto}
+.shelfPage .shelfCard{width:100%;position:static;justify-content:start;gap:7px;color:#bbc9d9;border-top:1px solid var(--line);background:#0d172380;min-height:44px;font-size:13px;padding:9px 15px}
+.shelfPage .shelfCard:hover,.shelfCard em,.shelfCard svg{color:var(--gold)}
+.shelfCard small{font-size:12px;padding-right:6px}
+.shelfCard em{font-size:12px;margin-left:auto;flex:none}
+.shelfPage .items:not(.rowlist) .tile:has(.shelfCard) .tcompare{bottom:52px}
+.shelfPage .rowlist .tile:has(.shelfCard) .bookmark,.shelfPage .rowlist .tile:has(.shelfCard) .tcompare{top:calc(50% - 38px)}
+.shelfPage .rowlist .tile .shelfCard{top:auto;position:static;min-height:38px;border-top:1px solid var(--line);background:#0d172380}
+.shelfPage .rowlist .shelfCard em{margin-left:6px}
+.shelfMain .rowlist .tile>a{flex:1}
+.shelfLayout:not(.sfHistory) .items:not(.rowlist){grid-template-columns:repeat(3,minmax(0,1fr))}
+.copy .actions:has(.folderAction){flex-wrap:wrap;gap:9px}
+.copy .actions:has(.folderAction) .linebtn{padding:0 16px}
+#folderBox{margin:auto;width:min(462px,94vw);border-radius:22px;color:var(--text);padding:0;border:1px solid #95a6c245;background:linear-gradient(160deg,#172537 0,#0f1a2a 56%);box-shadow:0 28px 92px #0008;overscroll-behavior:contain}
+#folderBox::backdrop{background:#030913bb;backdrop-filter:blur(6px)}
+.folderForm{display:flex;flex-direction:column;max-height:min(85dvh,815px)}
+.sfHead,.sfActions{flex-shrink:0;justify-content:space-between;padding:21px 23px 14px;gap:12px}
+.sfHead h2{min-width:0;font-size:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.sfHead button{background:#ffffff0b;width:33px;height:33px;flex:none;border-radius:50%}
+.sfContent{padding:4px 24px 20px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#475970 transparent}
+.sfContent p,.sfField{display:block;color:#adbed2;font-size:14px;overflow-wrap:anywhere;line-height:1.65;margin:4px 0 12px}
+.sfContent .sfField{margin-bottom:8px}
+.sfContent>input{border:1px solid #405067;background:#0a1422;color:#eff5ff;width:100%;height:44px;padding-inline:13px;font-size:16px;border-radius:11px}
+.sfContent input:focus{outline:1px solid var(--gold);outline-offset:0}
+.sfObject,.sfOptions label{gap:12px;min-width:0;min-height:49px}
+.sfObject{padding:0 0 10px;overflow-wrap:anywhere}
+.sfObject .tiny,#sfHits .tiny{width:38px;height:38px;flex:none;object-fit:cover;border-radius:9px;margin:0}
+.sfObject small,.sfOptions small{display:block;font-size:13px;color:var(--muted)}
+.sfOptions{border-radius:13px;background:#0a142287;border:1px solid var(--line);margin:12px 0 16px;max-height:clamp(133px,32dvh,340px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#52627c transparent}
+.sfOptions label{cursor:pointer;line-height:1.45;padding:9px 13px;font-size:15px;border-bottom:1px solid #ffffff0e}
+.sfOptions label:last-child{border-bottom:0}
+.sfOptions label:has(:checked){background:#ebcb9310;color:var(--gold)}
+.sfOptions label input{width:17px;height:17px;accent-color:var(--gold);cursor:pointer;flex:none;margin:0}
+.sfOptions label span{flex:1;min-width:0;overflow-wrap:anywhere}
+.sfOptions label>small{margin-left:auto}
+.sfOptions p{padding:15px 16px 5px}
+.sfChoices{gap:24px;margin-bottom:16px}
+.sfChoices button{color:#b4c4d6;border-bottom:2px solid transparent;font-size:14px;padding:4px 0 8px}
+.sfChoices button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+#sfMore{padding:10px 0;width:100%;font-size:14px;color:var(--gold)}
+#sfCount{margin-bottom:0;font-size:13px}
+.sfError{color:#ffc0b2;padding:0 23px 13px;font-size:14px}
+.sfActions{justify-content:end;border-top:1px solid var(--line);padding:15px 22px 18px}
+.sfActions button{font-size:15px;height:40px;padding:0 23px}
+#folderBox .sfDanger{border:1px solid #ff998a55;background:#9b44363b}
+@media(max-width:1040px){
+ .shelfLayout:not(.sfHistory) .items:not(.rowlist){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shelfTools{gap:10px}.shelfMain .controls{margin-left:0}
+}
+@media(max-width:840px){
+ .shelfLayout{grid-template-columns:100%;gap:19px;margin-top:17px}
+ .shelfList{display:flex;overflow-x:auto;scrollbar-width:thin;border:0;gap:7px;padding:0 0 4px;background:none;border-radius:0;scrollbar-color:#435568 transparent}
+ .shelfList a{border:1px solid #b3cad02b;flex:none;font-size:14px;gap:7px;padding:9px 12px;background:#111c2b;border-radius:12px;max-width:78vw}
+ .shelfList a[aria-current]{border-color:#e6bf804a}
+ .shelfList small{font-size:12px}
+ .shelfMain .controls{margin-left:auto}
+}
+@media(max-width:710px){
+ .shelfTools,.shelfLabel{gap:10px}
+ .shelfMain .controls{justify-content:flex-end;gap:7px}
+ .shelfMain .controls #sfAdd{margin-right:auto;padding:0 10px;font-size:13px}
+ .shelfMain .controls select{max-width:39vw}
+ .shelfPage .pagehead{flex-wrap:wrap;align-items:center;gap:7px}
+ .shelfPage .pagehead>div{display:contents}
+ .shelfPage .pagehead p{order:2;width:100%;font-size:12px}
+ .shelfPage #sfCreate{font-size:13px;padding-inline:12px}
+ .shelfLabel h2{font-size:21px}
+ .shelfMain .empty{padding:43px 14px;font-size:14px}
+ .shelfPage .shelfCard{padding:9px 10px;min-height:40px;gap:5px;font-size:12px}
+ .shelfPage .items:not(.rowlist) .tile:has(.shelfCard) .tcompare{width:27px;height:27px;bottom:46px}
+ .shelfPage .shelfCard em{font-size:11px}
+ .copy .actions:has(.folderAction) .linebtn{font-size:13px;padding:0 12px;gap:5px;height:39px}
+ .copy .actions:has(.folderAction) .linebtn svg{width:16px}
+ #notice.live{font-size:13px;padding:11px 14px}
+ .sfHead{padding:15px 17px 12px}
+ .sfContent{padding-inline:17px}
+ .sfActions{padding:12px 16px 16px}
+ .sfActions button{height:37px}
+ .sfOptions label{gap:10px;font-size:14px}
+}
+@media(max-width:374px){
+ .shelfPage .pagehead h1{font-size:27px}
+ .shelfPage .controls>select{font-size:12px}
+ .shelfMain .controls #sfAdd{font-size:12px;padding-inline:7px}
+ .shelfMain .controls{gap:5px}
+ .copy .actions:has(.folderAction) .linebtn{font-size:12px;padding:0 8px;gap:4px}
+ .copy .actions:has(.folderAction){gap:6px}
+}
+
+
+/* 列表的每行只排一个条目，避免继承卡片网格的窄屏列数。 */
+.items.rowlist{grid-template-columns:minmax(0,1fr);gap:10px}
+@media(max-width:1100px){
+ .shelfMain .rowlist .tinfo{display:block}
+ .shelfMain .rowlist .tinfo h3{margin:0;width:auto}
+ .shelfMain .rowlist .tinfo p{font-size:14px}
+}
+@media(max-width:710px){
+ .items.rowlist .tinfo{min-width:0}
+ .shelfPage .rowlist .shelfCard{min-height:37px}
+ .shelfPage .rowlist .tile:has(.shelfCard) .bookmark,.shelfPage .rowlist .tile:has(.shelfCard) .tcompare{top:calc(50% - 33px)}
+}

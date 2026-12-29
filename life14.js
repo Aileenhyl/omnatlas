@@ -82,19 +82,6 @@ const life14=(()=>{
    }
   }
  }
- function zoomBar(){
-  return `<div class="lZoom"><span><i>双指捏合</i><i>滚轮缩放</i> · 拖动平移</span><button aria-label="缩小图谱">−</button><output>100%</output><button aria-label="放大图谱">+</button><button>还原</button></div>`
- }
- function zoom(active){
-  disposeAtlas?.();
-  const view=$('.lView'),[minus,plus,reset]=$$('.lZoom button'),label=$('.lZoom output');
-  const ctl=omniZoom14.frame(view,view.firstElementChild,{max:5,onChange(z){
-   minus.disabled=z<=1;plus.disabled=z>=5;label.textContent=Math.round(z*100)+'%'
-  }});
-  minus.onclick=()=>ctl.zoomBy(.8);plus.onclick=()=>ctl.zoomBy(1.25);
-  reset.onclick=()=>{ctl.reset();ctl.focus(active)};
-  ctl.focus(active);disposeAtlas=()=>ctl.dispose()
- }
  function note(){
   return `<p class="lNote">分类来自 ${outside('https://www.inaturalist.org/taxa','iNaturalist')} 2026 年 12 月选录。数字表示本站收录的物种数。分类树按名录层级展开，缺失的阶元跳过，枝长和排列顺序不表示演化时间或亲缘远近。<a href="#about">收录说明</a></p>`
  }
@@ -107,15 +94,18 @@ const life14=(()=>{
   const rec=ids.get(state.id),selected=valid(rec)?rec:null,n=selected?paths.get(selected.id)[5]:nodes.get(state.branch)||root;
   const path=lineage(n),leaves=n.level===5;
   const list=leaves?n.rows:[...n.children.values()].sort((x,y)=>y.rows.length-x.rows.length);
-  let page=selected?Math.floor(list.indexOf(selected)/6):0,filtered=list;
+  // 每组最多八项，均分余项，避免末组只剩一项。
+  let filtered=list;
+  const pageCount=()=>Math.max(1,Math.ceil(filtered.length/8));
+  let page=selected?Math.floor(list.indexOf(selected)*pageCount()/list.length):0;
   const photos=n.rows.filter(r=>r.m),reps=photos.length?photos:n.rows;
   let item=selected||reps[0];
   const jump=n=>`<a href="${branch(n)}">${esc(n===root?'全部':n.name)}</a>`;
   $('#lBody').innerHTML=`<div class="lQuery">${search('搜索物种或类群','查找物种、分类或学名')}<div class="lTry">${['大熊猫','西方蜜蜂','银杏','毒蝇伞'].map(name=>`<a href="${tree({id:byName.get(name).id})}">${name}</a>`).join('')}</div></div>
    <div class="lPath">${path.map(jump).join(I('next',12))}${selected?I('next',12)+esc(selected.n):''}</div>
    <div class="lGrid"><section class="lBoard">
-    <div class="lRow">${n.parent?`<a href="${branch(n.parent)}">${I('prev',13)} 上一级</a>`:'<b>选择分支</b>'}${list.length>6?'<input id="lFilter" type="search" placeholder="筛选当前分支" maxlength="80" aria-label="筛选当前分支">':''}<output id="lCount"></output></div>
-    <div class="lView"></div><div class="lTools"><div id="lPage"></div>${zoomBar()}</div>
+    <div class="lRow">${n.parent?`<a href="${branch(n.parent)}">${I('prev',13)} 上一级</a>`:'<b>选择分支</b>'}${list.length>6?'<input id="lFilter" type="search" placeholder="筛选分支" maxlength="80" aria-label="筛选当前分支">':''}<output id="lCount"></output></div>
+    <div class="lView"></div><div id="lPage" class="lTools" hidden></div>
    </section><aside class="lPanel"></aside></div>
    ${note()}`;
   function panel(){
@@ -127,16 +117,21 @@ const life14=(()=>{
    if($('#lSwap'))$('#lSwap').onclick=()=>{item=reps[(reps.indexOf(item)+1)%reps.length];panel()}
   }
   function draw(){
-   const sub=filtered.slice(page*6,page*6+6),max=Math.ceil(filtered.length/6);
+   const max=pageCount(),cut=i=>Math.ceil(i*filtered.length/max);
+   const sub=filtered.slice(cut(page),cut(page+1));
+   $('#lPage').hidden=max<=1;
    $('#lCount').textContent=num(filtered.length)+(leaves?' 种':' 个分支');
    $('#lPage').innerHTML=max<=1?'':`<button aria-label="上一组">${I('prev',15)}</button>${page+1} / ${max}<button aria-label="下一组">${I('next',15)}</button>`;
-   $$('#lPage button').forEach((btn,i)=>{btn.disabled=i?page===max-1:page===0;btn.onclick=()=>{page+=i?1:-1;draw()}});
-   $('.lView').innerHTML=`<div class="lDiagram${sub.length<=3?' lCompact':''}">${sub.length?`<div class="lRoot"><small>${n===root?'全部物种':levels[n.level]}</small>${namePair(n.name,n.latin)}<em>${num(n.rows.length)} 种</em></div>
+   $$('#lPage button').forEach((btn,i)=>{btn.disabled=i?page===max-1:page===0;btn.onclick=()=>{
+    page+=i?1:-1;draw();
+    const buttons=$$('#lPage button');
+    buttons[buttons[i].disabled?1-i:i].focus({preventScroll:true});
+   }});
+   $('.lView').innerHTML=`<div class="lDiagram${sub.length<=3?' lCompact':sub.length>=7?' lMany':''}">${sub.length?`<div class="lRoot"><small>${n===root?'全部物种':levels[n.level]}</small>${namePair(n.name,n.latin)}<em>${num(n.rows.length)} 种</em></div>
     <div class="lBranches">${sub.map(v=>{
      const m=leaves?v.n:v.name,l=leaves?v.e:v.latin,url=leaves?(selected===v?detailUrl(v):tree({id:v.id})):branch(v);
      return `<div><a class="${selected===v?'isHere':''}" href="${url}"><i>${leaves?'种':levels[v.level]}</i>${namePair(m,l)}<em>${leaves?'':num(v.rows.length)+' 种'} ${I('next',12)}</em></a></div>`
     }).join('')}</div>`:'<p>分支中没有匹配项，请换个名称。</p>'}</div>`;
-   zoom();
   }
   if($('#lFilter'))$('#lFilter').oninput=e=>{
    let val=norm(e.target.value);filtered=list.filter(v=>leaves?norm(v.n+v.e).includes(val):v.search.includes(val));page=0;draw()
@@ -166,6 +161,46 @@ const life14=(()=>{
     <p class="lNote">比较的是共同分类阶元，无法据此推算 DNA 相似度、共同祖先的年代或精确的亲缘距离。</p></div>${note()}`;
   bindSearch(both)
  }
+ function panTimeline(){
+  // 触屏和触控板使用浏览器的原生滚动，只为鼠标补充横向拖动。
+  const view=$('.lAges .lView'),strip=view.firstElementChild,active=strip.querySelector('[aria-current]');
+  const center=el=>{view.scrollLeft=el.offsetLeft+(el.offsetWidth-view.clientWidth)/2};
+  function fit(){
+   const wide=view.scrollWidth>view.clientWidth+1;
+   view.classList.toggle('lPannable',wide);
+   if(wide)center(active);
+  }
+  fit();
+  const observer=new ResizeObserver(fit);observer.observe(view);
+  disposeAtlas=()=>observer.disconnect();
+  let pointer=null,moved=false;
+  view.onpointerdown=e=>{
+   moved=false;
+   if(e.pointerType!=='mouse'||e.button!==0||!view.classList.contains('lPannable'))return;
+   pointer={id:e.pointerId,x:e.clientX,left:view.scrollLeft};
+   // 捕获在链接上，单击仍会命中同一年代。
+   e.target.setPointerCapture(e.pointerId)
+  };
+  view.onpointermove=e=>{
+   if(pointer?.id!==e.pointerId)return;
+   const dx=e.clientX-pointer.x;
+   if(!moved&&Math.abs(dx)<5)return;
+   moved=true;view.classList.add('lMoving');
+   view.scrollLeft=pointer.left-dx
+  };
+  view.onpointerup=view.onpointercancel=view.onlostpointercapture=e=>{
+   if(pointer?.id===e.pointerId){pointer=null;view.classList.remove('lMoving')}
+  };
+  view.addEventListener('click',e=>{
+   if(moved&&e.detail!==0){e.preventDefault();e.stopPropagation()}
+  },true);
+  strip.onkeydown=e=>{
+   const link=e.target.closest('a');
+   if(!link||e.altKey||e.metaKey||e.ctrlKey)return;
+   const neighbor={ArrowLeft:link.previousElementSibling,ArrowRight:link.nextElementSibling,Home:strip.firstElementChild,End:strip.lastElementChild}[e.key];
+   if(neighbor){e.preventDefault();neighbor.focus({preventScroll:true});center(neighbor)}
+  }
+ }
  function chronology(){
   if(!window.OMN_ERAS){$('#lBody').textContent='年代资料暂未加载。';return}
   const k=isPeriod(state.period)?+state.period:OMN_ERAS.findIndex(t=>t.name==='侏罗纪'),t=OMN_ERAS[k];
@@ -174,20 +209,19 @@ const life14=(()=>{
   const colors=['#b5a4d2','#cf9ba4','#d9a597','#87bb99','#75bfba','#89cbbc','#dab989','#89babc','#d58e87','#b8a2d9','#73cfda','#a9ce82','#ebae7b','#ecd188','#f0ddaa'];
   const age=p=>p.end?p.start+' – '+p.end:p.start+' – 现在';
   $('#lBody').innerHTML=`<section class="lBoard lAges">
-   <div class="lRow"><select id="lSelect" aria-label="选择地质年代">${OMN_ERAS.map((v,i)=>opt(i,v.era+' · '+v.name,k)).join('')}</select>${zoomBar()}</div>
-   <div class="lView"><div class="lStrip">${OMN_ERAS.map((v,i)=>`<a style="--era:${colors[i]}" href="${time(i)}" ${i===k?'aria-current="true"':''}><small>${v.era}</small><b>${v.name}</b><span>${age(v)}</span></a>`).join('')}</div></div>
-   <div class="lRow"><span>距今百万年（Ma） · 各段等宽，时长不等</span><div class="lStep">${[k-1,k+1].map((i,p)=>OMN_ERAS[i]?`<a href="${time(i)}" aria-label="${OMN_ERAS[i].name}">${I(p?'next':'prev',17)}</a>`:'').join('')}</div></div></section><p class="lGesture">双指捏合缩放，左右拖动切换视野。点选年代查看事件。</p>
+   <div class="lRow"><select id="lSelect" aria-label="选择地质年代">${OMN_ERAS.map((v,i)=>opt(i,v.era+' · '+v.name,k)).join('')}</select><span>距今百万年（Ma） · 各段等宽，时长不等</span><div class="lStep">${[k-1,k+1].map((i,p)=>OMN_ERAS[i]?`<a href="${time(i)}" aria-label="${p?'下一时期':'上一时期'}，${OMN_ERAS[i].name}">${I(p?'next':'prev',17)}</a>`:'').join('')}</div></div>
+   <div class="lView" role="region" aria-label="地质年代"><div class="lStrip">${OMN_ERAS.map((v,i)=>`<a draggable="false" style="--era:${colors[i]}" href="${time(i)}" ${i===k?'aria-current="true"':''}><small>${v.era}</small><b>${v.name}</b><span>${age(v).replace(' – ','–')}</span></a>`).join('')}</div></div>
+   </section>
    <section class="lAgeDetail" style="--era:${colors[k]}"><div><small>${t.era} · ${age(t)} Ma</small><h2>${t.name}</h2><p>${esc(t.desc)}</p></div><div class="lEvents">${t.events.map(([title,info,source,url])=>`<article><h3>${esc(title)}</h3><p>${esc(info)}</p>${outside(url,source)}</article>`).join('')}</div></section>
    ${all.length?`<div class="sectionhead"><h2>化石记录</h2><a class="quiet" href="${browse({epoch:k,h:5})}">全部 ${num(all.length)} 条 ${I('next',14)}</a></div><div class="items">${examples.map(tile).join('')}</div>`:'<p class="lNote">本馆暂无可归入这一时期的化石记录。</p>'}
    <p class="lNote">按 ${outside('https://paleobiodb.org/','PBDB')} 早期化石记录或原目录地质年代的起始段归组。化石发现仅反映已知记录，无法据此确定起源、灭绝时间或完整生存范围。12 条年龄跨界的记录保留在 <a href="#browse?h=5">古生物馆</a>，未强行分配时期。</p>
    <p class="lNote">年代界线约值译自 ${outside('https://stratigraphy.org/chart/','国际年代地层表')}，© International Commission on Stratigraphy 2026，v2026/06 · ${outside('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}。节选并省略误差范围，前寒武纪按宙展示，显生宙按纪展示。</p>`;
-  $('#lSelect').onchange=e=>setLocation(time(e.target.value));zoom($('.lStrip [aria-current]'))
+  $('#lSelect').onchange=e=>setLocation(time(e.target.value));panTimeline()
  }
  function render(){
   const mode=modes.find(v=>v[0]===state.mode)||modes[0];
-  document.title=mode[1]+' · 生命之树 · 万象志';
-  app.innerHTML=`<div class="wrap page life">${heading('<a href="#atlas">交互图谱</a>'+I('next',13)+'生命之树')}
-   <div class="lTop"><h1>生命之树</h1><div>${modes.map(tab=>`<a href="${tree(tab[0]?{mode:tab[0]}:{})}" ${mode===tab?'aria-current="page"':''}>${I(tab[2],17)}${tab[1]}</a>`).join('')}</div></div><div id="lBody"></div></div>`;
+  document.title=(mode[0]?mode[1]:'生命之树')+' · 万象志';
+  app.innerHTML=`<div class="wrap page life">${atlasHeading(mode[0]||'tree')}<div id="lBody"></div></div>`;
   if(mode[0]==='time')chronology();
   else{build();if(mode[0]==='kin')compareKin();else taxonomy()}
  }

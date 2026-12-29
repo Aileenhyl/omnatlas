@@ -1,6 +1,6 @@
 /* 生命之树 */
 :root{--sage:#a2debf;--lEdge:#95cfbe35;--lBg:#0d1d23}
-.lifeShortcut,.lTop,.lTop>div,.lTop a,.lEntry,.lEntry a,.lTry,.lTry a,.lScope,.lScope a,.lSample>a,.lRow,.lZoom,.lZoom button,#lPage,.lTools,.lQuery,.lFind label,.lFind div a,.lPath,.lAll,.lPortraits article>a,.lCite,.lStep{display:flex;align-items:center;gap:8px}
+.lifeShortcut,.lEntry,.lEntry a,.lTry,.lTry a,.lScope,.lScope a,.lSample>a,.lRow,.lQuery,.lFind label,.lFind div a,.lPath,.lAll,.lPortraits article>a,.lCite,.lStep{display:flex;align-items:center;gap:8px}
 .lifeShortcut,.lEntry,.lScope,.lAll,.lNote a,.lResult a,.lRow a,.lRow button,.lCite a{color:var(--sage)}
 .lifeShortcut{margin-left:auto;border:1px solid var(--lEdge);border-radius:36px;font-size:14px;padding:6px 14px;background:#83dfaa0c}
 .sectionhead .lifeShortcut+.quiet{margin-left:0}
@@ -16,11 +16,11 @@
 .lTrip span{font-size:14px;color:#c0cbd4;margin-top:9px}
 .lArt{position:absolute;right:3%;width:27%;top:50%;color:hsl(var(--hue),54%,76%);opacity:.77;transform:translateY(-50%)}
 .lTrip a:hover,.lScope a:hover,.lEntry a:hover,.lTry a:hover{border-color:var(--gold)}
-.lTop,.lRow,.lTools,.lQuery,.lSample>a,.lPortraits article>a{justify-content:space-between}
-.lTop{margin:0 0 26px;flex-wrap:wrap;gap:17px}
-.lTop>div{padding:5px;background:#101c29;border:1px solid var(--line);border-radius:26px;gap:3px}
-.lTop a{border-radius:24px;justify-content:center;font-size:15px;padding:8px 20px;color:#bac6d4}
-.lTop a[aria-current]{background:#25433e;color:#b5efd2}
+.lRow,.lQuery,.lSample>a,.lPortraits article>a{justify-content:space-between}
+
+
+
+
 .lTry{color:#c1d2df;flex-wrap:wrap;font-size:13px}
 .lTry a{padding:6px 13px}
 .lQuery{flex-wrap:wrap}
@@ -34,7 +34,7 @@
 .lFind div small{display:block;color:var(--muted);margin-top:4px}
 .lFind div a:hover,.lFind div a:focus-visible,.lRanks a:hover{background:#ffffff0c}
 .lPath{flex-wrap:wrap;font-size:14px;margin:18px 0;color:var(--muted)}
-.lPath a{color:#cee0dd}.lPath a:hover,.lTop a:hover,.lRow a:hover,.lRow button:hover,.lNote a:hover,.lResult a:hover,.lAll:hover{color:var(--gold)}
+.lPath a{color:#cee0dd}.lPath a:hover,.lRow a:hover,.lRow button:hover,.lNote a:hover,.lResult a:hover,.lAll:hover{color:var(--gold)}
 .lGrid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(315px,1fr);gap:20px;align-items:start}
 .lBoard,.lPanel,.lCompare,.lAgeDetail{background:#101a28;border:1px solid var(--line);border-radius:21px}
 .lBoard,.lPanel{overflow:hidden}
@@ -44,6 +44,10 @@
 #lFilter,.lRow select{height:37px;border-radius:10px;font-size:14px}
 #lFilter{margin-left:auto;min-width:0;width:42%;max-width:240px}
 .lView{background:radial-gradient(ellipse at 22% 53%,#19363578,transparent 76%),radial-gradient(#99dbcd16 1px,transparent 1px) center/19px 19px,#09151d;border-block:1px solid var(--line)}
+.lDiagram.lCompact{min-height:240px}
+.lMany .lBranches a{padding-block:5px;min-height:50px}
+.lMany .lBranches>div{padding-block:3px}
+.lBranches a>span{min-width:0}
 .lDiagram{display:flex;align-items:center;justify-content:space-between;padding:17px 5%;min-height:435px;--stem:#76b39d9c}
 .lRoot{position:relative;width:32%;border-radius:17px;padding:18px 9px;text-align:center;background:linear-gradient(128deg,#21463e,#132c30);border:1px solid #72c6a27a;box-shadow:0 0 60px #8cdbb20a;overflow-wrap:anywhere;line-height:1.32}
 .lRoot>small,.lRoot em{display:block;color:var(--sage);font-size:13px}
@@ -64,13 +68,13 @@
 .lBranches b,.lRanks a b{font-size:16px;font-weight:500}
 .lBranches em{font-size:13px;color:#c1d5d4;white-space:nowrap;margin-left:auto}
 .lBranches em svg{color:var(--sage)}
-.lTools{font-size:13px}
-#lPage,.lZoom{gap:5px}
-.lZoom span{margin-right:9px}.lZoom i{font-style:normal}.lZoom i:first-child{display:none}
-.lZoom output{text-align:center;width:42px;font-size:12px;color:#d8e7e4}
-.lZoom button,#lPage button,.lStep a{width:32px;height:32px;background:#1b2a38;border:1px solid var(--line);border-radius:10px;color:#def2e8;font-size:18px;justify-content:center}
-.lZoom button:last-child{width:auto;padding:0 11px;font-size:13px}
-.lZoom button:hover,#lPage button:hover,.lStep a:hover{border-color:var(--sage)}
+.lTools{display:flex;align-items:center;font-size:13px;justify-content:center}
+#lPage{gap:15px}
+
+
+#lPage button,.lStep a{width:32px;height:32px;background:#1b2a38;border:1px solid var(--line);border-radius:10px;color:#def2e8;font-size:18px;justify-content:center}
+
+#lPage button:hover,.lStep a:hover{border-color:var(--sage)}
 .lPanel{min-width:0}
 .lPhoto .visual{aspect-ratio:1.55}
 .lPhoto .visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -93,10 +97,16 @@
 .lRanks>div>b{font-size:14px;border-radius:12px;background:#192b3b;color:#bac9d7;font-weight:400;padding:5px}
 .lRanks .shared a{color:#b7ead0}.lRanks .shared>b{color:#a8eac8;background:#214338}
 .lCite{margin-top:18px;font-size:14px;justify-items:center}
-.lStrip{display:flex;width:max(100%,1680px);padding:24px 13px;gap:4px}
-.lStrip a{flex:1;background:linear-gradient(0deg,color-mix(in srgb,var(--era) 9%,transparent),#142330);position:relative;padding:13px 2px 16px;border-radius:10px;border:1px solid transparent;color:var(--era);text-align:center;line-height:1.35}
+.lAges .lView{position:relative;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#7493a580 transparent;border-bottom:0}
+.lStrip{display:flex;min-width:1440px;padding:23px 12px;gap:4px;user-select:none;-webkit-user-select:none}
+.lAges .lPannable .lStrip{cursor:grab}
+.lAges .lMoving .lStrip,.lAges .lMoving .lStrip a{cursor:grabbing}
+.lAges .lRow>span{margin-right:auto;font-size:13px}
+.lAges .lRow{column-gap:16px}
+.lStep a{width:36px;height:36px}
+.lStrip a{flex:1;min-width:0;background:linear-gradient(0deg,color-mix(in srgb,var(--era) 9%,transparent),#142330);position:relative;padding:13px 2px 16px;border-radius:10px;border:1px solid transparent;color:var(--era);text-align:center;line-height:1.35}
 .lStrip small,.lStrip b,.lStrip span{display:block}
-.lStrip small{font-size:12px}.lStrip b{font:600 19px/1.5 var(--serif);margin:10px 0 7px}.lStrip span{font-size:12px;color:#c7d6df}
+.lStrip small{font-size:12px}.lStrip b{font:600 19px/1.5 var(--serif);margin:10px 0 7px}.lStrip span{font:12px/1.35 Arial,sans-serif;color:#c7d6df;white-space:nowrap}
 .lStrip a:after{content:"";display:block;position:absolute;bottom:-1px;left:0;right:0;background:var(--era);height:5px;border-radius:0 0 10px 10px}
 .lStrip a:hover,.lStrip a[aria-current]{border-color:var(--era);background:color-mix(in srgb,var(--era) 20%,transparent)}
 .lAgeDetail{margin-top:20px;padding:32px;display:grid;grid-template-columns:32% 1fr;gap:5%}
@@ -108,21 +118,22 @@
 .lEvents p{margin:5px 0}
 .lEvents article+article{padding-top:20px}.lEvents article+article:before{top:28px}
 .lEvents a{font-size:13px}
-@media(pointer:coarse),(max-width:760px){.lZoom i:first-child{display:inline}.lZoom i+i{display:none}}
-@media(max-width:1100px){.lGrid{grid-template-columns:minmax(0,1.7fr) minmax(265px,1fr);gap:13px}.lRow,.lTools{padding:10px 14px}.lTrip span{font-size:13px}.lZoom span{display:none}.lBranches a{padding:8px;gap:7px}.lRoot span small{font-size:13px}}
+@media(max-width:1100px){.lGrid{grid-template-columns:minmax(0,1.7fr) minmax(265px,1fr);gap:13px}.lRow,.lTools{padding:10px 14px}.lTrip span{font-size:13px}.lBranches a{padding:8px;gap:7px}.lRoot span small{font-size:13px}}
 @media(max-width:860px){
  .lGrid{grid-template-columns:100%}.lTrip{gap:10px}.lTrip a{padding:18px}.lTrip b{font-size:19px}.lTrip span{max-width:none}.lArt{width:23%;top:26%;right:7%}
- .lQuery{align-items:stretch;flex-direction:column;gap:12px}.lFind{max-width:none}.lPhoto .visual{max-height:320px}.lAgeDetail{grid-template-columns:100%;gap:10px}.lZoom span{display:inline}.lTools:has(#lPage button) .lZoom span{display:none}.lAges .lZoom span{display:none}
+ .lQuery{align-items:stretch;flex-direction:column;gap:12px}.lFind{max-width:none}.lPhoto .visual{max-height:320px}.lAgeDetail{grid-template-columns:100%;gap:10px}
  .modes a{padding-inline:9px}
 }
 @media(max-width:640px){
  .lifeShortcut{font-size:12px;padding:5px 9px;gap:4px}
- .lTop{margin-bottom:17px}.lTop>div{width:100%}.lTop a{flex:auto;padding:7px 1px;gap:5px;font-size:14px}
+
  .lTrip{grid-template-columns:1fr}.lTrip a{padding:15px 18px}.lArt{width:23%;top:50%}.lTrip span{max-width:73%;margin-top:4px}.lDoors{margin-top:30px}
  .lTry,.lEntry,.lScope{gap:6px;font-size:12px}.lTry a,.lScope a,.lEntry a{padding:6px 10px}
  .lPath{font-size:13px;gap:5px;margin:14px 0}
  .lRow,.lTools{font-size:12px;min-height:48px;padding:8px 11px}
  .lDiagram{padding:8px 3%;min-height:335px}
+ .lMany .lBranches a{padding-block:4px;min-height:45px}
+ .lMany .lBranches>div{padding-block:2px}
  .lBranches{width:63%}.lBranches>div{padding:3px 0}
  .lBranches>div:before,.lBranches>div:after{left:-6.35%;width:6.35%}.lBranches>div:after{width:1px}
  .lRoot{width:29%;padding:14px 4px}.lRoot:before{width:13.79%}
@@ -130,21 +141,20 @@
  .lBranches a{min-height:49px;padding:7px;gap:5px}.lBranches i{font-size:10px;line-height:19px;width:19px}.lBranches b,.lRanks a b{font-size:14px}
  .lBranches em{font-size:11px}.lBranches em svg{display:none}.lBranches em:empty{display:none}
  .lBranches span small,.lRoot span small,.lPortraits article>a small,.lRanks small{font-size:12px}
- .lTools{justify-content:space-between}.lZoom{gap:3px}.lZoom span{margin-right:auto}.lTools:has(#lPage:empty) .lZoom{width:100%}#lPage:empty{display:none}
  .lCompare{padding:10px}.lPortraits,.lCite{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.lCite a{font-size:12px}
  .lPortraits .lFind label{padding:0 7px;gap:3px;height:41px}
  .lPortraits .lFind input{font-size:14px}.lPortraits .lFind div{width:170%}.lPortraits article+article .lFind div{right:0}
  .lPortraits .visual{aspect-ratio:1.1}.lPortraits .byline{font-size:10px}
  .lPortraits article>a b,.lResult h2{font-size:18px}
  .lAgeDetail{padding:20px 16px}.lAgeDetail h2{font-size:29px}
- .lRow select{font-size:13px;padding:0 5px;max-width:46%}
- .lAges .lRow{gap:5px}.lAges .lRow span{font-size:11px}
+ .lRow select{font-size:13px;padding:0 8px;max-width:66%}
+ #lFilter{padding-inline:8px;font-size:13px}
+ .lAges .lRow{gap:6px}.lAges .lRow>span{order:3;width:100%;font-size:12px}
  .modes a{padding:8px 0;font-size:13px;white-space:nowrap}.modes a svg{display:none}
 }
-@media(max-width:395px){.lifeShortcut svg,.lTop a svg,.lPortraits .lFind label svg,.lDoors .num em{display:none}.lTop a{font-size:13px}.lDoors .num{font-size:11px}.sectionhead:has(.lifeShortcut){gap:7px}.lZoom button,#lPage button,.lStep a{width:29px;height:30px}.lZoom button:last-child{padding-inline:7px}.lZoom output{width:36px}.lTools,.lAges .lRow{padding-inline:7px}.lBranches i{display:none}}
+@media(max-width:395px){.lifeShortcut svg,.lPortraits .lFind label svg,.lDoors .num em{display:none}.lDoors .num{font-size:11px}.sectionhead:has(.lifeShortcut){gap:7px}#lPage button,.lStep a{width:29px;height:30px}.lTools,.lAges .lRow{padding-inline:7px}.lBranches i{display:none}}
 
 
-.lGesture{display:none;color:var(--muted);font-size:12px;margin:9px 4px 0}
 .lRoot:before{width:calc(15.625% + 2px)}
 @media(max-width:860px){
  .lDiagram.lCompact{min-height:200px}
@@ -153,14 +163,10 @@
 @media(max-width:640px){
  .lRoot:before{width:calc(13.79% + 2px)}
  .lDiagram.lCompact{min-height:154px}
- .lAges .lRow select{width:42%}
 }
 @media(max-width:374px){
  .sectionhead:has(.lifeShortcut) .num,.lDoors .sectionhead .num{display:none}
  .lDoors .sectionhead:first-child .quiet{font-size:13px}
- .lAges .lRow:last-child span{max-width:65%}
- .lAges .lRow select{max-width:41%;font-size:12px}
+
  .lBranches a{gap:3px;padding-inline:5px}
 }
-@media(pointer:coarse),(max-width:760px){.lGesture{display:block}}
-

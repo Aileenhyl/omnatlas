@@ -131,6 +131,18 @@ function drawDoors(){
   }
  }
 }
+
+// 六个图谱共用同一栏，旧的图谱与物种直达链接仍可用。
+function atlasHeading(active){
+ const tabs=[['sky','天球星图','stars'],['earth','世界地图','globe'],['elements','元素周期表','atom'],['tree','生命之树','leaf'],['kin','亲缘比较','compare'],['time','地质年代轴','fossil']];
+ const current=tabs.find(([k])=>k===active);
+ return `${heading('交互图谱')}<div class="mapHead sharedAtlas"><h1>${current[1]}</h1>
+  <div class="modes" role="navigation" aria-label="切换图谱">${tabs.map(([k,name,icon],i)=>{
+   const url=i<3?modeUrl(k):k==='tree'?'#life':link('life',{mode:k});
+   return `<a class="${active===k?'pick':''}" href="${url}" ${active===k?'aria-current="page"':''}>${I(icon,17)}${name}</a>`
+  }).join('')}</div></div>`
+}
+
 function showAtlas(){
  const mode=['earth','elements'].includes(state.mode)?state.mode:'sky',sky=mode==='sky',periodic=mode==='elements';
  const list=periodic?elements():pointsFor(mode).map(p=>p.r);
@@ -140,9 +152,7 @@ function showAtlas(){
  document.title=atlasNames[mode]+' · 万象志';
  const options=[...new Set(list.map(r=>periodic?r.f.元素类别:r.c))];
  const colors=periodic?atomColors:sky?skyColors:earthColors;
- app.innerHTML=`<div class="wrap page atlas">${heading('交互图谱')}
- <div class="mapHead"><h1>${atlasNames[mode]}</h1>
- <div class="modes">${Object.entries(atlasNames).map(([k,n],i)=>`<a class="${mode===k?'pick':''}" href="${modeUrl(k)}">${I(['stars','globe','atom'][i],17)}${n}</a>`).join('')}<a href="#life">${I('leaf',17)}生命之树</a></div></div>
+ app.innerHTML=`<div class="wrap page atlas">${atlasHeading(mode)}
  <div class="mapTools"><div class="mapFind"><label>${I('search',17)}<input id="mq" type="search" aria-label="图内查找" autocomplete="off" maxlength="70" placeholder="${periodic?'搜索元素、符号或原子序数':sky?'定位天体，如 M31、天狼星':'定位地名，如 长江、冰岛'}"></label><div id="mapHits" hidden></div></div>
  <select id="mc" aria-label="图谱类型">${opt('',periodic?'全部元素类别':sky?'全部天体类型':'全部地理类型','')}${options.map(c=>opt(c,c,'')).join('')}</select>
  <span class="mcount" id="mcount"></span></div>
@@ -151,7 +161,7 @@ function showAtlas(){
  <div class="mag"><button aria-label="放大" id="zoomIn">${I('plus',18)}</button><button aria-label="缩小" id="zoomOut">−</button><button id="resetMap">全图</button></div>
  <div id="tipMap" hidden></div></div>`}
  <div class="legend">${Object.entries(colors).map(([k,c])=>`<span style="--c:${c}">${k}</span>`).join('')}</div>
- <p class="mapHint">${periodic?'点选元素查看参数。<span class="gHintTouch">双指捏合缩放</span><span class="gHintMouse">滚轮缩放</span>，拖动平移。镧系与锕系在表下方单列。':sky?'点选天体，拖动平移，<span class="gHintTouch">双指捏合或点按按钮缩放。</span><span class="gHintMouse">滚轮或按钮缩放。</span>横轴为赤经，向左递增，纵轴为赤纬。按 J2000 坐标绘制，点的大小仅区分类别，不代表亮度或当晚观测条件。':'点选地名，拖动平移，<span class="gHintTouch">双指捏合或点按按钮缩放。</span><span class="gHintMouse">滚轮或按钮缩放。</span>底图来自 Natural Earth，点代表地理对象的大致位置。河流等线状地物仅标出其中一段。'} <a href="#about">查看来源</a></p></section>
+ <p class="mapHint">${periodic?'点选元素查看参数。<span class="atomHint">双指捏合或滚轮缩放，拖动平移。</span>镧系与锕系在表下方单列。':sky?'点选天体，拖动平移，<span class="gHintTouch">双指捏合或点按按钮缩放。</span><span class="gHintMouse">滚轮或按钮缩放。</span>横轴为赤经，向左递增，纵轴为赤纬。按 J2000 坐标绘制，点的大小仅区分类别，不代表亮度或当晚观测条件。':'点选地名，拖动平移，<span class="gHintTouch">双指捏合或点按按钮缩放。</span><span class="gHintMouse">滚轮或按钮缩放。</span>底图来自 Natural Earth，点代表地理对象的大致位置。河流等线状地物仅标出其中一段。'} <a href="#about">查看来源</a></p></section>
  <aside id="mapInfo" aria-live="polite"></aside></div></div>`;
  const box=$('#mapInfo'),mq=$('#mq'),hits=$('#mapHits'),mc=$('#mc');
  let visible=list,renderer=null;
@@ -188,14 +198,24 @@ function showAtlas(){
  if(!periodic)renderer=mapRenderer(mode,select);
  else {
   const area=$('.atomScroll'),button=$('#scaleAtoms');
-  renderer=omniZoom14.frame(area,$('#periodic'),{max:5,onChange(z){
-   area.classList.toggle('g14-details',z>=1.45);
-   button.textContent=z>1?'查看全表':'放大表格';
-   button.title='当前倍率 '+z.toFixed(1)+'×'
-  }});
+  const compact=window.matchMedia('(max-width:710px)');
+  let controls=null;
+  function fitTable(){
+   controls?.dispose();controls=null;area.classList.remove('g14-details');
+   button.hidden=!compact.matches;
+   if(!compact.matches)return;
+   controls=omniZoom14.frame(area,$('#periodic'),{max:5,onChange(z){
+    area.classList.toggle('g14-details',z>=1.45);
+    button.textContent=z>1?'查看全表':'放大表格';
+    button.title='当前倍率 '+z.toFixed(1)+'×'
+   }});
+  }
+  renderer={focus(el){controls?.focus(el)},dispose(){compact.removeEventListener('change',fitTable);controls?.dispose()}};
+  compact.addEventListener('change',fitTable);fitTable();
   button.onclick=()=>{
-   if(renderer.scale>1)renderer.reset();
-   else renderer.zoomBy(Math.max(1.4,850/area.clientWidth));
+   if(!controls)return;
+   if(controls.scale>1)controls.reset();
+   else controls.zoomBy(Math.max(1.45,850/area.clientWidth));
    select(focus,true,false)
   }
  }
