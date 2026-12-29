@@ -141,7 +141,7 @@ function showAtlas(){
  const options=[...new Set(list.map(r=>periodic?r.f.元素类别:r.c))];
  const colors=periodic?atomColors:sky?skyColors:earthColors;
  app.innerHTML=`<div class="wrap page atlas">${heading('交互图谱')}
- <div class="mapHead"><h1>${atlasNames[mode]}</h1>
+ <div class="mapHead"><h1>${atlasNames[mode]}</h1><a class="toNetwork" href="#network">${network13.tagIcon(16)}万物关联 ${I('next',14)}</a>
  <div class="modes">${Object.entries(atlasNames).map(([k,n],i)=>`<a class="${mode===k?'pick':''}" href="${modeUrl(k)}">${I(['stars','globe','atom'][i],17)}${n}</a>`).join('')}</div></div>
  <div class="mapTools"><div class="mapFind"><label>${I('search',17)}<input id="mq" type="search" aria-label="图内查找" autocomplete="off" maxlength="70" placeholder="${periodic?'搜索元素、符号或原子序数':sky?'定位天体，如 M31、天狼星':'定位地名，如 长江、冰岛'}"></label><div id="mapHits" hidden></div></div>
  <select id="mc" aria-label="图谱类型">${opt('',periodic?'全部元素类别':sky?'全部天体类型':'全部地理类型','')}${options.map(c=>opt(c,c,'')).join('')}</select>
