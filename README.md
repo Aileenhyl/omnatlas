@@ -2,7 +2,20 @@
 
 **[打开万象志](https://aileenhyl.github.io/omnatlas/)**
 
-V1.5.1 收录 **101,424 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+V1.6「宇宙尺度」收录 **101,424 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+
+## V1.6 · 宇宙尺度
+
+在「图谱 → 宇宙探索」切换以下视图，原有的[天球星图](https://aileenhyl.github.io/omnatlas/#atlas?mode=sky)也保留在这里。
+
+- [三维太阳系](https://aileenhyl.github.io/omnatlas/#atlas?mode=solar)展示太阳、八大行星、5 颗矮行星与 21 颗天然卫星。可跟随天体、进入卫星系统、设置 UTC 日期、暂停或倒放，流速从每秒 1 小时至每秒 1 年。拖动旋转，切换平移后拖动画面，用电脑滚轮或触屏双指缩放。
+- 观赏模式压缩轨道并放大天体。真实大小模式统一直径比例，真实距离模式在同一系统内统一轨道比例。俯视能减少投影缩短。球面、光照和小天体带为程序生成的科普示意。
+- [天体对比](https://aileenhyl.github.io/omnatlas/#atlas?mode=size&set=Earth,Jupiter,Sun,Betelgeuse)可在 36 个对象中选择 2 至 4 个，按平均直径比较或等大查看。以首列为基准计算球形近似体积比。参宿四使用 [Joyce 等（2020）](https://arxiv.org/abs/2006.09837) 的模型估计，资料不足的物理量以横线显示。
+- [尺度尺](https://aileenhyl.github.io/omnatlas/#atlas?mode=scale)以米为单位连续滑动对数标尺，覆盖从质子到可观测宇宙的 27 个代表对象和距离。可选择较小对象作为同比例参照。注意测量口径，尺度尺的地球和木星使用赤道直径，天体对比使用平均直径。
+- [宇宙时间轴](https://aileenhyl.github.io/omnatlas/#atlas?mode=era)分 14 个节点讲解早期宇宙、首批恒星、日地系统和生命演化，可接入[地质年代轴](https://aileenhyl.github.io/omnatlas/#life?mode=time)。节点间距不表示时间长度。
+- [本版补图](https://aileenhyl.github.io/omnatlas/#browse?kind=images16)为 81 个条目补充在线天文影像，保留 NASA 影像编号、标题、署名、原始页面和[使用指引](https://www.nasa.gov/nasa-brand-center/images-and-media/)。全站 19,665 条记录已配图，含按需加载的在线图片。[天文导读](https://aileenhyl.github.io/omnatlas/#browse?kind=notes16)补充 80 篇中文解说，原始资料随文列出。
+
+行星位置按 [JPL 近似公式](https://ssd.jpl.nasa.gov/planets/approx_pos.html)表 1 计算，适用 1800 至 2050 年，地球以地月质心表示。矮行星以 2026-06-09 的 [SBDB](https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html) 或 [Horizons](https://ssd.jpl.nasa.gov/horizons/) 数据作二体近似。卫星取 [JPL 平均根数](https://ssd.jpl.nasa.gov/sats/elem/)，只展示局部轨道，忽略进动和摄动。不可用于精密观测预报。更多来源见各视图「数据与方法」和[资料与署名](https://aileenhyl.github.io/omnatlas/#about)。
 
 ## V1.5.1 · 世界地图
 
@@ -55,7 +68,7 @@ V1.5.1 收录 **101,424 条记录**，覆盖八个分馆。可按中文名、别
 
 ## 分类查询
 
-打开任一分馆，在类型下方选择「组合筛选」。例如在动物世界选昆虫，再依次选择鳞翅目和凤蝶科。点选条目中的科名或所在星座，也能查看相同分类的其他条目。资料类型可选「深度图鉴」「本次补图」「附有影像」「内置影像」等。切换分馆时会保留资料类型。
+打开任一分馆，在类型下方选择「组合筛选」。例如在动物世界选昆虫，再依次选择鳞翅目和凤蝶科。点选条目中的科名或所在星座，也能查看相同分类的其他条目。
 
 ## 来源与许可
 
@@ -81,3 +94,5 @@ species14.js 在原目录后保留南极磷虾、浮游植物、磷虾、硅藻�
 V1.5 的 catalog15_1.js、catalog15_2.js 和 catalog15_3.js 按顺序追加物种。plants15.js、traits15.js、rocks15.js、nature15.js、records15.js 和 images15.js 根据原索引写入资料，range15.js 提供地图、自然札记及来源展示。更新数据时需同时核对索引和站内标识。
 
 V1.5.1 的 world151.js 共享底图和图例。relief151.js、climate151.js、hydro151.js 在首次选择对应图层时按需加载。请在本地保留这些文件。
+
+V1.6 的 orbits160.js 保存轨道与物理参数，space160.js、scale160.js、era160.js 负责宇宙探索视图。photos160.js 和 essay160.js 按原目录索引和名称补充资料，须在名录载入后执行。

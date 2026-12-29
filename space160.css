@@ -1,0 +1,135 @@
+/* V1.6 · 宇宙探索 */
+.uTabs,.uTop,.uModes,.uOptions,.uOptions label,.uGrid,.uTime,.uClock,.uPlay,.uCardActions,.uFloat,.uIdentity,.uOsd,.uCompare,#uPicks,#uPicks>div,.uModes button,#uAdd,#uReturn,.uTime button{display:flex;align-items:center}
+.uTabs{gap:27px;line-height:1.5;color:#b5c4d7;font-size:15px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.uTabs a{padding:2px 1px 11px;border-bottom:2px solid transparent;white-space:nowrap}
+.uTabs a:hover,.uTabs a[aria-current]{color:var(--gold)}
+.uTabs [aria-current]{border-color:var(--gold)}
+.uTabs+.mapTools{margin-top:0}
+.uTop,.uTime,.uOsd{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.uTop{margin-bottom:13px}
+.uModes{gap:3px;background:#101b2a;border:1px solid #ffffff24;padding:3px;border-radius:12px}
+.uModes button,.uFloat button,.uTime button,#uAdd,#uReturn{font-size:14px;color:#c2d1e3;padding:8px 15px;border-radius:9px;line-height:1.5;white-space:nowrap;justify-content:center}
+.uModes button[aria-pressed=true],.uFloat button[aria-pressed=true]{color:#a8e9d6;background:#204042;box-shadow:inset 0 0 0 1px #90e7c51a}
+.uModes button:hover,.uOptions label:hover,.uFloat button:hover,.uTime button:hover,#uReturn:hover,.uCompare:hover,#uAdd:hover{color:white}
+.uOptions{gap:18px;flex-wrap:wrap;color:#bfcce0;font-size:14px}
+.uOptions label{gap:6px;cursor:pointer}
+.uOptions input{width:16px;height:16px;accent-color:#99d9c3;margin:0;cursor:pointer}
+.uGrid{align-items:flex-start;gap:18px}
+.uScene,.uCard,.uLineup{background:#0f1928;border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0}
+.uScene{flex:1}
+.uViewport{position:relative;isolation:isolate}
+#uBoard{display:block;width:100%;height:clamp(435px,38vw,625px);cursor:grab;outline-offset:-4px}
+#uBoard:active{cursor:grabbing}
+.uOsd{position:absolute;left:19px;right:19px;top:14px;pointer-events:none;font:13px/1.5 system-ui;color:#a9bdd5;letter-spacing:.05em}
+#uLabelTop:before{content:"";display:inline-block;width:6px;height:6px;margin:0 7px 2px 0;border-radius:50%;background:#90d5be;box-shadow:0 0 8px #71e9b999}
+.uFloat{position:absolute;bottom:14px;right:15px;gap:5px}
+#uReturn,.uFloat button{background:#142237e8;border:1px solid #9fbcdc42;backdrop-filter:blur(8px);font-size:13px;padding:5px 9px;min-width:34px;height:34px}
+#uMin,#uMax{font-size:19px;line-height:1;padding:5px}
+#uReturn{position:absolute;left:12px;bottom:14px;gap:2px}
+.uTime{background:#101c2d;border-top:1px solid var(--line);padding:12px 14px}
+.uClock,.uPlay{gap:7px}
+.uTime button,#uAdd{height:36px;background:#17263a;border:1px solid var(--line);padding:6px 11px;font-size:13px}
+#uRun{color:var(--gold);background:#eed29812;border-color:#dab88640;min-width:69px}
+.uClock input,.uPlay select,.uCard select,#uPicks select{height:36px;min-width:0;color:#d8e4f4;background-color:#0c1523;font-size:14px;border:1px solid var(--line);border-radius:9px}
+.uClock input{padding:0 8px;width:145px}
+.uClock span{font-size:13px;color:#afc0d7;min-width:70px;font-variant-numeric:tabular-nums}
+.uCard{width:clamp(264px,22vw,322px);padding:17px}
+.uCard select{width:100%;height:39px;font-size:15px}
+.uIdentity{gap:8px;margin:14px 0 10px}
+.uIdentity canvas{display:block;width:49%;max-width:165px;aspect-ratio:282/212}
+.uIdentity h2{font-size:clamp(20px,1.55vw,25px);color:#fff3df}
+.uIdentity i{font:italic 16px/1.5 Georgia,serif;color:#aac1db}
+.uIdentity small{color:#b4c6db;font-size:12px}
+.uCard dl{margin:4px 0 14px}
+.uCard dl>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:9px 0;font-size:14px;border-bottom:1px solid #ffffff15}
+.uCard dd{text-align:right;color:#d9e5f4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.uCard .primary,.uCard .linebtn{height:38px;font-size:14px;width:100%}
+.uCardActions{gap:8px;margin-bottom:10px}
+.uCardActions button{flex:1;white-space:nowrap;padding:0 8px}
+.uCompare{justify-content:center;gap:5px;color:#e6c58e;font-size:13px;margin-top:15px}
+.uUnder{margin:15px 0}
+.uHint,#uText,.uMethod p,.uMatrix p{font-size:13px;color:#a7b9cf;line-height:1.9}
+.uMethod{border-top:1px solid var(--line);padding:16px 0;margin-top:19px}
+.uMethod summary{color:var(--gold);cursor:pointer;font-size:14px}
+.uMethod section{margin:17px 0 0;line-height:1.8}
+.uMethod .outside{margin:4px 13px 0 0;font-size:13px}
+.uSets button{font-size:13px}
+#uPicks{gap:11px;flex-wrap:wrap;margin:14px 0}
+#uPicks>div{min-width:0;flex:1;position:relative}
+#uPicks select{flex:1;width:100%;height:40px}
+#uPicks>div button{height:38px;width:30px;flex:none;color:#afc2d8}
+#uAdd{gap:5px}
+#uBodies{display:block;width:100%;height:clamp(190px,23vw,355px)}
+#uNames{display:grid;grid-template-columns:repeat(var(--uN),minmax(0,1fr));text-align:center;gap:0;padding:13px 0;font-size:17px;font-family:var(--serif);color:var(--gold)}
+#uNames small{display:block;color:#b4c7dc;font:13px/1.6 system-ui;margin-top:3px}
+#uText{margin:13px 0;color:#c5d2e0;font-size:14px}#uText b{color:var(--gold)}
+.uMatrix{overflow-x:auto;margin:14px 0 9px}
+.uMatrix table{width:100%;min-width:0;background:#0e1928;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.uMatrix th,.uMatrix td{padding:13px 11px;border:1px solid var(--line);text-align:center;overflow-wrap:anywhere;white-space:normal;font-variant-numeric:tabular-nums}
+.uMatrix th:first-child{width:148px;color:#bfcee0}
+.uMatrix th{font-weight:500;color:var(--gold)}
+.uMatrix p{margin-top:7px}
+@media(max-width:1120px){
+ .uTime{padding:10px}.uClock input{width:138px}.uTime button{padding:6px 8px}
+ .uTime select,.uTime input{font-size:13px}
+ .uGrid{gap:12px}
+}
+@media(max-width:925px){
+ .uGrid{display:block}
+ .uCard{width:auto;margin-top:12px;display:grid;grid-template-columns:36% minmax(0,1fr);gap:8px 20px}
+ #uBrief{display:contents}
+ .uIdentity{grid-column:1;margin:0}
+ .uCard dl{grid-column:2;grid-row:1/5;margin:0}
+ .uCard .primary,.uCardActions,.uCompare{grid-column:1;margin:0}
+ #uBoard{height:clamp(360px,59vw,495px)}
+ .uOptions{gap:14px}
+ .uOptions label{font-size:13px}
+}
+@media(max-width:710px){
+ .uTabs{gap:0;justify-content:space-between;font-size:13px;margin:0 0 13px}
+ .uTabs a{padding:0 0 9px;letter-spacing:0}
+ .uModes{width:100%}.uModes button{flex:1;padding:6px 2px;font-size:13px}
+ .uTop{margin-bottom:10px;gap:10px}
+ .uOptions{width:100%;justify-content:space-around;gap:5px}
+ .uOptions label{font-size:12px;padding:2px 0;gap:4px}
+ .uOptions input{width:14px;height:14px}
+ #uBoard{height:clamp(312px,78vw,410px)}
+ .uOsd{left:12px;right:12px;top:10px;font-size:12px}
+ .uFloat{right:9px;bottom:9px;gap:4px}
+ .uFloat button,#uReturn{min-width:29px;height:31px;font-size:12px;padding:5px 8px}
+ #uReturn{left:8px;bottom:9px}
+ .uTime{gap:8px;padding:9px 10px}
+ .uPlay,.uClock{width:100%;justify-content:space-between}
+ .uPlay select{flex:1;max-width:175px}
+ .uClock input{width:45%;max-width:177px;min-width:125px}
+ .uClock span{font-size:12px}
+ .uTime button{min-width:54px}
+ .uCard{display:block;padding:14px}
+ #uBrief{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .uIdentity,.uCard dl,.uCompare{grid-column:1/-1;grid-row:auto}
+ .uIdentity{justify-content:center;margin-top:5px}
+ .uIdentity canvas{width:125px}
+ .uCard dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+ .uCard dl>div{display:block;font-size:13px;padding:6px 0}
+ .uCard dd{text-align:left;margin-top:3px}.uCard .primary,.uCardActions{grid-column:1/-1}
+ .uCard .primary{font-size:14px}
+ #uPicks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #uPicks select{font-size:13px;height:36px;padding-left:8px}
+ #uPicks>div button{width:24px}
+ #uBodies{height:clamp(120px,36vw,192px)}
+ #uNames{font-size:14px;padding:9px 0}
+ #uNames small{font-size:11px}
+ #uText,.uHint{font-size:12px}
+ .uMatrix th,.uMatrix td{padding:9px 4px;font-size:12px}
+ .uMatrix th:first-child{width:68px}
+ .uMatrix sup,#uNames sup{font-size:.74em}
+}
+@media(max-width:385px){
+ .uTabs a{font-size:11.5px}
+ .uFloat button{padding-inline:5px}
+ .uTime{padding:8px}
+ .uClock,.uPlay{gap:4px}
+ .uClock input{padding:0 4px}
+ .uOptions label{font-size:11.5px}
+}
+

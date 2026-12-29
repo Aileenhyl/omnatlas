@@ -138,13 +138,13 @@ function drawDoors(){
  }
 }
 
-// 六个图谱共用同一栏，旧的图谱与物种直达链接仍可用。
+// 六类图谱共用同一栏，旧的图谱与物种直达链接仍可用。
 function atlasHeading(active){
- const tabs=[['sky','天球星图','stars'],['earth','世界地图','globe'],['elements','元素周期表','atom'],['tree','生命之树','leaf'],['kin','亲缘比较','compare'],['time','地质年代轴','fossil']];
+ const tabs=[['sky','宇宙探索','orbit'],['earth','世界地图','globe'],['elements','元素周期表','atom'],['tree','生命之树','leaf'],['kin','亲缘比较','compare'],['time','地质年代轴','fossil']];
  const current=tabs.find(([k])=>k===active);
  return `${heading('交互图谱')}<div class="mapHead sharedAtlas"><h1>${current[1]}</h1>
   <div class="modes" role="navigation" aria-label="切换图谱">${tabs.map(([k,name,icon],i)=>{
-   const url=i<3?modeUrl(k):k==='tree'?'#life':link('life',{mode:k});
+   const url=k==='sky'?modeUrl('solar'):i<3?modeUrl(k):k==='tree'?'#life':link('life',{mode:k});
    return `<a class="${active===k?'pick':''}" href="${url}" ${active===k?'aria-current="page"':''}>${I(icon,17)}${name}</a>`
   }).join('')}</div></div>`
 }
@@ -159,7 +159,7 @@ function showAtlas(){
  const options=[...new Set(list.map(r=>periodic?r.f.元素类别:r.c))];
  const colors=periodic?atomColors:sky?skyColors:earthColors;
  app.innerHTML=`<div class="wrap page atlas">${atlasHeading(mode)}
- ${mode==='earth'?nature15.switcher(false):''}
+ ${mode==='earth'?nature15.switcher(false):sky?space160.bar('sky'):''}
  <div class="mapTools"><div class="mapFind"><label>${I('search',17)}<input id="mq" type="search" aria-label="图内查找" autocomplete="off" maxlength="70" placeholder="${periodic?'搜索元素、符号或原子序数':sky?'定位天体，如 M31、天狼星':'定位地名，如 长江、冰岛'}"></label><div id="mapHits" hidden></div></div>
  <select id="mc" aria-label="图谱类型">${opt('',periodic?'全部元素类别':sky?'全部天体类型':'全部地理类型','')}${options.map(c=>opt(c,c,'')).join('')}</select>
  <span class="mcount" id="mcount"></span></div>

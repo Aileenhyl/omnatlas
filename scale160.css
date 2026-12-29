@@ -1,0 +1,84 @@
+/* 宇宙尺度尺 */
+.s16{--mint:#a3e3d0;color:#e6edf3}
+.s16nav,.s16nav>div,.s16walk,.s16controls,.s16hint,.s16sources,.s16ref label,.s16top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.s16nav{margin-bottom:14px;flex-wrap:wrap}
+.s16nav>div{gap:3px;border:1px solid var(--line);border-radius:13px;padding:4px;background:#101c2a}
+.s16nav button{padding:7px 15px;font-size:14px;color:#b5c7d7;border-radius:9px}
+.s16nav button:hover{color:#fff}
+.s16nav button[aria-pressed=true]{color:var(--mint);background:#244443}
+.s16 select{height:41px;max-width:100%;background-color:#111e2d;color:#dfebf5;font-size:14px;border:1px solid var(--line);border-radius:11px}
+.s16nav select{min-width:212px}
+.s16body{display:grid;grid-template-columns:minmax(0,1fr) minmax(282px,26%);gap:18px;align-items:start}
+.s16left,.s16card{min-width:0;background:#101b2a;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.s16field{position:relative;height:clamp(357px,32vw,503px);overflow:hidden;isolation:isolate;touch-action:none;user-select:none;background:radial-gradient(ellipse at 65% 46%,#173a4d85 0%,#0c1a2a33 50%,transparent 73%),#07121f}
+.s16field:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#a1cde52d .8px,transparent .95px) center/25px 25px;z-index:-1}
+.s16top{position:absolute;left:20px;right:20px;top:14px;font-size:13px;color:#9eb9ca}
+#s16exp{font:16px/1.3 Georgia,serif;color:#e6c893}
+.s16scene,.s16labels{position:absolute;inset:48px 0 76px}
+.s16scene button,.s16labels button{position:absolute;left:23%;top:50%;transform:translate(-50%,-50%);min-width:0;aspect-ratio:1;isolation:isolate}
+.s16scene button:before{position:absolute;content:'';width:112%;height:112%;border-radius:50%;border:1px solid #b0cddd20;z-index:-1;box-shadow:0 0 0 1px #a8d5e50a,0 0 80px #75bdd111 inset,0 0 60px #7dabc411}
+.s16scene button:hover:before{border-color:#ffd69178}
+.s16scene .s16tiny:before{width:10px;height:10px;border:1px dashed #b7d2ec91}
+.s16scene button:after{content:'';position:absolute;width:108%;height:108%;min-width:30px;min-height:30px}
+.s16scene svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+.s16scene #s16b,.s16labels #s16lb{left:65%}
+.s16solo #s16a,.s16solo #s16la{display:none}
+.s16solo #s16b,.s16solo #s16lb{left:50%}
+.s16labels{top:auto;bottom:13px;height:54px}
+.s16labels button{aspect-ratio:auto;display:block;width:43%}
+.s16labels b{display:block;font:600 18px/1.5 var(--serif)}
+.s16labels small{font:14px/1.6 Georgia,serif;color:var(--mint)}
+.s16rail{border-top:1px solid var(--line);padding:11px 19px 12px}
+.s16controls,.s16walk{gap:16px}
+.s16controls button,.s16walk button{width:34px;height:34px;flex:none;font-size:20px;border:1px solid #ffffff20;background:#192939;border-radius:10px}
+.s16track{position:relative;flex:1;margin:0 8px 19px;height:32px}
+.s16track>div:first-child,.s16ticks{position:absolute;inset:0;pointer-events:none}
+.s16track i{position:absolute;top:4px;width:1px;height:6px;background:#a4cccd7e}
+.s16track input{appearance:none;position:absolute;inset:0 auto 0 -8px;width:calc(100% + 16px);height:32px;cursor:ew-resize;background:transparent;margin:0;padding:0;border:0;border-radius:0}
+.s16track input::-webkit-slider-runnable-track{border-radius:10px;height:4px;background:linear-gradient(90deg,#7796d0,#78c0ae,#e8c38a)}
+.s16track input::-moz-range-track{border-radius:10px;height:4px;background:linear-gradient(90deg,#7796d0,#78c0ae,#e8c38a)}
+.s16track input::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border:3px solid #ffedc7;margin-top:-6px;border-radius:50%;background:#916f4e;box-shadow:0 0 11px #ffdc9a88}
+.s16track input::-moz-range-thumb{width:12px;height:12px;border:3px solid #ffedc7;border-radius:50%;background:#916f4e}
+.s16ticks span{position:absolute;top:24px;transform:translateX(-50%);font:13px Georgia;color:#b0c3d6}
+.s16hint{font-size:12px;color:#9bb2c6}.s16hint i{font-style:normal}.s16hint em{display:none}
+.s16card{padding:19px 21px}
+.s16walk{font:14px Georgia;color:#a6bccd}
+.s16walk button{height:31px;width:31px}
+#s16info h2{font-size:26px;margin:18px 0 8px}
+.s16value{font:21px/1.6 var(--serif);color:var(--mint)}
+.s16value small{display:block;font:13px/1.7 system-ui,sans-serif;color:#96b1bd}
+#s16info p,.s16ref p{font-size:14px;line-height:1.85;color:#c6d1df;margin-top:14px}
+.s16sources{margin:12px 0 6px;flex-wrap:wrap;color:var(--gold);font-size:13px}
+.s16sources a,.s16sources a.outside{display:inline-flex;align-items:center;gap:6px;font-size:13px;overflow-wrap:anywhere}
+.s16ref{border-top:1px solid var(--line);margin-top:17px;padding-top:16px}
+.s16ref label{font-size:14px;white-space:nowrap}
+.s16ref select{min-width:0;font-size:13px;height:36px;max-width:68%}
+.s16ref strong{color:var(--gold);white-space:nowrap;font-weight:500}
+.s16note{font-size:13px;line-height:1.9;color:#97afc2;margin-top:15px}
+.s16note .outside{display:inline-flex;margin:0;font-size:13px}
+@media(max-width:945px){
+ .s16nav button{padding-inline:10px}.s16body{gap:12px}.s16card{padding:15px}
+}
+@media(max-width:850px){
+ .s16body{grid-template-columns:100%}.s16card{position:relative}.s16walk{position:absolute;top:14px;right:16px;gap:10px}
+ #s16info h2{margin:0 120px 6px 0;font-size:22px}
+ .s16field{height:320px}.s16value{font-size:19px}
+ .s16nav select{min-width:165px}
+}
+@media(max-width:710px){
+ .s16nav{gap:9px}.s16nav>div,.s16nav select{width:100%}
+ .s16nav button{padding:7px 0;flex:1;font-size:13px;white-space:nowrap}
+ .s16field{height:clamp(230px,65vw,312px)}
+ .s16top{left:13px;right:13px;top:10px;font-size:12px}
+ .s16scene{top:37px;bottom:59px}
+ .s16labels{bottom:6px;height:48px}
+ .s16labels b{font-size:15px}.s16labels small{font-size:12px}
+ .s16rail{padding:5px 10px 9px}.s16controls{gap:8px}
+ .s16track{margin-bottom:12px}.s16ticks span{font-size:11px}
+ .s16hint i{display:none}.s16hint em{display:inline}
+ #s16info p,.s16ref p{margin-top:8px;font-size:14px}
+ .s16note{font-size:12px}
+}
+@media(max-width:365px){.s16nav button{font-size:12px}.s16ticks span:nth-child(even):not(:last-child){display:none}.s16labels b{font-size:13px}.s16labels small{font-size:11.5px}.s16walk{gap:5px}#s16info h2{font-size:18px;margin-right:112px}}
+@media(pointer:coarse){.s16hint i{display:none}.s16hint em{display:inline}}
+
