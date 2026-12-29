@@ -8,7 +8,7 @@ const nature15=(()=>{
   ['动物寿命','HAGR · AnAge Build 15（2023 年 7 月 3 日），© João Pedro de Magalhães。按种名和科名核对，筛选并翻译。仅列该版本收录的个体最大寿命，区分野外和圈养，不能据此推断平均寿命。','https://genomics.senescence.info/species/index.html','AnAge','https://genomics.senescence.info/legal.html','使用说明','https://creativecommons.org/licenses/by/3.0/','CC BY 3.0'],
   ['矿物鉴别','精选条目参考 J. W. Anthony、R. A. Bideaux、K. W. Bladh 和 M. C. Nichols 编《Handbook of Mineralogy》等逐条列明的资料。部分矿物符号、硬度和条痕来自 Wikidata 有参考来源的结构化声明，按矿物学名和已有符号核对。代表产地仅列举有记录的地点。','https://handbookofmineralogy.org/','矿物学手册','https://www.wikidata.org/','Wikidata','https://creativecommons.org/publicdomain/zero/1.0/','结构化数据 CC0']
  ];
- const url=(r,layer)=>link('atlas',{mode:'range',id:r?.id,layer});
+ const url=(r,layer)=>link('atlas',{mode:'range',id:r?.id,layer,...(route==='atlas'&&state.mode==='range'?world151.params():{})});
  const switcher=on=>`<div class="geoModes" role="navigation" aria-label="世界地图内容"><a href="#atlas?mode=earth" ${on?'':'aria-current="page"'}>自然地理</a><a href="#atlas?mode=range" ${on?'aria-current="page"':''}>物种分布</a></div>`;
  const note=r=>r.note15?`<section class="fieldNote"><h3>${I('book',17)}自然札记</h3><p>${esc(r.note15)}</p>${r.refs15.slice(0,2).map(([t,u])=>outside(u,t)).join(' ')}</section>`:'';
  function context(r){
@@ -60,14 +60,14 @@ const nature15=(()=>{
   app.innerHTML=`<div class="wrap page atlas geoPage">${atlasHeading('earth')}${switcher(true)}
    <div class="geoSearch"><form autocomplete="off" role="search"><label>${I('search',18)}<input id="gsInput" placeholder="搜索物种中文名或学名" maxlength="80" type="search" aria-label="搜索分布图物种"></label><div id="gsResults" hidden></div></form>
     <div class="geoExamples">${['银杏','大熊猫','向日葵','虎','捕蝇草','蓝鲸'].map(n=>byName.get(n)).filter(Boolean).map(m=>`<a href="${url(m)}" class="${m===r?'isChosen':''}">${esc(m.n)}</a>`).join('')}</div></div>
-   <div class="geoLayout"><section class="geoMap"><div class="geoTop"><div id="geoTabs" aria-label="分布资料类型"></div><div class="geoZoom"><button aria-label="缩小地图">−</button><button aria-label="放大地图">+</button><button>全图</button></div></div>
-    <div id="geoView"><div id="geoCanvas"><svg preserveAspectRatio="none" viewBox="0 0 1800 900" aria-hidden="true"><defs><pattern id="geoGrid" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M150 0H0V150" fill="none" stroke="#2c4b60" stroke-width="2" opacity=".48"/></pattern></defs><rect width="1800" height="900" fill="url(#geoGrid)"/><path d="${world}" fill="#224756" stroke="#518091" stroke-width="1.6"/><path d="M0 450H1800" stroke="#81b5c5" stroke-dasharray="11 12" opacity=".5"/></svg><div id="geoDots"></div></div></div>
-    <div id="geoLegend"></div><div id="geoAreas"></div></section>
+   ${world151.tools(true)}<div class="geoLayout"><section class="geoMap"><div class="geoTop"><div id="geoTabs" aria-label="分布资料类型"></div><div class="geoZoom"><button aria-label="缩小地图">−</button><button aria-label="放大地图">+</button><button>全图</button></div></div>
+    <div id="geoView"><div id="geoCanvas"><canvas id="rangeBase" aria-hidden="true"></canvas><div id="geoDots"></div></div></div>
+    ${world151.keyHtml()}<div id="geoLegend"></div><div id="geoAreas"></div></section>
     <aside class="geoCard"><div class="geoSpecies"><a href="${detailUrl(r)}">${smallIcon(r)}<span><b>${esc(r.n)}</b><small>${esc(r.e)}</small></span></a>${bm(r)}</div>
      <div id="geoSummary" aria-live="polite"></div>
      <a href="${detailUrl(r)}" class="linebtn">${I('book',16)}查看图鉴</a>
     </aside></div>
-    <p class="geoNote">底图由 Natural Earth 数据绘制。原生与引入图层标出代表地区，区域内的分布可能不连续。观测样本受采集时间、采集地点及报告习惯影响，无法据此确定原生范围或当地种群规模。 <a href="#about">数据与方法</a></p></div>`;
+    <p class="geoNote">原生与引入图层标出代表地区，区域内的分布可能不连续。观测样本受采集时间、采集地点及报告习惯影响，无法据此确定原生范围或当地种群规模。 <a href="#about">数据与方法</a></p></div>`;
   const input=$('#gsInput'),results=$('#gsResults'),view=$('#geoView'),dots=$('#geoDots'),list=$('#geoAreas'),info=$('#geoSummary'),tabs=$('#geoTabs'),legend=$('#geoLegend');
   const search=()=>{
    const t=input.value.trim();results.hidden=!t;if(!t)return;
@@ -139,7 +139,8 @@ const nature15=(()=>{
   };
   list.onclick=dots.onclick=e=>{const p=e.target.closest('[data-point]');if(p)select(Number(p.dataset.point),true)};
   draw();
-  disposeAtlas=()=>{closed=true;ctrl?.abort();zoom.dispose();document.removeEventListener('pointerdown',hide)}
+  const releaseMap=world151.distribution();
+  disposeAtlas=()=>{releaseMap();closed=true;ctrl?.abort();zoom.dispose();document.removeEventListener('pointerdown',hide)}
  }
  return {sources,context,note,cite,url,switcher,render}
 })();

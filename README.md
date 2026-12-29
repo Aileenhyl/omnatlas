@@ -2,7 +2,16 @@
 
 **[打开万象志](https://aileenhyl.github.io/omnatlas/)**
 
-V1.5「自然万象」收录 **101,424 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+V1.5.1 收录 **101,424 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+
+## V1.5.1 · 世界地图
+
+- [标准地图](https://aileenhyl.github.io/omnatlas/#atlas?mode=earth)、[地形](https://aileenhyl.github.io/omnatlas/#atlas?mode=earth&view=relief)、[温度带](https://aileenhyl.github.io/omnatlas/#atlas?mode=earth&view=belts)、[气温](https://aileenhyl.github.io/omnatlas/#atlas?mode=earth&view=climate)和[水系](https://aileenhyl.github.io/omnatlas/#atlas?mode=earth&view=hydro)采用等距经纬投影。切换版本会应用该图的默认线条。可单独开关等高线、等深线、五带界线、等温线、河流湖泊、经纬网和地名标记。当前底图、叠加项与月份写入地址栏，缩放和平移保留在当前视图中。[物种分布](https://aileenhyl.github.io/omnatlas/#atlas?mode=range&view=relief)也可切换底图和图层。
+- 自然地理视图中，关闭地名标记可点地图固定选点，在地形、温度带、气温和水系之间对照。地形与气温是网格近似值。搜索地名可以定位至相应图鉴。电脑可滚轮缩放、按住拖动，触屏可双指缩放、单指平移。
+- 地形采用 GEBCO Compilation Group (2025) [GEBCO 2025 Grid](https://doi.org/10.5285/37c52e96-24ea-67ce-e063-7086abc05f29) 经 [GMT](https://www.generic-mapping-tools.org/remote-datasets/earth-gebco.html) 滤波的 6′ 冰面高程数据。本站重采样至 10′，量化高程并绘制晕渲。等高线和等深线另经平滑、概化。负高程也可能位于陆地。仅供科普，不得用于航海或海上安全。详见 [GEBCO 使用条款](https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use)。
+- 气温采用 [NCEP/NCAR Reanalysis 1](https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html)。Data provided by NOAA PSL, Boulder, Colorado, USA, from [their website](https://psl.noaa.gov/)。原始数据为 [1991–2020 年距地表 2 米气温月平均值](https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/surface_gauss/air.2m.mon.ltm.1991-2020.nc)，原网格约 1.9°，本站插值至 0.5°。全年取十二个月气候平均值的等权平均。等温线间隔 10 °C。图示不代表实时天气或官方地图。
+- [五带](https://www.sinomaps.com/files/webfile/28e78dbd-3765-461c-b467-7b64172caeb8.pdf)按纬度划分。回归线、极圈用近似纬度 23.5° 和 66.5°。河流与水域据 Natural Earth 1∶5000 万 [河流](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-rivers-lake-centerlines/)和[湖泊、水库](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-lakes-reservoirs/)（v5.0.0，[公有领域](https://www.naturalearthdata.com/about/terms-of-use/)）分级与简化。水系没有覆盖全部支流和湖泊。
+- 首页保留今日万象和八个分馆。页脚的[专题索引](https://aileenhyl.github.io/omnatlas/#topics)汇集深度图鉴、自然札记、新增物种、影像及分类专题。图谱由主导航进入，浏览足迹在收藏中查看。
 
 ## V1.5 · 自然万象
 
@@ -70,3 +79,5 @@ V1.5「自然万象」收录 **101,424 条记录**，覆盖八个分馆。可按
 species14.js 在原目录后保留南极磷虾、浮游植物、磷虾、硅藻四条记录，追加物种名录。media14.js 与 timeline14.js 按索引补充配图、年代资料。修改目录须保留记录顺序。生命之树按需生成，旧收藏及详情链接继续使用由原条目名称和分馆生成的标识。
 
 V1.5 的 catalog15_1.js、catalog15_2.js 和 catalog15_3.js 按顺序追加物种。plants15.js、traits15.js、rocks15.js、nature15.js、records15.js 和 images15.js 根据原索引写入资料，range15.js 提供地图、自然札记及来源展示。更新数据时需同时核对索引和站内标识。
+
+V1.5.1 的 world151.js 共享底图和图例。relief151.js、climate151.js、hydro151.js 在首次选择对应图层时按需加载。请在本地保留这些文件。

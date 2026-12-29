@@ -163,18 +163,20 @@ function showAtlas(){
  <div class="mapTools"><div class="mapFind"><label>${I('search',17)}<input id="mq" type="search" aria-label="图内查找" autocomplete="off" maxlength="70" placeholder="${periodic?'搜索元素、符号或原子序数':sky?'定位天体，如 M31、天狼星':'定位地名，如 长江、冰岛'}"></label><div id="mapHits" hidden></div></div>
  <select id="mc" aria-label="图谱类型">${opt('',periodic?'全部元素类别':sky?'全部天体类型':'全部地理类型','')}${options.map(c=>opt(c,c,'')).join('')}</select>
  <span class="mcount" id="mcount"></span></div>
+ ${mode==='earth'?world151.tools():''}
  <div class="atlasLayout ${periodic?'periodic':''}"><section class="plot">
  ${periodic?'<div class="atomLine"><span id="atomSummary"></span><button id="scaleAtoms">放大表格</button></div><div class="atomScroll fitAtoms"><div id="periodic"></div></div>':`<div class="sheet"><canvas id="mapBoard" tabindex="0" aria-label="${atlasNames[mode]}。可拖动、点选，使用加减键缩放或方向键平移。"></canvas>
  <div class="mag"><button aria-label="放大" id="zoomIn">${I('plus',18)}</button><button aria-label="缩小" id="zoomOut">−</button><button id="resetMap">全图</button></div>
  <div id="tipMap" hidden></div></div>`}
+ ${mode==='earth'?'<div class="cartStrip"><output id="mapProbe">在地图上点选位置，查看经纬度</output></div>'+world151.keyHtml():''}
  <div class="legend">${Object.entries(colors).map(([k,c])=>`<span style="--c:${c}">${k}</span>`).join('')}</div>
- <p class="mapHint">${periodic?'点选元素查看参数。<span class="atomHint">双指捏合或滚轮缩放，拖动平移。</span>镧系与锕系在表下方单列。':sky?'点选天体，拖动平移，<span class="gHintTouch">双指捏合或点按按钮缩放。</span><span class="gHintMouse">滚轮或按钮缩放。</span>横轴为赤经，向左递增，纵轴为赤纬。按 J2000 坐标绘制，点的大小仅区分类别，不代表亮度或当晚观测条件。':'点选地名，拖动平移，<span class="gHintTouch">双指捏合或点按按钮缩放。</span><span class="gHintMouse">滚轮或按钮缩放。</span>底图来自 Natural Earth，点代表地理对象的大致位置。河流等线状地物仅标出其中一段。'} <a href="#about">查看来源</a></p></section>
- <aside id="mapInfo" aria-live="polite"></aside></div></div>`;
+ <p class="mapHint">${periodic?'点选元素查看参数。<span class="atomHint">双指捏合或滚轮缩放，拖动平移。</span>镧系与锕系在表下方单列。':sky?'点选天体，拖动平移，<span class="gHintTouch">双指捏合或点按按钮缩放。</span><span class="gHintMouse">滚轮或按钮缩放。</span>横轴为赤经，向左递增，纵轴为赤纬。按 J2000 坐标绘制，点的大小仅区分类别，不代表亮度或当晚观测条件。':'拖动平移，<span class="gHintTouch">双指捏合或点按按钮缩放。</span><span class="gHintMouse">滚轮或按钮缩放。</span>图鉴标记表示大致位置。'} <a href="#about">查看来源</a></p></section>
+ <aside id="mapInfo" aria-live="polite"></aside>${mode==='earth'?'<aside id="cartInfo" hidden aria-live="polite"></aside>':''}</div></div>`;
  const box=$('#mapInfo'),mq=$('#mq'),hits=$('#mapHits'),mc=$('#mc');
  let visible=list,renderer=null;
  function select(r,center=true,write=true){
   if(!r)return;focus=r;
-  if(write)history.replaceState({...history.state},'',link('atlas',{mode,id:r.id,c:mc.value||null}));
+  if(write)history.replaceState({...history.state},'',link('atlas',{mode,id:r.id,c:mc.value||null,...(mode==='earth'?world151.params():{})}));
   const info=periodic?[['原子序数',r.f.原子序数],['类别',r.f.元素类别],['标准状态',r.f.标准状态],['电子排布',r.f.电子排布],['电负性',r.f.电负性]]:
    sky?[['所在星座',r.f.所在星座],['赤经',r.f['赤经（J2000）']],['赤纬',r.f['赤纬（J2000）']],['星表编号',r.f.星表编号],['视星等',r.f.视星等||r.f['视星等（V 波段）']]]:
    [['经度',Math.abs(r.xy[0]).toFixed(2)+'° '+(r.xy[0]<0?'W':'E')],['纬度',Math.abs(r.xy[1]).toFixed(2)+'° '+(r.xy[1]<0?'S':'N')],['区域',r.f.区域],['地理分区',r.f.地理分区]];
@@ -193,7 +195,7 @@ function showAtlas(){
  function update(){
   const category=mc.value;
   visible=list.filter(r=>!category||category===(periodic?r.f.元素类别:r.c));
-  $('#mcount').textContent=(periodic?'显示元素':'图上显示')+' · '+num(visible.length)+' / '+num(list.length);
+  $('#mcount').textContent=(periodic?'显示元素':sky?'图上显示':'地理条目')+' · '+num(visible.length)+' / '+num(list.length);
   if(periodic){
    $('#periodic').innerHTML=Array.from({length:18},(_,i)=>`<small style="grid-column:${i+1};grid-row:1">${i+1}</small>`).join('')+
     list.map(r=>{let z=+r.f.原子序数,[x,y]=atomPosition(z);
@@ -202,7 +204,7 @@ function showAtlas(){
    $('#periodic').onclick=e=>{const b=e.target.closest('[data-atom]');if(b&&!b.disabled)select(ids.get(b.dataset.atom),false)}
   }else renderer.filter(category)
  }
- if(!periodic)renderer=mapRenderer(mode,select);
+ if(!periodic)renderer=mapRenderer(mode,select,jump);
  else {
   const area=$('.atomScroll'),button=$('#scaleAtoms');
   const compact=window.matchMedia('(max-width:710px)');
@@ -248,11 +250,11 @@ function showAtlas(){
  disposeAtlas=()=>{clearTimeout(timer);document.removeEventListener('click',clear);renderer?.dispose()}
 }
 
-function mapRenderer(mode,select){
+function mapRenderer(mode,select,locate){
  const cv=$('#mapBoard'),ctx=cv.getContext('2d'),bubble=$('#tipMap'),sky=mode==='sky',all=pointsFor(mode);
  const points=new Map(all.map(p=>[p.r,p]));
  let labels=[],visible=all,selected,category='',width=0,height=0,z=1,cx=.5,cy=.5,raf=0;
- const pad=26,clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+ const pad=sky?26:0,clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
  const ext=()=>{const w=(width-2*pad)*z,h=(height-2*pad)*z;return {w,h,x:width/2-cx*w,y:height/2-cy*h}};
  const color=p=>sky?skyColors[p.r.c]||'#a7cbff':earthColors[terrain(p.r)];
  function schedule(){if(!raf)raf=requestAnimationFrame(draw)}
@@ -269,26 +271,30 @@ function mapRenderer(mode,select){
   const {x,y,w,h}=ext();
   ctx.clearRect(0,0,width,height);ctx.lineWidth=1;
   ctx.save();ctx.beginPath();ctx.rect(pad,pad,width-2*pad,height-2*pad);ctx.clip();
-  if(!sky){ctx.save();ctx.translate(x,y);ctx.scale(w/1800,h/900);ctx.fillStyle='#21434f';ctx.fill(mapPath??=new Path2D(world));ctx.strokeStyle='#4d7b83';ctx.lineWidth=.7*1800/w;ctx.stroke(mapPath);ctx.restore()}
+  if(!sky)world151.paint(ctx,{x,y,w,h});
+  const grid=sky||world151.active('grid'),places=sky||world151.active('places');
   const step=z<1.6?(width<480?60:30):z<3?15:z<7?10:z<12?5:2;
   let xt=[],yt=[];
-  for(let a=-180;a<=180;a+=step){
+  for(let a=-180;grid&&a<=180;a+=step){
    const X=x+w*(a+180)/360;if(X<pad-1||X>width-pad+1)continue;
    ctx.fillStyle='#c1dcef22';ctx.fillRect(X,0,1,height);
    let ra=(180-a)/15,hh=Math.floor(ra),mm=Math.round((ra-hh)*60);
    xt.push([sky?hh+'ʰ'+(mm?String(mm).padStart(2,'0')+'ᵐ':''):Math.abs(a)+'°'+(a<0?'W':a?'E':''),X])
   }
-  for(let a=-90;a<=90;a+=step===60?45:step){
+  for(let a=-90;grid&&a<=90;a+=step===60?45:step){
    const Y=y+h*(90-a)/180;if(Y<pad-1||Y>height-pad+1)continue;
+   if(!sky&&a===0&&world151.active('zones'))continue;
    ctx.fillStyle=a===0?'#c1dcef55':'#c1dcef22';ctx.fillRect(0,Y,width,1);
    yt.push([(a>0?'+':'')+a+'°',Y])
   }
-  for(let i=visible.length-1;i>=0;i--){
+  if(!sky)world151.latitudes(ctx,{x,y,w,h},0,width);
+  if(places)for(let i=visible.length-1;i>=0;i--){
    const p=visible[i],X=x+p.x*w,Y=y+p.y*h;
    if(X<pad||Y<pad||X>width-pad||Y>height-pad)continue;
    const size=(sky?(p.r.c==='恒星'?1.55:p.r.c==='星系'?.85:1.2):1.35)+(z>2?.5:0)+(category?.3:0);
    ctx.fillStyle=color(p);ctx.globalAlpha=z>2||category?.95:p.r.c==='星系'?.63:.84;
-   ctx.beginPath();ctx.arc(X,Y,size,0,Math.PI*2);ctx.fill()
+   if(!sky&&world151.base!=='standard'){ctx.strokeStyle='#11233c';ctx.lineWidth=1}
+   ctx.beginPath();ctx.arc(X,Y,size,0,Math.PI*2);ctx.fill();if(!sky&&world151.base!=='standard')ctx.stroke()
   }
   ctx.globalAlpha=1;
   const boxes=[];labels=[];
@@ -307,9 +313,23 @@ function mapRenderer(mode,select){
    if(active){ctx.strokeStyle='#ffd58d';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(X,Y,9,0,2*Math.PI);ctx.stroke()}
    return true
   }
-  if(selected)label(selected,true);
-  for(const p of visible){if(boxes.length>=(width<480?3:8))break;if(selected!==p&&(p.r.rank>10||z>1||category))label(p,false)}
+  if(!sky&&pin&&!places){
+   const px=x+w*pin.x,py=y+h*pin.y;
+   ctx.beginPath();ctx.arc(px,py,7,0,2*Math.PI);ctx.strokeStyle='#0a1d2b';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#fff7d9';ctx.lineWidth=2;ctx.stroke();
+   ctx.beginPath();ctx.arc(px,py,2.5,0,2*Math.PI);ctx.fillStyle='#101c2a';ctx.fill()
+  }
+  if(selected&&(places||explicit))label(selected,true);
+  if(places)for(const p of visible){if(boxes.length>=(width<480?3:8))break;if(selected!==p&&(p.r.rank>10||z>1||category))label(p,false)}
   ctx.restore();ctx.fillStyle='#9cb2c9';ctx.font='10px system-ui,sans-serif';ctx.textAlign='center';
+  if(!sky){
+   ctx.save();ctx.shadowColor='#000';ctx.shadowBlur=3;ctx.fillStyle='#f3f7fa';
+   for(let [lab,X] of xt)if(X>=20&&X<width-20)ctx.fillText(lab,X,height-6);
+   ctx.textAlign='right';
+   for(let [lab,Y] of yt)if(Y>10&&Y<height-11)ctx.fillText(lab,width-4,Y+3);
+   ctx.restore();ctx.textAlign='left';
+   cv.dataset.zoom=String(+z.toFixed(3));$('#zoomIn').disabled=z>=32;$('#zoomOut').disabled=z<=1;
+   return
+  }
   for(let [lab,X] of xt)ctx.fillText(lab,X,height-8);
   ctx.textAlign='right';for(let [lab,Y] of yt)ctx.fillText(lab,pad-3,Y+3);
   ctx.textAlign='left';ctx.font='11px Georgia,serif';ctx.fillText((sky?'J2000   ·   RA / DEC':'NATURAL EARTH')+'     /     '+z.toFixed(1)+'×',pad,16);
@@ -317,6 +337,7 @@ function mapRenderer(mode,select){
  }
  function nearest(px,py){
   for(const l of labels)if(px>=l.x&&px<=l.x+l.size&&py>=l.y&&py<=l.y+22)return l.p;
+  if(!sky&&!world151.active('places'))return null;
   let best=16*16,out=null;const {x,y,w,h}=ext();
   for(let p of visible){
    let X=x+p.x*w,Y=y+p.y*h;
@@ -331,6 +352,34 @@ function mapRenderer(mode,select){
   cx+=(px-width/2)*(1-z/nz)/w;cy+=(py-height/2)*(1-z/nz)/h;z=nz;schedule()
  }
  function reset(){z=1;cx=.5;cy=.5;schedule()}
+ let explicit=false,pin=null;
+ const panel=sky?null:$('#cartInfo');
+ function info(){
+  if(sky)return;
+  const show=world151.active('places')||explicit;
+  $('#mapInfo').hidden=!show;panel.hidden=show;
+  if(!show)panel.innerHTML=world151.panel(pin);
+  $('#mapProbe').textContent=pin&&!show?world151.sample(pin.x,pin.y):'点选位置，查看经纬度'+(world151.base==='relief'?'和区域高程':world151.base==='climate'?'和多年平均气温':'')
+ }
+ function unpin(){
+  explicit=false;pin=null;
+  const current=Object.fromEntries(new URLSearchParams(location.hash.split('?')[1]));
+  delete current.id;
+  history.replaceState({...history.state},'',link('atlas',current))
+ }
+ if(!sky){
+  panel.onclick=e=>{
+   const el=e.target.closest('button');if(!el)return;
+   if(el.id==='clearPoint'){pin=null;info();schedule()}
+   if(el.dataset.locate)locate(ids.get(el.dataset.locate))
+  };
+  $('[data-overlay="places"]').addEventListener('change',e=>{if(!e.target.checked)unpin();else pin=null})
+ }
+ function probe(px,py){
+  if(sky)return;
+  const {x,y,w,h}=ext();
+  if(w&&h&&!pin)$('#mapProbe').textContent=world151.sample((px-x)/w,(py-y)/h)
+ }
  const unbind=omniZoom14.bind(cv,{
   start(){bubble.hidden=true},
   move(a,b,k){
@@ -343,9 +392,16 @@ function mapRenderer(mode,select){
    cy=clamp(cy+((a.y-height/2)-(b.y-height/2)*z/nz)/h,.5/nz,1-.5/nz);
    z=nz;schedule();return z>1||k!==1
   },
-  tap({x,y}){const p=nearest(x,y);if(p)select(p.r,false)},
+  tap({x,y}){
+   probe(x,y);const p=nearest(x,y);
+   if(p){explicit=true;pin=null;select(p.r,false);return}
+   if(!sky&&!world151.active('places')){
+    const v=ext();unpin();pin={x:clamp((x-v.x)/v.w,0,1),y:clamp((y-v.y)/v.h,0,1)};
+    info();schedule()
+   }
+  },
   hover({x,y}){
-   const p=nearest(x,y);bubble.hidden=!p;
+   probe(x,y);const p=nearest(x,y);bubble.hidden=!p;
    cv.style.cursor=p?'pointer':z>1?'grab':'crosshair';
    if(p){bubble.textContent=p.r.n+' · '+p.r.c;bubble.style.left=clamp(x+10,5,width-bubble.offsetWidth-6)+'px';bubble.style.top=Math.max(4,y-42)+'px'}
   }
@@ -358,10 +414,15 @@ function mapRenderer(mode,select){
  };
  $('#zoomIn').onclick=()=>zoom(1.65);$('#zoomOut').onclick=()=>zoom(1/1.65);$('#resetMap').onclick=reset;
  const obs=new ResizeObserver(schedule);obs.observe(cv);
+ if(!sky)$('#mapProbe').parentElement.append($('.mag'));
+ const off=sky?null:world151.attach(()=>{
+   if(world151.active('places'))pin=null;
+   info();schedule()
+ });
  return {
-  filter(c){category=c;visible=c?all.filter(p=>p.r.c===c):all;reset()},
-  focus(r,center){selected=points.get(r);if(center&&selected){cx=selected.x;cy=selected.y;z=Math.max(z,3.4)}schedule()},
-  dispose(){unbind();obs.disconnect();cancelAnimationFrame(raf)}
+  filter(c){explicit=!!c;pin=null;category=c;visible=c?all.filter(p=>p.r.c===c):all;reset()},
+  focus(r,center){selected=points.get(r);if(center&&selected){explicit=true;pin=null;cx=selected.x;cy=selected.y;z=Math.max(z,3.4)}info();schedule()},
+  dispose(){off?.();unbind();obs.disconnect();cancelAnimationFrame(raf)}
  }
 }
 

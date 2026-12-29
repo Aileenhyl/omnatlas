@@ -1,0 +1,152 @@
+/* 万象志 1.5.1 · 首页与专题 */
+#hero{height:clamp(325px,24vw,435px)}
+.deck{width:49%}
+.deck h1{font-size:clamp(2.55rem,4.25vw,4.4rem);margin:12px 0}
+.slide1 .deck h1{font-size:clamp(2.15rem,3.5vw,3.8rem)}
+.deck .actions{margin-top:19px}
+#hero.slide0 .featureImg{width:min(73%,1190px)}
+.homebody{padding-top:25px}
+.homebody>.sectionhead{margin-bottom:17px}
+.homebody .hall{aspect-ratio:1.92}
+.homebody .hall:before{background:linear-gradient(0deg,#030812ec,rgba(4,12,23,.46) 33%,transparent 73%)}
+.homebody .hallname h3{font-size:clamp(1.05rem,1.38vw,1.42rem)}
+#app:has(.homebody)+footer{margin-top:35px}
+.topicLinks{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:21px}
+.topicLinks a{display:flex;align-items:center;gap:10px;padding:18px 19px;border-block:1px solid var(--line);color:#e2e9ef}
+.topicLinks svg{color:var(--gold)}.topicLinks svg:last-child{margin-left:auto}
+.topicLinks a:hover{background:#ffffff06;color:var(--gold)}
+/* 地理与物种共享底图 */
+.atlas:has(.cartTools) .geoModes{margin-bottom:16px}
+.atlas:has(.cartTools) .mapTools,.atlas:has(.cartTools) .geoSearch{margin-bottom:12px}
+.cartTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:14px}
+.cartBases,.cartPeriod div,.cartLines,.cartBases button,.cartLines label,.cartStrip,.cartScale,.cartSwatch,.cartPeriod{display:flex;align-items:center}
+.cartBases,.cartPeriod div{border:1px solid #293746;border-radius:12px;padding:3px;background:#0f1927;gap:2px}
+.cartBases button,.cartPeriod button{white-space:nowrap;justify-content:center;font-size:14px;gap:6px;padding:8px 13px;border-radius:9px;color:#becddd;line-height:1.5}
+.cartBases button[aria-pressed=true],.cartPeriod button[aria-pressed=true]{background:#244143;color:#a9edd6;box-shadow:inset 0 0 0 1px #89d2ba35}
+.cartBases button:hover,.cartLines label:hover,.cartPeriod button:hover{color:#fff}
+.cartLines{gap:4px 17px;flex-wrap:wrap}
+.cartLines label{gap:6px;color:#b2c2d4;font-size:13px;white-space:nowrap;cursor:pointer;padding:6px 0}
+.cartLines label:has(:checked){color:#d8e9f2}
+.cartLines input{width:15px;height:15px;appearance:none;flex:none;margin:0;background:#101b29;border:1px solid #4e6478;border-radius:4px;cursor:pointer;display:grid;place-items:center}
+.cartLines input:checked{background:#9ddac4;border-color:#9ddac4}
+.cartLines input:checked:before{content:"";width:7px;height:4px;transform:rotate(-45deg) translate(1px,-1px);border-left:2px solid #112436;border-bottom:2px solid #112436}
+.cartPeriod{width:100%;gap:14px;color:#bbc9d9;font-size:13px}
+.cartPeriod button{font-size:13px;padding:4px 12px}
+[data-basemap] #mapBoard{aspect-ratio:2;min-height:0}
+[data-basemap] .sheet{border-radius:15px 15px 0 0}
+[data-basemap] #geoCanvas{aspect-ratio:2}
+#rangeBase{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+[data-basemap].noPlaces .legend{display:none}
+.cartStrip{justify-content:space-between;padding:8px 11px 8px 16px;border-radius:0 0 15px 15px;background:#101b2a;border:1px solid var(--line);border-top:0;gap:8px}
+.cartStrip .mag{position:static;flex:none;gap:6px}
+.cartStrip .mag button{background:#192839;border-color:#ffffff1c;height:31px;min-width:31px}
+.cartStrip .mag button:enabled:hover{border-color:var(--gold)}
+#mapProbe{font-size:13px;color:#bdcdda;font-variant-numeric:tabular-nums;white-space:pre-wrap;line-height:1.55}
+.cartKey{font-size:13px;color:#bdcedf}
+.cartScale,.cartCaption,.cartNotice{margin:12px 0;line-height:1.7}
+.cartScale{flex-wrap:wrap;gap:10px 21px}
+.cartScale b{font-size:13px;font-weight:500;color:#d9e3ed}
+.cartCaption{color:#a6b7ca}
+.cartSwatch{gap:7px}
+.cartSwatch:before{content:"";width:15px;height:9px;border-radius:2px;background:var(--ink)}
+.cartRamp{flex:1 1 230px}
+.cartRamp>div:first-child{height:8px;border-radius:8px;box-shadow:inset 0 0 0 1px #ffffff1a;margin:0 5.55% 3px}
+.cartRamp>div+div{display:grid;grid-template-columns:repeat(9,1fr);color:#bdcde0;font:12px/1.5 system-ui;text-align:center}
+.cartNotice{color:var(--gold)}.cartNotice button{text-decoration:underline}
+.cartScale:empty,.cartCaption:empty{display:none}
+.geoMap .cartKey{padding:0 17px}
+[data-basemap] .mapHint{margin-top:11px}
+@media(max-width:1190px){
+ .cartLines{gap:2px 14px}
+ .cartBases button{padding:8px 10px}
+ .cartTools{gap:7px 10px}
+}
+@media(min-width:711px) and (max-width:1030px){
+ .homebody .hall{aspect-ratio:1.45}
+ .homebody .hallname h3{letter-spacing:0}
+ .topicLinks{grid-template-columns:repeat(2,1fr)}
+ .cartLines{column-gap:20px}
+}
+@media(max-width:710px){
+ #hero{height:371px}
+ .coverText{padding-bottom:24px}
+ .deck{width:100%;padding:0}
+ .deck h1{font-size:2.24rem;margin:8px 0}
+ .slide1 .deck h1{font-size:1.98rem;gap:3px 10px}
+ .deck p{font-size:.9rem;max-width:450px;line-height:1.64;min-height:0}
+ .deck .actions{margin-top:15px}
+ .pager{bottom:30px}
+ #hero.slide0 .featureImg{width:121%;top:23%}
+ .homebody{padding-top:17px}
+ .homebody .hall{aspect-ratio:1.52}
+ .homebody .hallname{display:block}
+ .homebody .hallgrid{gap:12px}
+ .homebody .hallname h3{font-size:1.04rem;letter-spacing:.02em}
+ .homebody .hallname span{font-size:12px}
+ .topicLinks{grid-template-columns:repeat(2,1fr);gap:10px}
+ .topicLinks a{font-size:14px;gap:6px;padding:12px 3px}
+ .cartBases{width:100%}
+ .cartBases button{flex:1 1 auto;font-size:13px;gap:4px;padding:7px 4px}
+ .cartBases svg{width:15px}
+ .cartLines{gap:1px 18px}
+ .cartLines label{font-size:12px;padding:6px 0}
+ .cartTools{margin-bottom:9px}
+ .cartPeriod{justify-content:space-between;gap:4px;font-size:12px}
+ .cartPeriod button{font-size:12px;padding:5px 10px}
+ .cartScale,.cartKey,.cartCaption,#mapProbe{font-size:12px}
+ .cartScale{gap:6px 14px;margin:10px 0}
+ .cartSwatch{gap:4px}.cartSwatch:before{width:11px}
+ .cartRamp>div+div{font-size:10px}
+ .cartStrip{padding:5px 8px 5px 12px;min-height:44px}
+ .cartStrip .mag{gap:3px}
+ .cartStrip .mag button{padding:0 6px}
+ .cartCaption{margin:7px 0}
+ [data-basemap] #mapBoard{min-height:0}
+ [data-basemap] .geoSearch{gap:7px}
+ .geoMap .cartKey{padding:0 12px}
+}
+@media(max-width:510px){
+ .cartBases svg{display:none}
+ .cartLines{width:100%;display:grid;grid-template-columns:repeat(4,auto);gap:1px 5px;justify-content:space-between}
+ [data-distribution=true] .cartLines{grid-template-columns:repeat(3,1fr)}
+ .cartScale b{width:100%;font-size:12px}
+ .topicLinks svg:last-child{display:none}
+ .cartLines label{gap:5px}
+}
+@media(max-width:370px){
+ .cartPeriod button{padding-inline:6px}
+ .cartLines label{font-size:11.5px;gap:4px}
+ .cartBases button{font-size:12px}
+ .cartLines input{width:13px;height:13px}
+ .cartLines{gap:0 3px}
+ .cartSwatch{font-size:11px}
+ .cartScale{gap:6px 10px}
+ .slide1 .deck h1{font-size:1.75rem}
+ .homebody .hallname h3{font-size:.95rem}
+ .topicLinks a{font-size:13px}
+}
+
+#cartInfo{background:#101b2a;border:1px solid var(--line);border-radius:15px;padding:21px}
+.cartHeading,.cartHelp,.cartTrials button{display:flex;align-items:center;gap:10px}
+.cartHeading svg,.cartHelp svg,#clearPoint{color:var(--gold)}
+.cartHeading h2{font-size:1.4rem}
+#cartInfo p{font-size:14px;line-height:1.9;color:#becddb;margin:12px 0 15px}
+.cartHelp{padding:13px 0;color:#a9d7cf;border-block:1px solid var(--line);font-size:13px}
+.cartTrials{margin-top:21px}
+.cartTrials small{display:block;color:var(--muted);margin-bottom:5px}
+.cartTrials button{width:100%;justify-content:space-between;padding:9px 0;font-size:14px;color:#e7e5d9}
+.cartTrials button:hover{color:var(--gold)}
+#cartInfo dl{margin:0 0 10px}
+#cartInfo dl>div{grid-template-columns:1fr 1.25fr;gap:5px;font-size:14px;padding:9px 0}
+#cartInfo dd{text-align:right}
+#clearPoint{font-size:13px;padding:4px 0}
+@media(max-width:850px){
+ #cartInfo{padding:15px}
+ #cartInfo dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}
+ #cartInfo dl>div{display:block;font-size:13px}
+ #cartInfo dd{text-align:left;padding-top:3px}
+ .cartTrials{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+ .cartTrials small{margin:0}
+ .cartTrials button{width:auto;gap:2px;font-size:13px}
+}
+
