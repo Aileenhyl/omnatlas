@@ -46,7 +46,7 @@ function currentFilters(pairs,h){
 }
 function openFilters(){
  const box=$('#filters'),{fields,applied,raw}=filterContext;
- const rows=raw.filter(r=>state.kind==='added'?r.added:state.kind==='photo'?r.m:state.kind==='plot'?hasPlot(r):state.kind==='disputed'?r.f.确认状态:state.kind==='text'?isDeep(r):true);
+ const rows=raw.filter(r=>matchesKind(r,state.kind));
  let working=new Map(applied),key=fields[0];
  box.innerHTML=`<div class="filterHead"><h2>组合筛选</h2><button aria-label="关闭筛选" id="closeFilter">${I('close')}</button></div>
  <div id="fchip"></div><div class="filterBody"><div id="fnames"></div><div class="filterValues"><label>${I('search',16)}<input id="fsearch" placeholder="查找选项" aria-label="查找筛选值" maxlength="80" type="search"></label><div id="foptions"></div></div></div>
@@ -113,7 +113,7 @@ function atomPosition(z){
  return n<=2?[n,row]:n<=17?[n+1,row+3]:[n-14,row];
 }
 function atlasDoors(){
- return `<div class="sectionhead"><h2>交互图谱</h2><span class="rev">V1.1</span></div>
+ return `<div class="sectionhead"><h2>交互图谱</h2></div>
  <div class="doors">${Object.entries(atlasNames).map(([key,name],i)=>`<a class="door d${i}" href="${modeUrl(key)}"><canvas data-mini="${key}" aria-hidden="true" width="440" height="220"></canvas><div><span>${['CELESTIAL','EARTH','ELEMENTS'][i]}</span><h3>${name} ${I('next',16)}</h3><small>${num(key==='elements'?elements().length:key==='sky'?groups[0].filter(t=>t.f['赤经（J2000）']).length:groups[6].filter(t=>t.xy).length)} ${['个天体','处地理标记','种元素'][i]}</small></div></a>`).join('')}</div>`
 }
 function drawDoors(){

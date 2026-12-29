@@ -11,15 +11,15 @@ let noticeTimer;
 function tip(t){$('#notice').textContent=t;$('#notice').className='live';clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').className='',2200)}
 function save(k,v){try{localStorage.setItem('omn1.'+k,JSON.stringify(v))}catch{tip('浏览器未开放存储，本次更改仅在当前页面保留')}}
 function hash(s){let r=2166136261;for(const c of s)r=Math.imul(r^c.codePointAt(0),16777619);return (r>>>0).toString(36)}
-const isDeep=r=>!!r.d&&!r.f.确认状态;
-const radius=r=>r.c==='系外行星'&&parseFloat(r.f.半径)>0?parseFloat(r.f.半径):0;
+const isDeep=r=>!!(r.d||r.feature)&&!r.f.确认状态;
+const radius=r=>!r.m&&r.h===0&&parseFloat(r.f.平均半径)>0?Number((parseFloat(r.f.平均半径)/6371.0084).toPrecision(4)):r.c==='系外行星'&&parseFloat(r.f.半径)>0?parseFloat(r.f.半径):0;
 const hasPlot=r=>!!(radius(r)||r.xy||r.f['赤纬（J2000）']||r.f.元素符号||r.f.化学式);
 const ready=['土星','大熊猫','银杏','毒蝇伞','紫水晶','霸王龙','极光','碳','火星','仙女座星系','地球','哈雷彗星','北极狐','莲','香菇','赤铁矿','三角龙','喜马拉雅山脉','水','人马座 A*','天狼星','蟹状星云','太阳','月球','木星','海王星','石英','西方蜜蜂','绿萝','积雨云','铁','猎豹','银河系','玫瑰','金刚石','三叶虫','青藏高原','氧','比邻星 b','石墨','氢','长江','黑脉金斑蝶','铁线蕨','蓝鲸','火山喷发','积云','太平洋','翠鸟'];
 const priority=new Map(ready.map((n,i)=>[n,500-i]));
 A.forEach((r,i)=>{
  r.id=hash([r.h,r.n,r.e].join('~'));ids.set(r.id,r);if(!byName.has(r.n))byName.set(r.n,r);groups[r.h].push(r);
  let m=counts[r.h];m.set(r.c,(m.get(r.c)||0)+1);
- r.rank=priority.get(r.n)||((isDeep(r)?24:0)+(r.m?10:0)+(hasPlot(r)?3:0));
+ r.rank=priority.get(r.n)||((r.feature?45:isDeep(r)?24:0)+(r.m?10:0)+(hasPlot(r)?3:0));
 });
 const order=A.slice().sort((a,b)=>b.rank-a.rank);
 const readList=k=>{const data=kv(k,[]);return Array.isArray(data)?data.filter(id=>ids.has(id)):[]};
@@ -68,6 +68,7 @@ function home(){
  app.innerHTML=`<section id="hero" aria-label="今日万象"></section>
  <div class="wrap homebody"><div class="sectionhead"><h2>探索图鉴</h2><span class="num">8 个分馆 <em>·</em> ${num(A.length)} 条记录</span><a href="#browse" class="quiet">${I('grid',16)}全部条目</a></div>
  <div class="hallgrid">${halls.map((n,h)=>`<a class="hall h${h}" href="${browse({h})}"><img src="img/${covers[h]}.svg" alt=""><div class="tagicon">${I(marks[h],20)}</div><div class="hallname"><h3>${n}</h3><span>${num(groups[h].length)} 条</span></div></a>`).join('')}</div>
+ ${libraryDoors()}
  ${atlasDoors()}
  ${hist.length?`<div class="sectionhead"><h2>继续探索</h2><a class="quiet" href="#saved?tab=hist">浏览足迹</a></div><div class="items">${hist.slice(0,4).map(id=>tile(ids.get(id))).join('')}</div>`:''}
  <div class="sectionhead"><h2>精选图鉴</h2><button class="quiet" id="refresh">${I('random',19)}换一组</button></div>
@@ -84,7 +85,7 @@ function indexChunk(limit){
  const stop=Math.min(A.length,limit);
  while(indexed<stop){
  const r=A[indexed++];
- r.name=norm(r.n);r.en=norm(r.e);r.alias=norm(r.a);r.more=norm([r.c,halls[r.h],r.d,...Object.values(r.f)].join('|'));
+ r.name=norm(r.n);r.en=norm(r.e);r.alias=norm(r.a);r.more=norm([r.c,halls[r.h],r.d,r.feature?.sections.map(([a,b])=>a+'|'+b).join('|'),...Object.values(r.f)].join('|'));
  r.codes=[r.name,r.en,r.alias];
  for(let k of ['元素符号','化学式','梅西耶编号','星表编号','英文名','矿物符号','国际代号','CAS 号','PGC 编号','彗星编号'])if(r.f[k])r.codes.push(norm(r.f[k]));
 
@@ -117,7 +118,7 @@ const sub=r=>r.e!==r.n?r.e:r.f['宿主星']?'宿主星 · '+r.f['宿主星']:r.f
 function shortItem(r){
  return `<a class="short" href="${detailUrl(r)}">${smallIcon(r)}<span><b>${esc(r.n)}</b><small>${esc(sub(r))}</small></span><em>${esc(r.c)}</em></a>`
 }
-function smallIcon(r){return r.m?`<img class="tiny" alt="" src="img/${r.m[0]}.svg">`:`<i class="tiny h${r.h}">${I(marks[r.h])}</i>`}
+function smallIcon(r){return r.m&&!r.remote&&!r.artTitle&&!isArt(r)?`<img class="tiny" alt="" title="${esc(r.m[1]+' · '+r.m[2])}" src="img/${r.m[0]}.svg">`:`<i class="tiny h${r.h}">${I(marks[r.h])}</i>`}
 function suggest(){
  const t=q.value.trim(),box=$('#suggest');box.hidden=false;
  let p=t?find(t):hist.slice(0,4).map(id=>ids.get(id));
@@ -134,6 +135,7 @@ window.addEventListener('resize',drawStars);
 
 
 function chart(r,full=false){
+ if(r.struct||r.shells)return diagram(r);
  const [lng,lat]=r.xy||[];
  if(radius(r)){
   const k=radius(r),unit=54/Math.max(k,1);
@@ -154,12 +156,85 @@ function chart(r,full=false){
  if(formula)return `<div class="formula" style="font-size:${formula.length>24?'1rem':formula.length>13?'1.18rem':'1.8rem'}">${esc(formula)}</div>`;
  return `<div class="symbol">${I(marks[r.h],full?85:54)}<span>${esc((r.f.宿主星||r.f.所在星座||r.f.早期化石记录||r.f.地质年代||r.f.陨石分类||r.f.环绕天体||r.f.国际代号||r.f.现象类型||r.f['BGS 编码']||r.f.科?.split(' · ')[0]||r.f.目?.split(' · ')[0]||r.c))}</span></div>`
 }
-function media(r,full=false){
- return `<div class="visual h${r.h} ${r.m?'haspic':''} ${r.h===0?'space':''}">${r.m?`<img loading="${full?'eager':'lazy'}" src="img/${r.m[0]}.svg" alt="${esc(r.n)}">`:chart(r,full)}${full&&r.m?`<button id="openZoom" aria-label="查看大图">${I('expand')}</button>`:''}</div>`
+// 影像与数据图示分别计数。缩略图、图鉴和灯箱共用同一条署名。
+const isArt=r=>r.kind?.includes('艺术想象图');
+function matchesKind(r,k){
+ switch(k){
+ case 'deep':return !!r.feature;
+ case 'fresh':return !!r.fresh;
+ case 'photo':return !!r.m&&!isArt(r);
+ case 'local':return !!r.m&&!r.remote&&!isArt(r);
+ case 'added':return !!r.added;
+ case 'text':return isDeep(r);
+ case 'plot':return hasPlot(r);
+ case 'structure':return !!(r.struct||r.shells);
+ case 'disputed':return !!r.f.确认状态;
+ default:return true
+ }
 }
+function picture(r,full,zoom=false){
+ const src=r.remote||'img/'+r.m[0]+'.svg',large=zoom&&r.hd;
+ return `<img data-img="${r.id}" ${large?'data-fallback="'+esc(src)+'"':''} referrerpolicy="no-referrer" loading="${full?'eager':'lazy'}" src="${esc(large||src)}" alt="${esc(r.n+(r.kind?' · '+r.kind:''))}">`
+}
+document.addEventListener('error',e=>{
+ const im=e.target,r=ids.get(im?.dataset?.img);
+ if(!r)return;
+ if(im.dataset.fallback){
+   const path=im.dataset.fallback;delete im.dataset.fallback;im.src=path;return
+ }
+ if(!im.isConnected)return;
+ const div=document.createElement('div');
+ div.className='noImage';div.innerHTML=I(marks[r.h],36)+'<span>影像暂未载入</span>';
+ if(im.closest('#zoom')||im.closest('.left'))div.innerHTML+=outside(r.m[3],'查看来源页');
+ im.replaceWith(div);
+},true);
+function caption(r){
+ if(!r.m)return '';
+ const [,a,l,u,lu] = r.m;
+ const line=(!r.kind&&[0,6].includes(r.h))?(lu?'CC BY 4.0':''):l;
+ return `<div class="byline ${r.artTitle||isArt(r)?'complete':''}"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${esc(a)}">${esc(a)}</a>${line?' <span>'+esc(line)+'</span>':''}</div>`
+}
+function media(r,full=false){
+ const canOpen=r.m||r.struct||r.shells||radius(r);
+ return `<div class="visual h${r.h} ${r.m?'haspic':''} ${r.h===0?'space':''}">${r.m?picture(r,full):chart(r,full)}${full&&canOpen?`<button id="openZoom" aria-label="查看大图">${I('expand')}</button>`:''}${isArt(r)?'<span class="deepmark art">艺术想象图</span>':!full&&r.feature?'<span class="deepmark">深度</span>':''}</div>`
+}
+function diagram(r){
+ if(r.struct)return `<img class="mol" src="img/chem12/${r.struct}.svg" alt="${esc(r.n)}二维结构示意">`;
+ const shells=r.shells,labels='KLMNOPQ',z=r.f.原子序数,sz=shells.length,dy=Math.min(27,148/sz);
+ const spread=sz>1?66/(sz-1):0;
+ return `<svg class="layers" role="img" aria-label="电子层分布，从内到外 ${shells.join('、')}" viewBox="0 0 358 204">
+ <g transform="translate(111 102)">${shells.map((n,k)=>{
+   const rad=sz===1?63:25+k*spread;
+   return `<circle r="${rad}" stroke="#a2bcd6" stroke-opacity=".34" fill="none"/>${Array.from({length:n},(_,j)=>{const a=2*Math.PI*j/n+.34*k-1.57;return `<circle cx="${Math.cos(a)*rad}" cy="${Math.sin(a)*rad}" r="${n>20?2.5:3.3}" fill="${k===sz-1?'#f9cb82':'#90d6dc'}"/>`}).join('')}`
+ }).join('')}<circle r="17" fill="#cee5ed1a"/><text text-anchor="middle" y="6" font-family="Georgia" font-size="17" fill="#f6e9c9">${esc(r.f.元素符号)}</text></g>
+ <g font-size="14" fill="#afc4d9"><text x="226" y="25">Z = ${esc(z)}</text>${shells.map((n,i)=>`<g transform="translate(226 ${49+dy*i})"><text>${labels[i]}</text><rect x="18" y="-7" rx="2" width="${Math.max(4,n*2.4)}" height="5" fill="${i===sz-1?'#f9cb82':'#90d6dc'}"/><text text-anchor="end" x="119">${n}</text></g>`).join('')}</g></svg>`
+}
+function reading(r){
+ if(!r.feature)return '';
+ const {sections,refs}=r.feature;
+ return `<section class="reader"><div class="readLabel">${I('book',17)}深度图鉴 <span>FIELD NOTES</span></div>
+ ${sections.map(([title,body,k],i)=>`<div class="passage"><h3><i>0${i+1}</i>${esc(title)}<a class="cite" title="${esc(refs[k][0])}" aria-label="查看参考资料 ${k+1}" href="${esc(refs[k][1])}" target="_blank" rel="noopener noreferrer">[${k+1}]</a></h3><p>${esc(body)}</p></div>`).join('')}
+ <div class="readRefs">${refs.map(([name,url],i)=>outside(url,'['+(i+1)+'] '+name)).join('')}</div></section>`
+}
+function libraryDoors(){
+ if(!window.OMN_DEEP)return '';
+ const picks=[['猎户座大星云','恒星诞生的地方'],['大熊猫','握住竹子的秘密'],['紫水晶','岩洞里的紫色晶簇'],['霸王龙','从化石读懂霸王龙']];
+ return `<div class="sectionhead readHead"><h2>深度图鉴</h2><span class="rev">V1.2</span><a class="quiet" href="#browse?kind=deep">全部 ${A.filter(r=>r.feature).length} 篇 ${I('next',16)}</a></div>
+ <div class="readGrid">${picks.map(([n,t])=>{
+ const r=byName.get(n);if(!r?.feature)return '';
+ return `<article class="readCard h${r.h}"><a href="${detailUrl(r)}"><div class="readCover">${r.m?picture(r,false):chart(r)}</div><div class="readTopic"><small>${halls[r.h]} · ${n}</small><h3>${t}</h3></div></a>${caption(r)}</article>`
+ }).join('')}</div>
+ <div class="photoDoors"><a href="#browse?kind=fresh">${I('grid',16)}本次补图 <b>${num(A.filter(r=>r.fresh).length)}</b></a><a href="#browse?kind=photo">全部影像</a><a href="#browse?kind=structure">微观图示</a><a href="#credits">配图与许可</a></div>`
+}
+function zoomEntry(r){
+ const dlg=$('#zoom');
+ dlg.innerHTML=`<button id="closeZoom" aria-label="关闭大图">${I('close')}</button>${r.m?picture(r,true,true):`<div class="wideDiagram h7">${chart(r,true)}</div>`}<figcaption><b>${esc(r.n)}</b> · ${credit(r)}</figcaption>`;
+ dlg.showModal()
+}
+
 function tile(r){
  let on=batch.includes(r.id),all=r.f.确认状态,main=r.f['地质年代']||r.f['科名']||r.f.科?.split(' · ')[0]||r.f.发现方法||r.f['所在星座']||r.f.晶系||r.f.元素类别||r.f.区域;
- return `<article class="tile h${r.h}"><a href="${detailUrl(r)}">${media(r)}<div class="tinfo"><div class="miniMeta">${esc(r.c)}${all?' · <span class="warn">存在争议</span>':main?' · '+esc(main):''}</div><h3 title="${esc(r.n)}">${esc(r.n)}</h3><p>${esc(sub(r))}</p></div></a>${bm(r)}<button data-cmp="${r.id}" aria-label="${on?'移出对比':'加入对比'}${esc(r.n)}" class="tcompare ${on?'on':''}" title="${on?'移出对比':'加入对比'}">${I(on?'check':'compare',16)}</button></article>`
+ return `<article class="tile h${r.h}"><a href="${detailUrl(r)}">${media(r)}<div class="tinfo"><div class="miniMeta">${esc(r.c)}${all?' · <span class="warn">存在争议</span>':main?' · '+esc(main):''}</div><h3 title="${esc(r.n)}">${esc(r.n)}</h3><p>${esc(sub(r))}</p></div></a>${caption(r)}${bm(r)}<button data-cmp="${r.id}" aria-label="${on?'移出对比':'加入对比'}${esc(r.n)}" class="tcompare ${on?'on':''}" title="${on?'移出对比':'加入对比'}">${I(on?'check':'compare',16)}</button></article>`
 }
 function empty(title,txt,target='#browse',name='探索全部图鉴'){
  return `<div class="empty">${I('compass',40)}<h3>${title}</h3><p>${txt}</p><a href="${target}" class="linebtn">${name}</a></div>`
@@ -169,14 +244,34 @@ function layout(){return `<div class="switch">${['grid','list'].map((v,i)=>`<but
 function opt(k,v,sel){return `<option value="${esc(k)}" ${String(k)===String(sel)?'selected':''}>${esc(v)}</option>`}
 function sel(id,options,value,text){return `<select aria-label="${text}" data-param="${id}">${options.map(([k,v])=>opt(k,v,value)).join('')}</select>`}
 function routeLink(changed={}){return link(route,{...state,p:null,...changed})}
-function pages(results){
+function imageRegistry(){
+ const query=(state.q||'').trim(),words=query.split(/\s+/).map(norm);
+ const images=order.filter(r=>r.m);
+ const rows=query?images.filter(r=>{
+   const line=norm([r.n,r.e,r.kind,r.artTitle,r.m[1],r.m[2],r.m[3]].join('|'));
+   return words.every(w=>line.includes(w))
+ }):images;
+ app.innerHTML=`<div class="wrap page credits">${heading('<a href="#about">资料与署名</a>'+I('next',13)+'配图索引')}
+ <div class="pagehead"><div><h1>配图与许可</h1><p>收录 ${num(images.length)} 条配图记录。按署名、图鉴名称、照片编号或许可检索，查看原图和使用条件。</p></div></div>
+ <form id="byAuthor" role="search"><input type="search" aria-label="查询配图与许可" placeholder="例如 NASA、大熊猫、CC BY-SA" value="${esc(query)}" maxlength="120"><button class="linebtn">${I('search',16)}查询</button></form>
+ <div class="creditTags">${['CC0','CC BY-SA','ESA/Hubble','Public domain','艺术想象图'].map(v=>`<a href="${link('credits',{q:v})}">${v}</a>`).join('')}${query?'<a href="#credits">查看全部</a>':''}</div>
+ <div class="count">共 <b>${num(rows.length)}</b> 条</div>
+ ${rows.length?pages(rows,true):empty('未找到对应的配图','可以试试更短的作者名或物种学名。','#credits','查看全部署名')}</div>`;
+ $('#byAuthor').onsubmit=e=>{e.preventDefault();setLocation(link('credits',{q:$('#byAuthor input').value.trim()}))}
+}
+function creditRow(r){
+ return `<article class="creditRow h${r.h}"><a href="${detailUrl(r)}"><strong>${esc(r.n)}</strong><small>${esc(sub(r))}</small></a><div>${credit(r)}</div></article>`
+}
+
+function pages(results,registry=false){
  const n=results.length,sz=24,total=Math.ceil(n/sz),page=Math.max(1,Math.min(+state.p||1,total)),items=results.slice((page-1)*sz,page*sz);
  let ns=[...new Set([1,page-2,page-1,page,page+1,page+2,total].filter(v=>v>0&&v<=total))].sort((a,b)=>a-b);
- return `<div class="items ${view==='list'?'rowlist':''}">${items.map(tile).join('')}</div>${total>1?`<div class="pagination">${page>1?`<a rel="prev" href="${routeLink({p:page-1})}" aria-label="上一页">${I('prev',17)}</a>`:''}${ns.map((v,i)=>(v-ns[i-1]>1?'<span>…</span>':'')+`<a class="${v===page?'active':''}" href="${routeLink({p:v})}">${v}</a>`).join('')}${page<total?`<a rel="next" href="${routeLink({p:page+1})}" aria-label="下一页">${I('next',17)}</a>`:''}</div>`:''}`
+ return `<div class="${registry?'registry':'items '+(view==='list'?'rowlist':'')}">${items.map(registry?creditRow:tile).join('')}</div>${total>1?`<div class="pagination">${page>1?`<a rel="prev" href="${routeLink({p:page-1})}" aria-label="上一页">${I('prev',17)}</a>`:''}${ns.map((v,i)=>(v-ns[i-1]>1?'<span>…</span>':'')+`<a class="${v===page?'active':''}" href="${routeLink({p:v})}">${v}</a>`).join('')}${page<total?`<a rel="next" href="${routeLink({p:page+1})}" aria-label="下一页">${I('next',17)}</a>`:''}</div>`:''}`
 }
 let activeResults=[];
 function catalog(){
  let h=+state.h,hasH=!!halls[h],txt=state.q||'',cat=state.c||'',a=txt?find(txt):order;
+ if(state.kind)a=a.filter(r=>matchesKind(r,state.kind));
  const total=a.length,lens=halls.map((_,i)=>a.reduce((n,r)=>n+(i===r.h),0));
  if(hasH)a=a.filter(r=>r.h===h);
  let cats=[...new Set(a.map(r=>r.c))];
@@ -186,25 +281,23 @@ function catalog(){
  a=narrow(raw,applied);
  filterContext={raw,fields,applied};
  const facet=fields.length?`<button class="filterBtn" id="chooseFilters">${I('list',17)}组合筛选${applied.length?' · '+applied.length:''}</button>`:'';
- if(state.kind==='photo')a=a.filter(r=>r.m);
- if(state.kind==='added')a=a.filter(r=>r.added);
- if(state.kind==='text')a=a.filter(isDeep);
- if(state.kind==='plot')a=a.filter(hasPlot);
- if(state.kind==='disputed')a=a.filter(r=>r.f.确认状态);
  if(state.sort==='az')a=a.slice().sort((x,y)=>x.n.localeCompare(y.n,'zh-CN'));
  if(state.sort==='en')a=a.slice().sort((x,y)=>x.e.localeCompare(y.e,'en',{numeric:true}));
  if(state.sort==='recent')a=a.slice().sort((x,y)=>parseInt(y.f.发现年份||0)-parseInt(x.f.发现年份||0));
  activeResults=a;
  let name=txt?'搜索结果':hasH?halls[h]:'探索图鉴';
  let title=txt?`“${esc(txt)}”`:hasH?halls[h]:'探索图鉴';
- const kinds=[['','全部资料'],['photo','附有影像'],['text','科普精选'],['plot','数据图示'],['added','本版新增']];
+ const kinds=[['','全部资料'],['deep','深度图鉴'],['fresh','本次补图'],['photo','附有影像'],['local','内置影像'],['structure','微观图示'],['text','科普精选'],['plot','数据图示'],['added','V1.1 新录']];
+ const topics={deep:['深度图鉴','从观察特征、形成过程和发现故事中认识自然。点击段落编号，查阅原始资料。'],fresh:['本次补图','本版首次配图的条目。艺术想象图另有标记。部分物种照片需要联网，点击图鉴可查看署名、许可和原图出处。'],photo:['影像图鉴','按分馆浏览照片、观测合成图与馆藏展示。影像类型和来源见图下说明。'],structure:['微观图示','从电子层到化学键，探索元素和物质的结构。图示依据 PubChem 数据绘制。'],local:['内置影像','这些照片和观测图随站点提供。高清版本与来源页可能需要另外联网。']};
+ const topic=Object.hasOwn(topics,state.kind)?topics[state.kind]:null;
+ if(!hasH&&!txt&&topic)name=title=topic[0];
  if(!hasH||h===0)kinds.push(['disputed','存在争议']);
  const sorts=[['',txt?'相关度优先':'精选优先'],['az','按中文名'],['en','按英文名']];
  if(h===0||h===7)sorts.push(['recent','按发现年份']);
  app.innerHTML=`<div class="wrap page">${heading(hasH?`<a href="#browse">探索</a>${I('next',13)}${name}`:name)}
- <div class="pagehead"><div><h1>${title}</h1><p>${txt?'从名称、别名、学名、编号及资料字段中查找':hasH?intro[h]:'选择分馆，或用中文名、学名、化学式和天体编号搜索。'}</p></div>
+ <div class="pagehead"><div><h1>${title}</h1><p>${txt?'从名称、学名、编号、深度解说及资料字段中查找':hasH?intro[h]:topic?topic[1]:'选择分馆，或用中文名、学名、化学式和天体编号搜索。'}</p></div>
  <button class="linebtn" id="random" ${a.length?'':'disabled'}>${I('random',18)}随机探索</button></div>
- <div class="tabs halls">${['全部',...halls].map((name,i)=>`<a class="${(i===0&&!hasH)||h===i-1?'active':''}" href="${browse({q:txt,h:i?i-1:null})}">${name}${txt?'<small>'+num(i?lens[i-1]:total)+'</small>':''}</a>`).join('')}</div>
+ <div class="tabs halls">${['全部',...halls].map((name,i)=>`<a class="${(i===0&&!hasH)||h===i-1?'active':''}" href="${browse({q:txt,h:i?i-1:null,kind:state.kind,sort:state.sort})}">${name}${txt||topic?'<small>'+num(i?lens[i-1]:total)+'</small>':''}</a>`).join('')}</div>
  ${hasH&&cats.length?`<div class="types">${['',...cats].map(c=>`<a class="${c===cat?'active':''}" href="${browse({q:txt,h,c,sort:state.sort,kind:state.kind})}">${esc(c||'全部类型')}</a>`).join('')}</div>`:''}
  ${currentFilters(applied,hasH?h:null)}
  <div class="toolbar"><div class="count">共 <b>${num(a.length)}</b> 条</div>${txt||cat||applied.length||state.kind?`<a class="clear" href="${browse({h:hasH?h:null})}">清除筛选</a>`:''}<div class="controls">${facet}${sel('kind',kinds,state.kind,'资料类型')}${sel('sort',sorts,state.sort,'排序')}${layout()}</div></div>
@@ -220,7 +313,9 @@ function saved(){
 }
 function credit(r){
  if(!r.m){
-  if(radius(r))return '半径比例示意 · 蓝色为地球，金色为该天体。颜色仅用于区分。';
+  if(r.struct)return '二维结构示意 · 依据 '+outside(r.url,'PubChem CID '+r.struct)+' 的 SMILES 数据，以 RDKit 绘制。部分碳、氢原子按惯例省略，平面布局不代表真实空间构型。';
+  if(r.shells)return '电子层示意 · 中性原子各层电子数从内到外为 '+r.shells.join('、')+'。圆环表示分层，不表示电子的实际运动轨迹。'+(r.f.电子排布.includes('预测')?'该排布为预测值。':'');
+  if(radius(r))return '半径比例示意 · 蓝色为地球，金色为该天体。'+(r.f.平均半径?'以平均半径比较，仅示大小，不能反映不规则外形。地球半径取自 '+outside('https://ssd.jpl.nasa.gov/planets/phys_par.html','JPL 行星物理参数')+'。':'颜色仅用于区分。');
   if(r.xy)return '地理位置示意 · 标记取自 Natural Earth 图形内的代表点，仅供定位。';
   if(r.f['赤纬（J2000）'])return 'J2000 赤道坐标示意 · 横轴为赤经，纵轴为赤纬。';
   if(r.f.化学式)return '化学式 · 按来源所列组成展示';
@@ -228,9 +323,12 @@ function credit(r){
   return '分类标识 · 此条目未附实物影像';
  }
  const [,a,l,u,lu]=r.m;
- if(r.h===6||r.h===0)return esc(l)+' · '+outside(u,a)+(lu?' · '+outside(lu,'CC BY 4.0'):'');
+ const old=!r.kind&&(r.h===6||r.h===0),type=r.kind||(old?l:r.h===5?'馆藏或复原展示':r.h===4?'标本照片':'物种照片');
+ const cc=old?'CC BY 4.0':({'CC BY':'CC BY 4.0','CC BY-SA':'CC BY-SA 4.0','CC0':'CC0 1.0'})[l]||l;
  const lic=lu||({'CC0':'https://creativecommons.org/publicdomain/zero/1.0/','CC BY':'https://creativecommons.org/licenses/by/4.0/','CC BY-SA':'https://creativecommons.org/licenses/by-sa/4.0/'})[l];
- return (r.h===5?'馆藏或复原展示':r.h===4?'标本':'物种影像')+' · '+outside(u,a)+' · '+(lic?outside(lic,l):esc(l))
+ const terms=lic?outside(lic,cc):old?outside('https://www.nasa.gov/nasa-brand-center/images-and-media/','NASA 影像指引'):esc(cc);
+ const notes=[r.artTitle?'画面可能为局部或多波段合成。':'',r.remote?'在线载入，未在本站存储原图。':'本站预览经过缩放或格式转换。',cc.startsWith('CC BY-SA')?'图像版本沿用原许可。':''].join('');
+ return `<span class="kindLabel">${esc(type)}</span> ${r.artTitle?esc(r.artTitle)+'<br>':''}${esc(a)}<div class="rights">${outside(u,'原图出处')} ${terms}${(route==='entry'&&!r.m[1].includes('未列个人署名'))?' <a href="'+link('credits',{q:a.slice(0,120).replace(/[\uD800-\uDBFF]$/,'')})+'">查同署名</a>':''} ${r.hd?outside(r.hd,'大尺寸影像'):''}</div><small class="imgnote">${notes}</small>`
 }
 const ties=[
  ['银河系','人马座 A*','人马座 A* 位于银河系中心。','https://www.eso.org/public/news/eso2208-eht-mw/'],
@@ -269,11 +367,12 @@ function showEntry(r){
  const pairs=Object.entries(r.f).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${fieldJump(r,k,v)}</dd></div>`).join('');
  app.innerHTML=`<div class="wrap page details"><div class="breadcrumb">${history.state?.inside?'<button id="back">返回</button>':'<a href="#home">首页</a>'}${I('next',13)}<a href="${browse({h})}">${halls[h]}</a>${I('next',13)}<a href="${browse({h,c:r.c})}">${esc(r.c)}</a></div>
  <div class="spread"><div class="left"><figure>${media(r,true)}<figcaption>${credit(r)}</figcaption></figure>
+ ${r.m&&r.f['赤纬（J2000）']?`<details class="position"><summary>查看天球坐标示意</summary><div class="visual h0">${chart(r,true)}</div><small>J2000 赤道坐标 · 横轴为赤经，纵轴为赤纬</small></details>`:''}
  ${r.xy&&r.m?`<figure><div class="submap">${chart(r)}</div><figcaption>Natural Earth · 代表点仅供定位</figcaption></figure>`:''}</div>
- <div class="copy"><div class="miniMeta">${I(marks[h],18)}${esc(r.c)} <em>·</em> ${r.f.确认状态?'<span class="warn">存在争议</span>':isDeep(r)?'科普精选':r.m?'影像图鉴':'基础名录'}</div>
+ <div class="copy"><div class="miniMeta">${I(marks[h],18)}${esc(r.c)} <em>·</em> ${r.f.确认状态?'<span class="warn">存在争议</span>':r.feature?'深度图鉴':isDeep(r)?'科普精选':r.m?'影像图鉴':'基础名录'}</div>
  <h1>${esc(r.n)}</h1>${r.e!==r.n?`<p class="latin">${esc(r.e)}</p>`:''}
  <div class="actions">${button('data-fav="'+r.id+'"',fav.includes(r.id)?'已收藏':'收藏图鉴','save','linebtn bookmark detailfav '+(fav.includes(r.id)?'chosen':''))}${button('data-cmp="'+r.id+'"',selected?'移出对比':'加入对比',selected?'check':'compare')}</div>
- ${entryLinks(r)}${r.d?`<p class="story">${esc(r.d)}</p>`:''}<dl>${pairs}${r.a&&r.a!==r.e?`<div class="alias"><dt>别名与检索词</dt><dd>${esc(r.a)}</dd></div>`:''}</dl>
+ ${entryLinks(r)}${r.d?`<p class="story">${esc(r.d)}</p>`:''}${reading(r)}<dl>${pairs}${r.a&&r.a!==r.e?`<div class="alias"><dt>别名与检索词</dt><dd>${esc(r.a)}</dd></div>`:''}</dl>
  <div class="ref"><h3>资料来源</h3>${outside(r.url,r.s)}${r.extra?outside(r.extra[1],r.extra[0]):''}<small>整理于 2026 年 12 月 · <a href="#about">收录与署名说明</a></small></div>
  </div></div><div class="sectionhead"><h2>关联探索</h2></div><div class="related">${neighbors(r)}</div></div>`
 }
@@ -284,7 +383,7 @@ function compare(){
  <div class="pickers">${b.map(r=>`<div class="chosenObj">${smallIcon(r)}<span>${esc(r.n)}</span><button data-cmp="${r.id}" aria-label="移出${esc(r.n)}">${I('close',16)}</button></div>`).join('')}${b.length<4?'<button class="linebtn" id="addNew">'+I('plus',18)+'添加条目</button>':''}</div>
  ${b.length<4?`<div class="comparefind" ${b.length>=2&&!addMode?'hidden':''}><label>${I('search',18)}<input type="search" id="cq" autocomplete="off" placeholder="在全部图鉴中查找" aria-label="搜索对比条目" maxlength="100"></label><div id="comparehits"></div></div>`:''}
  ${b.length<2?`<div class="sectionhead"><h2>试试这些对比</h2></div><div class="examples">${[['地球','火星'],['赤铁矿','磁铁矿'],['大熊猫','小熊猫'],['金','银']].map(ls=>`<button data-example="${ls.map(n=>byName.get(n).id).join(',')}">${smallIcon(byName.get(ls[0]))}${ls.join('　与　')}${smallIcon(byName.get(ls[1]))}</button>`).join('')}</div>`:
- `<div class="tablewrap"><table><thead><tr><th>图鉴</th>${b.map(r=>`<th><a href="${detailUrl(r)}">${media(r)}${esc(r.n)}</a></th>`).join('')}</tr></thead><tbody><tr><th>类型</th>${b.map(r=>`<td>${esc(r.c)}</td>`).join('')}</tr>${fields.map(k=>`<tr><th>${esc(k)}</th>${b.map(r=>`<td>${esc(r.f[k]??'—')}</td>`).join('')}</tr>`).join('')}<tr><th>资料来源</th>${b.map(r=>`<td>${outside(r.url,r.s)}</td>`).join('')}</tr></tbody></table></div>`}</div>`;
+ `<div class="tablewrap"><table><thead><tr><th>图鉴</th>${b.map(r=>`<th><a href="${detailUrl(r)}">${media(r)}${esc(r.n)}</a>${caption(r)}</th>`).join('')}</tr></thead><tbody><tr><th>类型</th>${b.map(r=>`<td>${esc(r.c)}</td>`).join('')}</tr>${fields.map(k=>`<tr><th>${esc(k)}</th>${b.map(r=>`<td>${esc(r.f[k]??'—')}</td>`).join('')}</tr>`).join('')}<tr><th>资料来源</th>${b.map(r=>`<td>${outside(r.url,r.s)}</td>`).join('')}</tr></tbody></table></div>`}</div>`;
  if($('#cq')){
  const f=()=>{let a=find($('#cq').value).filter(r=>!batch.includes(r.id));if(b.length&&!$('#cq').value)a.sort((x,y)=>Number(y.c===b[0].c)-Number(x.c===b[0].c));
  $('#comparehits').innerHTML=a.slice(0,6).map(r=>`<button data-cmp="${r.id}" class="short">${smallIcon(r)}<span>${esc(r.n)}<small>${esc(r.c)}</small></span>${I('plus',17)}</button>`).join('')||'<p>没有找到可添加的条目</p>'};
@@ -300,12 +399,16 @@ function about(){
  ['交互图谱','星图依据 J2000 赤道坐标绘制，赤经向左递增。地理图采用等距圆柱投影，坐标仅用于识别代表点。元素周期表将镧系和锕系单列，数据与类别来自 PubChem。','https://iupac.org/what-we-do/periodic-table-of-elements/','IUPAC','https://www.naturalearthdata.com/','Natural Earth'],
  ['地球与自然','地理名称、代表点和底图来自 Natural Earth。示意图仅供大致定位，河流的标记只代表其中一段。云属依据世界气象组织《国际云图集》整理。','https://www.naturalearthdata.com/downloads/10m-physical-vectors/','Natural Earth','https://cloudatlas.wmo.int/zh-hans/principles-of-cloud-classification-genera.html','世界气象组织'],
  ['元素与物质','化学元素及部分无机物、有机物来自美国国家医学图书馆 PubChem。以原子序数和化合物 CID 区分条目，预测值按来源标注。','https://pubchem.ncbi.nlm.nih.gov/periodic-table/','PubChem'],
- ['图片与许可','图鉴影像出处、作者和可用的许可链接见图下署名，照片经缩放和格式转换，缩略图可能裁切。生物图采用 CC0、CC BY 4.0 或 CC BY-SA 4.0。馆藏图片含标本、装架和复原展示。动物、植物、真菌、矿物、古生物、元素馆的封面为 AI 创作的主题插画，仅用于导航。','https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 3.0'],
+ ['深度图鉴','中文解说按主题分段编写，段落编号和末尾的参考资料链接指向相应依据。新加入的深度解说也可以通过全馆搜索找到。','https://science.nasa.gov/','NASA 科学','https://nationalzoo.si.edu/','史密森尼国家动物园','https://www.gia.edu/','美国宝石研究院','https://www.nhm.ac.uk/','伦敦自然史博物馆'],
+ ['微观图示','按 PubChem 的电子排布统计中性原子各层电子数，并核对总数与原子序数。二维化学结构以 PubChem CID 对应的 SMILES 数据和 RDKit 绘制，含预测值的条目另有标明。','https://pubchem.ncbi.nlm.nih.gov/','PubChem','https://www.rdkit.org/','RDKit','https://periodic-table.rsc.org/','英国皇家化学会'],
+ ['影像使用说明','点击图鉴查看作者、来源链接与相应许可。新收录的 ESA/Hubble 图像依 CC BY 4.0 使用，保留原图标题与署名。部分太空图是多波段合成或局部特写。NASA 图像依各来源的具体条件使用。标本、化石、复原和装架按原记录说明。使用开放许可的图像及其缩放转码版本沿用对应许可。转载时请逐图核对，本站的收录不代表作者或机构背书。','https://esahubble.org/copyright/','ESA/Hubble 授权条款','https://www.nasa.gov/nasa-brand-center/images-and-media/','NASA 影像指引','https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia','Wikimedia Commons'],
+ ['网络影像','部分新配图直接加载自 iNaturalist 开放数据存储。浏览这些图片时浏览器会连接图像服务器，资源移动或网络不通时可改查来源页。可选择「内置影像」只看带有本站预览的条目。','https://www.inaturalist.org/pages/help','iNaturalist','https://registry.opendata.aws/inaturalist-open-data/','开放影像库'],
+ ['图片与许可','图鉴影像出处、作者和可用的许可链接见图下署名，照片经缩放和格式转换，缩略图可能裁切。阋神星、鸟神星配图由欧洲南方天文台（ESO）发布，属于艺术想象图，未计入「附有影像」筛选。生物图采用 CC0、CC BY 4.0 或 CC BY-SA 4.0。馆藏图片含标本、装架和复原展示。动物、植物、真菌、矿物、古生物、元素馆的封面为 AI 创作的主题插画，仅用于导航。','https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 3.0'],
  ['首页影像','今日万象的图像经过版面旋转、裁切与背景合成，星点为装饰。土星来自 NASA/JPL/Space Science Institute，银河系中心背景来自 NASA/JPL-Caltech/ESA/CXC/STScI。宇宙馆为仙女座星系紫外合成影像，地球馆为国际空间站拍摄的喜马拉雅山脉。其余署名见相应图鉴。','https://images.nasa.gov/details/PIA06193','土星','https://images.nasa.gov/details/PIA12348','银河系中心','https://images.nasa.gov/details/PIA15416','NASA/JPL-Caltech','https://images.nasa.gov/details/iss069e003192','NASA/JSC']
  ];
- app.innerHTML=`<div class="wrap page about">${heading('关于万象志')}<h1>资料与署名</h1><p>万象志 V1.1 · 2026 年 12 月整理。此版为在本地检索的数据快照，按图鉴条目计数，并未覆盖所有已知自然对象。资料会随研究进展发生变化，请以所列原始记录及最新文献为准。</p>
- <div class="figures">${[['收录条目',A.length],['含来源影像',A.filter(r=>r.m).length],['行星半径图',A.filter(radius).length],['地理示意',A.filter(r=>r.xy).length],['天球坐标',A.filter(r=>r.f['赤纬（J2000）']).length],['科普精选',A.filter(isDeep).length]].map(([t,n])=>`<span><b>${num(n)}</b>${t}</span>`).join('')}</div>
- <p>各项统计可重叠。基础名录列出有出处的字段，科普精选另有中文解说。物种、观测源、矿物、地名等采用各自的分类单位。</p>${src.map(([t,d,...links])=>`<section><h2>${t}</h2><p>${d}</p>${links.map((u,i)=>i%2?'':outside(u,links[i+1])).join('')}</section>`).join('')}</div>`
+ app.innerHTML=`<div class="wrap page about">${heading('关于万象志')}<h1>资料与署名</h1><p>万象志 V1.2 · 2026 年 12 月整理。此版为在本地检索的数据快照，按图鉴条目计数，并未覆盖所有已知自然对象。资料会随研究进展发生变化，请以所列原始记录及最新文献为准。</p>
+ <div class="figures">${[['收录条目',A.length],['含来源配图',A.filter(r=>r.m).length],['行星半径图',A.filter(radius).length],['地理示意',A.filter(r=>r.xy).length],['天球坐标',A.filter(r=>r.f['赤纬（J2000）']).length],['深度图鉴',A.filter(r=>r.feature).length],['本次补图',A.filter(r=>r.fresh).length],['微观图示',A.filter(r=>r.struct||r.shells).length]].map(([t,n])=>`<span><b>${num(n)}</b>${t}</span>`).join('')}</div>
+ <a class="linebtn" href="#credits">${I("search",16)}查询配图署名与许可</a><p>各项统计可重叠。基础名录列出有出处的字段，科普精选另有中文解说。物种、观测源、矿物、地名等采用各自的分类单位。</p>${src.map(([t,d,...links])=>`<section><h2>${t}</h2><p>${d}</p>${links.map((u,i)=>i%2?'':outside(u,links[i+1])).join('')}</section>`).join('')}</div>`
 }
 function basket(){
  let box=$('#basket');box.hidden=!batch.length||route==='compare';box.innerHTML=`<a href="#compare">${I('compare',18)}对比 ${batch.length} / 4</a><button data-empty title="清空对比" aria-label="清空对比">${I('close',18)}</button>`
@@ -331,10 +434,11 @@ function load(){
  else if(route==='browse')catalog();
  else if(route==='atlas')showAtlas();
  else if(route==='saved')saved();
+ else if(route==='credits')imageRegistry();
  else if(route==='about')about();
  else if(route==='compare')compare();
  else home();basket();
- if(!window.OMN_OK&&!$('#failure')){const box=document.createElement('div');box.id='failure';box.innerHTML='扩充名录未完整加载，当前仅显示可用条目。 <button type="button">重新加载</button>';box.querySelector('button').onclick=()=>location.reload();app.prepend(box)}
+ if((!window.OMN_OK||!window.OMN_DEEP)&&!$('#failure')){const box=document.createElement('div');box.id='failure';box.innerHTML='扩充名录未完整加载，当前仅显示可用条目。 <button type="button">重新加载</button>';box.querySelector('button').onclick=()=>location.reload();app.prepend(box)}
 }
 let pos=0;
 history.scrollRestoration='manual';
@@ -376,7 +480,7 @@ document.addEventListener('click',e=>{
  if(el.id==='up')window.scrollTo({top:0,behavior:'smooth'});
  if(el.id==='clearHist'){if(el.textContent==='清空足迹'){el.textContent='确认清空全部足迹';return}hist=[];save('hist',hist);saved()}
  if(el.id==='openZoom'){
- const r=ids.get(location.hash.split('/')[1].split('?')[0]),dlg=$('#zoom');dlg.innerHTML=`<button id="closeZoom" aria-label="关闭大图">${I('close')}</button><img src="img/${r.m[0]}.svg" alt="${esc(r.n)}"><figcaption>${credit(r)}</figcaption>`;dlg.showModal()
+ zoomEntry(ids.get(location.hash.split('/')[1].split('?')[0]));
  }
  if(el.id==='closeZoom')$('#zoom').close();
 });

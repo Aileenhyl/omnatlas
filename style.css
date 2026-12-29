@@ -209,3 +209,78 @@ nav{gap:clamp(23px,2.5vw,54px);margin-left:2vw}
 }
 @media(min-width:711px) and (max-width:1235px){.atlasLayout.periodic{grid-template-columns:minmax(0,1fr)}}
 
+
+/* V1.2 深度阅读、图注、许可与图示 */
+.readGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.readCard{border-radius:15px;overflow:hidden;background:var(--panel);border:1px solid var(--line);display:flex;flex-flow:column;justify-content:space-between}
+.readCard>a{display:block;flex:1}
+.readCover{width:100%;aspect-ratio:1.85;overflow:hidden;position:relative;background:#101826}
+.readCover img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.readCard:hover{border-color:#e8ca9480}.readCard:hover img{transform:scale(1.04)}
+.readTopic{padding:16px 16px 10px}.readTopic small{color:var(--tint);font-size:13px}
+.readTopic h3{margin:6px 0;font:500 clamp(1.03rem,1.33vw,1.35rem)/1.45 var(--serif)}
+.photoDoors{display:flex;gap:12px 28px;align-items:center;flex-wrap:wrap;margin-top:19px}
+.photoDoors a{display:inline-flex;gap:8px;align-items:center;font-size:.91rem;color:#bbcbdc}
+.photoDoors b{font:1.06rem Georgia;color:var(--gold)}.photoDoors a:hover,.byline a:hover{color:var(--gold);text-decoration:underline}
+.readHead .rev{flex:none}.deepmark{position:absolute;left:11px;top:11px;letter-spacing:2px;line-height:1.6;padding:2px 7px 2px 9px;color:#f6deb0;background:#0e1627dd;border:1px solid #efd39655;border-radius:6px;font-size:12px}
+.rowlist .deepmark,th .deepmark{display:none}
+.byline{display:flex;gap:3px 7px;align-items:baseline;font:400 11px/1.5 system-ui,sans-serif;color:#9daec2;min-width:0;text-align:left;margin:0 16px 12px;overflow-wrap:anywhere}
+.byline a{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.byline span{flex:none;max-width:58%}.byline.complete,.rowlist .byline,th .byline{display:block}
+.byline.complete a,th .byline a{white-space:normal;overflow:visible;text-overflow:clip}
+.byline.complete span{margin-left:5px;white-space:nowrap}.tile .byline{padding-right:24px;margin-top:-7px}
+th .byline{margin:6px 0;max-width:230px}.rowlist .tile .byline{margin:0 90px 10px 130px}
+.kindLabel{display:inline-block;color:var(--gold);margin-right:6px}
+.rights{display:flex;gap:3px 16px;flex-wrap:wrap;margin:4px 0}
+.imgnote{color:#98a9be;font-size:12px;display:block}
+.noImage{height:100%;width:100%;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:12px;color:var(--muted);font-size:13px;text-align:center}
+.left .noImage{gap:12px}#zoom .noImage{min-height:220px;min-width:45vw}
+#zoom{margin:auto;overflow:auto;overscroll-behavior:contain}#zoom figcaption{max-width:min(88vw,910px);margin:6px auto}
+#zoom #closeZoom{z-index:2;background:#080e19ad}
+.wideDiagram{width:min(86vw,960px);aspect-ratio:1.8;display:grid;place-items:center;background:radial-gradient(ellipse at 45% 35%,var(--shade),#0b1624);padding:16px}
+.wideDiagram img,.wideDiagram svg,.visual .layers,.visual>img.mol{width:100%;height:100%;object-fit:contain}
+.visual .layers{position:absolute;inset:0;padding:3%}.left .layers{padding:5%}
+.visual>img.mol{padding:6%}.wideDiagram svg{max-height:70vh}
+.position{margin:21px 0;color:var(--muted);font-size:14px}.position summary{cursor:pointer;color:#b7c6d8}
+.position .visual{margin:12px 0;aspect-ratio:1.8}
+.reader{margin:28px 0 32px;border-block:1px solid var(--line);padding:21px 0}
+.readLabel{font-size:14px;display:flex;align-items:center;gap:9px;color:var(--gold)}
+.readLabel span{letter-spacing:2px;font:11px Georgia;color:#ab997b}
+.passage{margin:20px 0}.passage h3{font:600 1.16rem/1.6 var(--serif);margin:0 0 6px}
+.passage i{font:italic 1rem Georgia;color:var(--gold);margin-right:10px}
+.passage p{line-height:1.95;color:#ccdae8;text-align:justify;font-size:.99rem}
+.cite{font:13px/1.5 system-ui;color:var(--gold);padding:4px 6px;vertical-align:top}
+.cite:hover{text-decoration:underline}.readRefs{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:.85rem}
+@media(min-width:921px) and (min-height:760px){.details .left:not(:has(details[open])){position:sticky;top:100px}}
+@media(max-width:950px){.readGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:720px){
+ .readGrid{gap:10px}.readHead .quiet{font-size:13px;gap:2px}.readCover{aspect-ratio:1.55}
+ .readTopic{padding:10px 10px 5px}.readTopic h3{font-size:1rem;margin-top:4px}.readTopic small{font-size:11px}
+ .byline{font-size:10px;margin:0 10px 9px;display:block}.byline a{display:block}
+ .byline.complete span{margin-left:0}.byline span{max-width:100%}.tile .byline{margin:0 8px 8px 12px}
+ .rowlist .tile .byline{margin:0 70px 7px 81px}.rowlist .tile .byline a{white-space:normal}
+ .photoDoors{gap:8px 15px}.photoDoors a{font-size:.82rem;gap:4px}.photoDoors b{font-size:.88rem}
+ .deepmark{top:7px;left:6px;font-size:10px;letter-spacing:1px;padding:1px 5px}
+ .reader{margin:21px 0}.passage p{font-size:.96rem}.passage h3{font-size:1.08rem}
+ th .byline{max-width:110px}.wideDiagram{padding:0}
+}
+@media(max-width:380px){.readHead .rev{display:none}.photoDoors{gap:10px}.photoDoors svg{display:none}}
+
+
+th .deepmark.art,.rowlist .deepmark.art{display:block;font-size:10px;padding:2px 4px;left:3px;top:3px;letter-spacing:0}
+#zoom .wideDiagram svg{max-height:70vh}
+#zoom .wideDiagram .sky{padding:20px}
+
+.credits .pagehead{margin-bottom:24px}
+#byAuthor{display:flex;gap:10px;max-width:670px}#byAuthor input{color:var(--text);font:inherit;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 14px;flex:1;min-width:0}
+.creditTags{display:flex;gap:9px 20px;flex-wrap:wrap;margin:16px 0 26px;color:var(--gold);font-size:14px}
+.registry{margin-top:14px}
+.creditRow{display:grid;grid-template-columns:minmax(180px,24%) 1fr;gap:16px;line-height:1.8;overflow-wrap:anywhere;border-top:1px solid var(--line);padding:17px 0;font-size:14px;color:#c5cfde}
+.creditRow>a{display:flex;flex-direction:column;align-self:start;gap:2px}
+.creditRow strong{font-size:1.05rem;color:var(--tint);font-weight:500}
+.creditRow small{color:var(--muted)}.rights a{color:var(--gold)}
+.creditRow a:hover,.rights a:hover{text-decoration:underline}
+@media(max-width:720px){.creditRow{display:flex;flex-direction:column;gap:8px}
+ #byAuthor input{padding:8px;font-size:14px}#byAuthor button{padding:8px 12px}.creditTags{font-size:13px}
+ .photoDoors{display:grid;grid-template-columns:auto 1fr;gap:12px 22px}
+ footer .wrap{flex-wrap:wrap;gap:8px 16px}}

@@ -2,7 +2,14 @@
 
 **[打开万象志](https://aileenhyl.github.io/omnatlas/)**
 
-V1.1 收录 **46,420 条记录**，覆盖八个分馆。支持按中文名、别名、学名、化学式、天体编号搜索，支持 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+V1.2 收录 **46,420 条记录**，覆盖八个分馆。支持按中文名、别名、学名、化学式、天体编号搜索，支持 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+
+## V1.2 · 深度图鉴
+
+- [深度图鉴](https://aileenhyl.github.io/omnatlas/#browse?kind=deep) 有 153 篇中文解说。每篇分为三个小节，点击段落编号可以核对原始资料。试读 [猎户座大星云](https://aileenhyl.github.io/omnatlas/#entry/1f9yso3)、[大熊猫](https://aileenhyl.github.io/omnatlas/#entry/1islija)、[紫水晶](https://aileenhyl.github.io/omnatlas/#entry/11lqmfv)。
+- [本次补图](https://aileenhyl.github.io/omnatlas/#browse?kind=fresh) 为 6,754 条原本缺图的记录首次配图。共有 9,313 条记录附来源配图，其中 4,506 张预览随站点提供，4,807 张从 iNaturalist 开放影像库按需载入。外部服务不可用时可查原始记录。
+- [微观图示](https://aileenhyl.github.io/omnatlas/#browse?kind=structure) 包含全部 118 种元素的电子层示意和 114 条物质的二维结构图。按 PubChem 电子排布求和并核对原子序数，结构图依据相应 CID 的 SMILES 数据用 [RDKit](https://www.rdkit.org/) 绘制。数据示意单独统计。
+- [配图与许可](https://aileenhyl.github.io/omnatlas/#credits) 可按图鉴名称、署名、照片编号或许可查询。原始条目链接、本地收藏和对比记录沿用旧版标识。
 
 ## 从图谱出发
 
@@ -12,7 +19,7 @@ V1.1 收录 **46,420 条记录**，覆盖八个分馆。支持按中文名、别
 
 ## 分类查询
 
-打开任一分馆，在类型下方选择「组合筛选」。例如在动物世界选昆虫，再依次选择鳞翅目和凤蝶科。点选条目中的科名或所在星座，也能查看相同分类的其他条目。资料类型可切换为「本版新增」，单独查看这次增加的 29,896 条记录。
+打开任一分馆，在类型下方选择「组合筛选」。例如在动物世界选昆虫，再依次选择鳞翅目和凤蝶科。点选条目中的科名或所在星座，也能查看相同分类的其他条目。资料类型可选「深度图鉴」「本次补图」「附有影像」「内置影像」等。切换分馆时会保留资料类型。
 
 ## 来源与许可
 
@@ -23,6 +30,12 @@ V1.1 收录 **46,420 条记录**，覆盖八个分馆。支持按中文名、别
 - 矿物资料源自国际矿物学协会 IMA–CNMNC [The New IMA List of Minerals（2026 年 11 月）](https://cnmnc.units.it/files/editor/IMA_Master_List_(2026-11).pdf)，摘录整理名称、化学式、状态与首次发现地，改编部分沿用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。未收录标记为 Q 或 A ? 的记录。式中元素可含替代组分，实际标本组成可能有差异。
 - 地图采用 [Natural Earth](https://www.naturalearthdata.com/) 数据。元素记录来自 [PubChem](https://pubchem.ncbi.nlm.nih.gov/periodic-table/)。其他数据、影像、馆封插画的出处与适用条件见站内说明。
 
+## 图像使用说明
+
+- 请按[配图索引](https://aileenhyl.github.io/omnatlas/#credits)和[馆封说明](https://aileenhyl.github.io/omnatlas/#about)逐图核对。原始图像和对应的缩放转码版本依原图许可或使用指引提供。缩略图可能裁切，采用 CC BY-SA 的图片版本保持相同许可。收录不表示个人或机构背书。
+- ESA/Hubble 的观测图保留原作标题与署名，遵循 [CC BY 4.0](https://esahubble.org/copyright/)，其中可能有局部特写和多波段合成图。阋神星、鸟神星采用 ESO 发布的艺术想象图，已明确标记，未计入「附有影像」。NASA、JPL 和 HiRISE 作品的使用条件见每幅图的链接。
+- 生物照片按照片记录核对，使用 CC0、CC BY 或 CC BY-SA 的开放影像。部分图片通过 [iNaturalist Open Data](https://registry.opendata.aws/inaturalist-open-data/) 加载，打开在线照片或大图会向图片服务器请求该资源。矿物、化石、装架、模型与自然现象的照片另附原始文件页与各自许可。
+
 ## 本地使用
 
-下载并解压仓库，保留目录结构，在浏览器打开 index.html。查阅外部资料需要联网。网页使用静态文件，data.js 保存初始名录，catalog11.js 按原顺序追加新记录并修订分类和图片字段。
+下载并解压仓库，保留目录结构，在浏览器打开 index.html。在线照片、大尺寸影像和外部资料需要联网。网页使用静态文件，data.js 保存初始名录，catalog11.js 按原顺序追加新记录并修订分类和图片字段。edition12.js 包含本版图注、许可、深度解说和结构图索引，按目录原始顺序装载。
