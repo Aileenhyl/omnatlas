@@ -141,8 +141,8 @@ function showAtlas(){
  const options=[...new Set(list.map(r=>periodic?r.f.元素类别:r.c))];
  const colors=periodic?atomColors:sky?skyColors:earthColors;
  app.innerHTML=`<div class="wrap page atlas">${heading('交互图谱')}
- <div class="mapHead"><h1>${atlasNames[mode]}</h1><a class="toNetwork" href="#network">${network13.tagIcon(16)}万物关联 ${I('next',14)}</a>
- <div class="modes">${Object.entries(atlasNames).map(([k,n],i)=>`<a class="${mode===k?'pick':''}" href="${modeUrl(k)}">${I(['stars','globe','atom'][i],17)}${n}</a>`).join('')}</div></div>
+ <div class="mapHead"><h1>${atlasNames[mode]}</h1>
+ <div class="modes">${Object.entries(atlasNames).map(([k,n],i)=>`<a class="${mode===k?'pick':''}" href="${modeUrl(k)}">${I(['stars','globe','atom'][i],17)}${n}</a>`).join('')}<a href="#life">${I('leaf',17)}生命之树</a></div></div>
  <div class="mapTools"><div class="mapFind"><label>${I('search',17)}<input id="mq" type="search" aria-label="图内查找" autocomplete="off" maxlength="70" placeholder="${periodic?'搜索元素、符号或原子序数':sky?'定位天体，如 M31、天狼星':'定位地名，如 长江、冰岛'}"></label><div id="mapHits" hidden></div></div>
  <select id="mc" aria-label="图谱类型">${opt('',periodic?'全部元素类别':sky?'全部天体类型':'全部地理类型','')}${options.map(c=>opt(c,c,'')).join('')}</select>
  <span class="mcount" id="mcount"></span></div>
@@ -151,7 +151,7 @@ function showAtlas(){
  <div class="mag"><button aria-label="放大" id="zoomIn">${I('plus',18)}</button><button aria-label="缩小" id="zoomOut">−</button><button id="resetMap">全图</button></div>
  <div id="tipMap" hidden></div></div>`}
  <div class="legend">${Object.entries(colors).map(([k,c])=>`<span style="--c:${c}">${k}</span>`).join('')}</div>
- <p class="mapHint">${periodic?'点选元素查看参数，表格放大后可左右滑动。镧系与锕系在表下方单列。':sky?'点选天体，拖动平移，滚轮或按钮缩放。横轴为赤经，向左递增，纵轴为赤纬。按 J2000 坐标绘制，点的大小仅区分类别，不代表亮度或当晚观测条件。':'点选地名，拖动平移，滚轮或按钮缩放。底图来自 Natural Earth，点代表地理对象的大致位置。河流等线状地物仅标出其中一段。'} <a href="#about">查看来源</a></p></section>
+ <p class="mapHint">${periodic?'点选元素查看参数。<span class="gHintTouch">双指捏合缩放</span><span class="gHintMouse">滚轮缩放</span>，拖动平移。镧系与锕系在表下方单列。':sky?'点选天体，拖动平移，<span class="gHintTouch">双指捏合或点按按钮缩放。</span><span class="gHintMouse">滚轮或按钮缩放。</span>横轴为赤经，向左递增，纵轴为赤纬。按 J2000 坐标绘制，点的大小仅区分类别，不代表亮度或当晚观测条件。':'点选地名，拖动平移，<span class="gHintTouch">双指捏合或点按按钮缩放。</span><span class="gHintMouse">滚轮或按钮缩放。</span>底图来自 Natural Earth，点代表地理对象的大致位置。河流等线状地物仅标出其中一段。'} <a href="#about">查看来源</a></p></section>
  <aside id="mapInfo" aria-live="polite"></aside></div></div>`;
  const box=$('#mapInfo'),mq=$('#mq'),hits=$('#mapHits'),mc=$('#mc');
  let visible=list,renderer=null;
@@ -169,7 +169,7 @@ function showAtlas(){
   if(periodic){
    $('#atomSummary').textContent=r.f.原子序数+' · '+r.f.元素符号+'　'+r.n.split(' (')[0]+'　'+r.f.元素类别;
    $$('#periodic button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.atom===r.id))});
-   const active=$('#periodic [aria-pressed=true]'),scroll=$('.atomScroll');if(active&&center)scroll.scrollLeft=active.offsetLeft-scroll.clientWidth/2+active.offsetWidth/2;
+   if(center)renderer.focus($('#periodic [aria-pressed=true]'));
   }else renderer.focus(r,center)
  }
  box.onclick=e=>{const b=e.target.closest('[data-step]');if(b)select(visible[(visible.indexOf(focus)+Number(b.dataset.step)+visible.length)%visible.length])};
@@ -186,10 +186,19 @@ function showAtlas(){
   }else renderer.filter(category)
  }
  if(!periodic)renderer=mapRenderer(mode,select);
- else $('#scaleAtoms').onclick=()=>{
-  const fit=$('.atomScroll').classList.toggle('fitAtoms');
-  $('#scaleAtoms').textContent=fit?'放大表格':'查看全表';select(focus,true,false)
- };
+ else {
+  const area=$('.atomScroll'),button=$('#scaleAtoms');
+  renderer=omniZoom14.frame(area,$('#periodic'),{max:5,onChange(z){
+   area.classList.toggle('g14-details',z>=1.45);
+   button.textContent=z>1?'查看全表':'放大表格';
+   button.title='当前倍率 '+z.toFixed(1)+'×'
+  }});
+  button.onclick=()=>{
+   if(renderer.scale>1)renderer.reset();
+   else renderer.zoomBy(Math.max(1.4,850/area.clientWidth));
+   select(focus,true,false)
+  }
+ }
  if(options.includes(state.c))mc.value=state.c;
  update();select(visible.includes(focus)?focus:visible[0],!!chosen||periodic,false);
  mc.onchange=()=>{mq.value='';hits.hidden=true;update();select(visible.includes(focus)?focus:visible[0],periodic)};
@@ -215,7 +224,7 @@ function showAtlas(){
 function mapRenderer(mode,select){
  const cv=$('#mapBoard'),ctx=cv.getContext('2d'),bubble=$('#tipMap'),sky=mode==='sky',all=pointsFor(mode);
  const points=new Map(all.map(p=>[p.r,p]));
- let labels=[],visible=all,selected,category='',width=0,height=0,z=1,cx=.5,cy=.5,drag=null,raf=0;
+ let labels=[],visible=all,selected,category='',width=0,height=0,z=1,cx=.5,cy=.5,raf=0;
  const pad=26,clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
  const ext=()=>{const w=(width-2*pad)*z,h=(height-2*pad)*z;return {w,h,x:width/2-cx*w,y:height/2-cy*h}};
  const color=p=>sky?skyColors[p.r.c]||'#a7cbff':earthColors[terrain(p.r)];
@@ -277,7 +286,7 @@ function mapRenderer(mode,select){
   for(let [lab,X] of xt)ctx.fillText(lab,X,height-8);
   ctx.textAlign='right';for(let [lab,Y] of yt)ctx.fillText(lab,pad-3,Y+3);
   ctx.textAlign='left';ctx.font='11px Georgia,serif';ctx.fillText((sky?'J2000   ·   RA / DEC':'NATURAL EARTH')+'     /     '+z.toFixed(1)+'×',pad,16);
-  $('#zoomIn').disabled=z>=32;$('#zoomOut').disabled=z<=1;
+  cv.dataset.zoom=String(+z.toFixed(3));$('#zoomIn').disabled=z>=32;$('#zoomOut').disabled=z<=1;
  }
  function nearest(px,py){
   for(const l of labels)if(px>=l.x&&px<=l.x+l.size&&py>=l.y&&py<=l.y+22)return l.p;
@@ -295,22 +304,26 @@ function mapRenderer(mode,select){
   cx+=(px-width/2)*(1-z/nz)/w;cy+=(py-height/2)*(1-z/nz)/h;z=nz;schedule()
  }
  function reset(){z=1;cx=.5;cy=.5;schedule()}
- cv.onpointerdown=e=>{if(!e.isPrimary)return;drag={px:e.offsetX,py:e.offsetY,cx,cy,moved:false};cv.setPointerCapture(e.pointerId);bubble.hidden=true};
- cv.onpointermove=e=>{
-  if(!e.isPrimary)return;
-  if(drag){
-   const dx=e.offsetX-drag.px,dy=e.offsetY-drag.py;if(Math.hypot(dx,dy)>5)drag.moved=true;
-   if(drag.moved){const {w,h}=ext();cx=drag.cx-dx/w;cy=drag.cy-dy/h;schedule()}return
+ const unbind=omniZoom14.bind(cv,{
+  start(){bubble.hidden=true},
+  move(a,b,k){
+   if(a===b&&z===1&&k<1)return false;
+   const {w,h}=ext();
+   if(!w||!h)return false;
+   const nz=z*k<1.00001?1:clamp(z*k,1,32);
+   // 将变化前双指中点指向的世界坐标映射到移动后的中点。
+   cx=clamp(cx+((a.x-width/2)-(b.x-width/2)*z/nz)/w,.5/nz,1-.5/nz);
+   cy=clamp(cy+((a.y-height/2)-(b.y-height/2)*z/nz)/h,.5/nz,1-.5/nz);
+   z=nz;schedule();return z>1||k!==1
+  },
+  tap({x,y}){const p=nearest(x,y);if(p)select(p.r,false)},
+  hover({x,y}){
+   const p=nearest(x,y);bubble.hidden=!p;
+   cv.style.cursor=p?'pointer':z>1?'grab':'crosshair';
+   if(p){bubble.textContent=p.r.n+' · '+p.r.c;bubble.style.left=clamp(x+10,5,width-bubble.offsetWidth-6)+'px';bubble.style.top=Math.max(4,y-42)+'px'}
   }
-  if(e.pointerType==='touch')return;
-  const p=nearest(e.offsetX,e.offsetY);bubble.hidden=!p;
-  cv.style.cursor=p?'pointer':z>1?'grab':'crosshair';
-  if(p){bubble.textContent=p.r.n+' · '+p.r.c;bubble.style.left=clamp(e.offsetX+10,5,width-bubble.offsetWidth-6)+'px';bubble.style.top=Math.max(4,e.offsetY-42)+'px'}
- };
+ });
  cv.onpointerleave=()=>bubble.hidden=true;
- cv.onpointerup=e=>{if(!e.isPrimary||!drag)return;let p=!drag.moved&&nearest(e.offsetX,e.offsetY);drag=null;if(p)select(p.r,false)};
- cv.onpointercancel=()=>drag=null;
- cv.onwheel=e=>{if(e.ctrlKey||e.metaKey)return;if(z===1&&e.deltaY>0)return;e.preventDefault();zoom(Math.exp(clamp(-e.deltaY/450,-.65,.65)),e.offsetX,e.offsetY)};
  cv.onkeydown=e=>{
   if(!['+','=','-','0','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
   e.preventDefault();if(e.key==='0')return reset();if(e.key.length===1)return zoom(e.key==='-'?1/1.6:1.6);
@@ -321,7 +334,7 @@ function mapRenderer(mode,select){
  return {
   filter(c){category=c;visible=c?all.filter(p=>p.r.c===c):all;reset()},
   focus(r,center){selected=points.get(r);if(center&&selected){cx=selected.x;cy=selected.y;z=Math.max(z,3.4)}schedule()},
-  dispose(){obs.disconnect();cancelAnimationFrame(raf)}
+  dispose(){unbind();obs.disconnect();cancelAnimationFrame(raf)}
  }
 }
 

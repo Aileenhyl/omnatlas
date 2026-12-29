@@ -2,26 +2,15 @@
 
 **[打开万象志](https://aileenhyl.github.io/omnatlas/)**
 
-V1.3 收录 **46,424 条记录**，覆盖八个分馆。支持按中文名、别名、学名、化学式、天体编号搜索，支持 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+V1.4 收录 **58,424 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
 
-## V1.3 · 万物关联
+## V1.4 · 生命之树
 
-[打开关系图](https://aileenhyl.github.io/omnatlas/#network) 或试查 [太阳到蓝鲸的最短关联路径](https://aileenhyl.github.io/omnatlas/#network?from=10hhmjo&to=6lcavk)。点选中心可读图鉴，点击周围的节点可移动到下一条记录。可按关系类型和关键词缩小范围，也可复制链接分享当前路线。
-
-| 主题 | 观察重点 |
-| --- | --- |
-| [从太阳到蓝鲸](https://aileenhyl.github.io/omnatlas/#network?tour=sea) | 经地球、太平洋、蓝鲸和南极磷虾走进浮游植物的世界 |
-| [火星上的铁](https://aileenhyl.github.io/omnatlas/#network?tour=mars) | 从火星上的赤铁矿认识铁元素 |
-| [跨越太阳系的水](https://aileenhyl.github.io/omnatlas/#network?tour=ice) | 从极光到冰封卫星 |
-| [银河系的邻居](https://aileenhyl.github.io/omnatlas/#network?tour=stars) | 从太阳到仙女座星系的伴星系 |
-| [帝企鹅与紫水晶](https://aileenhyl.github.io/omnatlas/#network?tour=silica) | 从磷虾、硅藻追踪到二氧化硅和石英 |
-| [从积云到始祖鸟](https://aileenhyl.github.io/omnatlas/#network?tour=cloud) | 水循环、石灰岩溶蚀与化石保存 |
-
-### 关联数据怎样计算
-
-- [有直接关联的 12,878 条记录](https://aileenhyl.github.io/omnatlas/#browse?kind=linked) 共形成 35,804 对直接关联。其中 206 对专题关系逐项附说明和出处，其他关系来自已有记录中的化学式、轨道、地理标识等数据。每一对只计一次，反向浏览时关系用语随之改变。
-- 实线参与最短路径计算，按步数查找，可双向阅读。每一步各有含义，不能从一条路径推出首尾的因果关系。虚线仅用于同科、同属、星座方向等共同特征比较。未找到路径表示目前的选录资料不足。
-- 新增南极磷虾、浮游植物、磷虾、硅藻四条带来源配图的记录，明确区分物种与类群。图像保留作者、许可与原图出处，按需转码、缩放和裁切。本版共有 9,317 条配图记录。
+- [分类树](https://aileenhyl.github.io/omnatlas/#life) 按界、门、纲、目、科、属、种逐层展开，共收录 26,718 种。可直接定位[大熊猫](https://aileenhyl.github.io/omnatlas/#life?id=1islija)，也可在任意分支打开名录继续筛选。新增 [12,000 条物种记录](https://aileenhyl.github.io/omnatlas/#browse?kind=species14)，含 2,900 条昆虫记录。两个物种未列出目，树中跳过该级。
+- [亲缘比较](https://aileenhyl.github.io/omnatlas/#life?mode=kin) 并列两个物种的分类路径，同名但上级不同的分类单元分开处理。仅显示名录内最细的共同分类阶元，不能由此估算遗传相似度和分化年代。
+- [地质年代轴](https://aileenhyl.github.io/omnatlas/#life?mode=time) 展示 15 个时期、28 个带来源的事件。1,617 条古生物记录按原目录早期化石记录或地质年代的起始段归组。12 条年龄范围跨纪的条目未定段，仍可在古生物馆查询。年代界线译自 [International Chronostratigraphic Chart](https://stratigraphy.org/chart/) © International Commission on Stratigraphy, 2026，v2026/06，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。时间以距今百万年为单位，省略误差范围。
+- [本版补图](https://aileenhyl.github.io/omnatlas/#browse?kind=images14) 覆盖 6,143 条记录，其中 275 条来自原名录，含 [100 张古生物照片](https://aileenhyl.github.io/omnatlas/#browse?h=5&kind=images14)。全站配图记录 15,460 条，其中 5,117 条带本站预览，10,343 条通过外部图片服务按需加载。标本、骨架装架、翻模与复原按来源标记。公有领域标记的依据与适用地区请查阅图片原始页。
+- 在分类树、年代轴、图谱和图鉴大图上，手机双指捏合缩放，电脑滚轮缩放。放大后可以拖动平移，点按还原或全图按钮回到初始比例。
 
 ## V1.2 · 深度图鉴
 
@@ -59,5 +48,4 @@ V1.3 收录 **46,424 条记录**，覆盖八个分馆。支持按中文名、别
 
 下载并解压仓库，保留目录结构，在浏览器打开 index.html。在线照片、大尺寸影像和外部资料需要联网。网页使用静态文件，data.js 保存初始名录，catalog11.js 按原顺序追加新记录并修订分类和图片字段。edition12.js 包含本版图注、许可、深度解说和结构图索引，按目录原始顺序装载。
 
-
-V1.3 在原有目录后加载 relations13.js。该文件包含新增条目和专题关系。network13.js 按需生成双向索引、筛选浏览线索，并用广度优先搜索查找最短路径。修改名录时须保留原始记录顺序，引用已有记录的索引从 0 开始。收藏及详情链接仍使用原条目名称和分馆生成的标识。
+species14.js 在原目录后保留南极磷虾、浮游植物、磷虾、硅藻四条记录，追加物种名录。media14.js 与 timeline14.js 按索引补充配图、年代资料。修改目录须保留记录顺序。生命之树按需生成，旧收藏及详情链接继续使用由原条目名称和分馆生成的标识。

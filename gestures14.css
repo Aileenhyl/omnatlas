@@ -1,0 +1,43 @@
+/* 手势只在图面上接管缩放，正文和署名区保持系统滚动。 */
+.g14-input{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.g14-input img{-webkit-user-drag:none}
+.g14-frame,.atomScroll.g14-frame{position:relative;overflow:hidden;overflow:clip}
+.g14-frame.g14-enlarged{cursor:grab}
+.g14-frame.g14-enlarged:active{cursor:grabbing}
+.g14-frame #periodic button:disabled{pointer-events:none}
+.atomScroll.fitAtoms.g14-frame #periodic{min-width:0}
+#zoom.g14-dialog[open]{display:flex;flex-direction:column;width:min(94vw,1080px);overflow:hidden;max-height:94dvh}
+#zoom.g14-dialog #closeZoom{top:8px;right:10px;width:36px;height:36px;display:grid;place-items:center}
+.g14-media{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:#080f1c;border-radius:10px}
+.g14-inner{width:fit-content;max-width:100%;min-width:0}
+#zoom.g14-dialog .g14-inner img,#zoom.g14-dialog .g14-inner svg{max-height:62dvh;max-width:100%;object-fit:contain;display:block}
+#zoom.g14-dialog .wideDiagram{padding:0;max-width:100%;max-height:62dvh}
+#zoom.g14-dialog .wideDiagram img{height:auto}
+#zoom.g14-dialog figcaption{flex:0 1 auto;width:100%;max-width:100%;max-height:22dvh;overflow:auto;margin:5px 0 0;padding:5px 10px}
+.g14-bar{display:flex;align-items:center;gap:7px;margin:0 44px 8px 3px;min-height:37px;flex:none;color:#c8d6e9}
+.g14-bar button{border-radius:12px;background:#162538;color:var(--gold);min-width:36px;height:34px;padding:0 8px;border:1px solid #ffffff21;font-size:18px}
+.g14-bar button:last-of-type{font-size:13px;padding:0 12px}
+.g14-bar button:disabled{opacity:.48;cursor:default}
+.g14-bar output{min-width:48px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.g14-bar span{margin-left:8px;font-size:13px;color:var(--muted)}
+@media(max-width:710px){
+ .g14-bar span{display:none}
+ #zoom.g14-dialog figcaption{max-height:25dvh}
+ .atomScroll.fitAtoms.g14-details #periodic button{justify-content:center;padding:0;gap:0;line-height:1.1}
+ .atomScroll.fitAtoms.g14-details #periodic button small{display:block;font-size:clamp(5px,1.45vw,8px);position:static}
+ .atomScroll.fitAtoms.g14-details #periodic button span{display:block;font-size:clamp(6px,1.8vw,10px);line-height:1}
+}
+@media(max-height:500px){
+ #zoom.g14-dialog .g14-inner img,#zoom.g14-dialog .g14-inner svg,#zoom.g14-dialog .wideDiagram{max-height:49dvh}
+ #zoom.g14-dialog figcaption{max-height:20dvh;margin:2px 0 0;padding:3px 7px}
+}
+
+.gHintTouch{display:none}
+.g14-bar i{font-style:normal}
+@media(pointer:coarse),(max-width:760px){
+ .gHintMouse{display:none}.gHintTouch{display:inline}
+ .g14-bar span{display:inline;overflow:hidden;white-space:nowrap;font-size:0;margin-left:3px}
+ .g14-bar span i{font-size:12px}
+}
+@media(max-width:348px){.g14-bar span{display:none}}
+
