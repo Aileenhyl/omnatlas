@@ -140,11 +140,11 @@ function drawDoors(){
 
 // 六类图谱共用同一栏，旧的图谱与物种直达链接仍可用。
 function atlasHeading(active){
- const tabs=[['sky','宇宙探索','orbit'],['earth','世界地图','globe'],['elements','元素周期表','atom'],['tree','生命之树','leaf'],['kin','亲缘比较','compare'],['time','地质年代轴','fossil']];
+ const tabs=[['sky','宇宙探索','orbit'],['earth','世界地图','globe'],['elements','微观世界','atom'],['tree','生命之树','leaf'],['kin','亲缘比较','compare'],['time','地质年代轴','fossil']];
  const current=tabs.find(([k])=>k===active);
  return `${heading('交互图谱')}<div class="mapHead sharedAtlas"><h1>${current[1]}</h1>
   <div class="modes" role="navigation" aria-label="切换图谱">${tabs.map(([k,name,icon],i)=>{
-   const url=k==='sky'?modeUrl('solar'):i<3?modeUrl(k):k==='tree'?'#life':link('life',{mode:k});
+   const url=k==='sky'?modeUrl('solar'):k==='elements'?modeUrl('molecules'):i<3?modeUrl(k):k==='tree'?'#life':link('life',{mode:k});
    return `<a class="${active===k?'pick':''}" href="${url}" ${active===k?'aria-current="page"':''}>${I(icon,17)}${name}</a>`
   }).join('')}</div></div>`
 }
@@ -159,7 +159,7 @@ function showAtlas(){
  const options=[...new Set(list.map(r=>periodic?r.f.元素类别:r.c))];
  const colors=periodic?atomColors:sky?skyColors:earthColors;
  app.innerHTML=`<div class="wrap page atlas">${atlasHeading(mode)}
- ${mode==='earth'?nature15.switcher(false):sky?space160.bar('sky'):''}
+ ${mode==='earth'?nature15.switcher(false):sky?space160.bar('sky'):periodic?micro17.bar('elements'):''}
  <div class="mapTools"><div class="mapFind"><label>${I('search',17)}<input id="mq" type="search" aria-label="图内查找" autocomplete="off" maxlength="70" placeholder="${periodic?'搜索元素、符号或原子序数':sky?'定位天体，如 M31、天狼星':'定位地名，如 长江、冰岛'}"></label><div id="mapHits" hidden></div></div>
  <select id="mc" aria-label="图谱类型">${opt('',periodic?'全部元素类别':sky?'全部天体类型':'全部地理类型','')}${options.map(c=>opt(c,c,'')).join('')}</select>
  <span class="mcount" id="mcount"></span></div>
@@ -183,7 +183,7 @@ function showAtlas(){
   box.innerHTML=`<div class="mapTitle">${periodic?`<strong style="color:${atomColors[r.f.元素类别]}">${esc(r.f.元素符号)}</strong>`:r.m?smallIcon(r):I(sky?'stars':'globe',32)}<div><div class="miniMeta">${esc(r.c)}</div><h2>${esc(r.n)}</h2></div>${bm(r)}</div>${r.e!==r.n?`<p>${esc(r.e)}</p>`:''}
   <dl>${info.filter(([,v])=>v).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   <a class="primary" href="${detailUrl(r)}">${I('book',16)}查看图鉴</a>
-  <div class="atlasJumps">${periodic?mineralJump(r):sky&&r.f.所在星座?`<a href="${filterLink(0,'所在星座',r.f.所在星座)}">更多${esc(r.f.所在星座)}天体 ${I('next',14)}</a>`:`<a href="${browse({h:r.h,c:r.c})}">探索更多${esc(r.c)} ${I('next',14)}</a>`}</div>
+  <div class="atlasJumps">${periodic?micro17.anchor(r)+mineralJump(r):sky&&r.f.所在星座?`<a href="${filterLink(0,'所在星座',r.f.所在星座)}">更多${esc(r.f.所在星座)}天体 ${I('next',14)}</a>`:`<a href="${browse({h:r.h,c:r.c})}">探索更多${esc(r.c)} ${I('next',14)}</a>`}</div>
   <div class="stepObj"><button data-step="-1">${I('prev',15)}上一个</button><button data-step="1">下一个${I('next',15)}</button></div>`;
   if(periodic){
    $('#atomSummary').textContent=r.f.原子序数+' · '+r.f.元素符号+'　'+r.n.split(' (')[0]+'　'+r.f.元素类别;

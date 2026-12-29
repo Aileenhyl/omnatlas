@@ -2,7 +2,26 @@
 
 **[打开万象志](https://aileenhyl.github.io/omnatlas/)**
 
-V1.6「宇宙尺度」收录 **101,424 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+V1.7「微观世界」收录 **101,424 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+
+## V1.7 · 微观世界
+
+从「图谱 → 微观世界」进入。可直接打开[元素周期表](https://aileenhyl.github.io/omnatlas/#atlas?mode=elements)，选择元素后查看三维模型。原有条目编号、收藏夹和天文图谱入口保留。
+
+- [原子结构](https://aileenhyl.github.io/omnatlas/#atlas?mode=atoms&object=Na)覆盖全部 118 种元素，分层图按中性原子排布计数。点位没有轨迹含义。[氢原子云图](https://aileenhyl.github.io/omnatlas/#atlas?mode=atoms&object=H&orbital=5)提供 5 种轨道示例，按氢原子波函数的模平方取样。颜色区分波函数的正负，点的疏密表现概率密度。
+- [分子模型](https://aileenhyl.github.io/omnatlas/#atlas?mode=molecules)收录 102 个 [PubChem3D](https://pubchem.ncbi.nlm.nih.gov/docs/pubchem3d) 计算构象，按 CID 核对化学式和原子计数。可切换球棍、空间填充和棍式，选择是否显示氢和元素符号。每个模型链接对应的三维坐标文件。切换到[水](https://aileenhyl.github.io/omnatlas/#atlas?mode=molecules&object=962)，选择「测角」，依次点氢、氧、氢即可读出模型夹角。计算构象可能与特定条件下的实验值有差异。
+- [矿物晶体](https://aileenhyl.github.io/omnatlas/#atlas?mode=crystals&object=Diamond)展示 23 种晶体，可在单晶胞、2 × 2 × 2 晶胞间切换。使用 [COD](https://www.crystallography.net/cod/) 的 CC0 晶体记录，或依据 [Handbook of Mineralogy](https://www.handbookofmineralogy.org/) 的晶胞参数和 [AFLOW](https://aflow.org/prototype-encyclopedia/) 标准晶型绘制。晶胞边缘的共享位点会重复显示，连线表示选定的近邻关系。
+- 三维视图区可拖动旋转，电脑滚轮和触屏双指缩放，按 0 复位。测距、测角按三维坐标计算，独立于当前观察角度。
+- [细胞结构](https://aileenhyl.github.io/omnatlas/#atlas?mode=cells)和[微生物](https://aileenhyl.github.io/omnatlas/#atlas?mode=microbes)共 8 幅原创交互示意图，包含 47 个结构标号、逐项解说和特征对照表。图片未按比例绘制。参考资料随图列出。
+
+### 本次补图与授权
+
+[本版新增配图](https://aileenhyl.github.io/omnatlas/#browse?kind=images17)共 12,247 条，分别为[动物 5,382 条](https://aileenhyl.github.io/omnatlas/#browse?kind=images17&h=1)、[植物 3,657 条](https://aileenhyl.github.io/omnatlas/#browse?kind=images17&h=2)、[真菌与微生物 876 条](https://aileenhyl.github.io/omnatlas/#browse?kind=images17&h=3)、[矿物 2,332 条](https://aileenhyl.github.io/omnatlas/#browse?kind=images17&h=4)。全站已有 31,912 条配图记录，包含在线图片。模型和结构示意单独展示。
+
+- 生物照片来自 [iNaturalist Open Data](https://registry.opendata.aws/inaturalist-open-data/)。部分照片通过 iNaturalist contributors, iNaturalist (2026). [iNaturalist Research-grade Observations](https://doi.org/10.15468/ab3s5x). iNaturalist.org. Occurrence dataset accessed via GBIF.org on 2026-12-30 匹配。照片另按单张媒体记录的许可提供。采用亚种观测时列出所示亚种。
+- 矿物图像通过 [Wikidata P18](https://www.wikidata.org/wiki/Property:P18) 关联，核对矿物名、符号、文件名与 [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) 作者及许可信息。标本可能包含共生矿物，原文件名随署名列出。
+- 新增图片按需从来源加载，保留原图页、作者和许可链接，可通过[配图与许可](https://aileenhyl.github.io/omnatlas/#credits)检索。CC0 1.0 共 3,100 张、CC BY 3.0 共 78 张、CC BY 4.0 共 6,103 张、CC BY-SA 3.0 共 712 张、CC BY-SA 4.0 共 2,254 张。图片许可仅适用于相应作品。卡片可能裁切以适配版面，点开大图可看完整构图。外部资源的可用性可能随时变化。
+
 
 ## V1.6 · 宇宙尺度
 
@@ -13,7 +32,7 @@ V1.6「宇宙尺度」收录 **101,424 条记录**，覆盖八个分馆。可按
 - [天体对比](https://aileenhyl.github.io/omnatlas/#atlas?mode=size&set=Earth,Jupiter,Sun,Betelgeuse)可在 36 个对象中选择 2 至 4 个，按平均直径比较或等大查看。以首列为基准计算球形近似体积比。参宿四使用 [Joyce 等（2020）](https://arxiv.org/abs/2006.09837) 的模型估计，资料不足的物理量以横线显示。
 - [尺度尺](https://aileenhyl.github.io/omnatlas/#atlas?mode=scale)以米为单位连续滑动对数标尺，覆盖从质子到可观测宇宙的 27 个代表对象和距离。可选择较小对象作为同比例参照。注意测量口径，尺度尺的地球和木星使用赤道直径，天体对比使用平均直径。
 - [宇宙时间轴](https://aileenhyl.github.io/omnatlas/#atlas?mode=era)分 14 个节点讲解早期宇宙、首批恒星、日地系统和生命演化，可接入[地质年代轴](https://aileenhyl.github.io/omnatlas/#life?mode=time)。节点间距不表示时间长度。
-- [本版补图](https://aileenhyl.github.io/omnatlas/#browse?kind=images16)为 81 个条目补充在线天文影像，保留 NASA 影像编号、标题、署名、原始页面和[使用指引](https://www.nasa.gov/nasa-brand-center/images-and-media/)。全站 19,665 条记录已配图，含按需加载的在线图片。[天文导读](https://aileenhyl.github.io/omnatlas/#browse?kind=notes16)补充 80 篇中文解说，原始资料随文列出。
+- [本版补图](https://aileenhyl.github.io/omnatlas/#browse?kind=images16)为 81 个条目补充在线天文影像，保留 NASA 影像编号、标题、署名、原始页面和[使用指引](https://www.nasa.gov/nasa-brand-center/images-and-media/)。截至 V1.6，19,665 条记录已配图，含按需加载的在线图片。[天文导读](https://aileenhyl.github.io/omnatlas/#browse?kind=notes16)补充 80 篇中文解说，原始资料随文列出。
 
 行星位置按 [JPL 近似公式](https://ssd.jpl.nasa.gov/planets/approx_pos.html)表 1 计算，适用 1800 至 2050 年，地球以地月质心表示。矮行星以 2026-06-09 的 [SBDB](https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html) 或 [Horizons](https://ssd.jpl.nasa.gov/horizons/) 数据作二体近似。卫星取 [JPL 平均根数](https://ssd.jpl.nasa.gov/sats/elem/)，只展示局部轨道，忽略进动和摄动。不可用于精密观测预报。更多来源见各视图「数据与方法」和[资料与署名](https://aileenhyl.github.io/omnatlas/#about)。
 
@@ -96,3 +115,5 @@ V1.5 的 catalog15_1.js、catalog15_2.js 和 catalog15_3.js 按顺序追加物�
 V1.5.1 的 world151.js 共享底图和图例。relief151.js、climate151.js、hydro151.js 在首次选择对应图层时按需加载。请在本地保留这些文件。
 
 V1.6 的 orbits160.js 保存轨道与物理参数，space160.js、scale160.js、era160.js 负责宇宙探索视图。photos160.js 和 essay160.js 按原目录索引和名称补充资料，须在名录载入后执行。
+
+V1.7 的 molecules17.js 和 crystals17.js 存放几何数据，micro17.js 与 cells170.js 绘制微观世界。animalPics17.js、plantPics17.js 和 mineralPics17.js 在原名录完成装载后补充照片信息。

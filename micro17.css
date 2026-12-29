@@ -1,0 +1,64 @@
+/* 万象志 V1.7 */
+.miChoose,.miSelect,.miQuick,.miTools,.miFloat,.miMeasures,.miRow,#miLayers,.miKey,.miKey a,.miKey span,.miMeta,.miCard dl div,.miCard .primary{display:flex;align-items:center}
+.miChoose,.miTools,.miMeasures,.miMeta,.miCard dl div{justify-content:space-between;gap:12px}
+.miChoose{margin:2px 0 16px;flex-wrap:wrap}
+.miQuick,.miRow,#miLayers,.miKey,.miTools,.miMeasures{gap:6px;flex-wrap:wrap}
+.miSelect{gap:7px;min-width:0}
+.miSelect select,.miSelect button,.miFloat button,.miQuick button,.miRow button,#miLayers button{border:1px solid #a7c7f325;background:#101a29;border-radius:11px;color:#d4e1f0;line-height:1.4;padding:8px 13px;font-size:14px}
+.miSelect select{width:266px;min-width:0;max-width:100%;padding:10px 15px;cursor:pointer}
+.miSelect button{height:41px;width:41px;padding:0;display:grid;place-items:center;flex:none}
+.miView button:hover{color:#fff;border-color:#d2e4fb50}
+.miView button[aria-pressed=true]{color:#a8ecdb;background:#1b393b;border-color:#508679}
+.miQuick button{border-radius:30px;padding:7px 15px}
+.miColumns{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,27%);gap:16px;align-items:stretch}
+.miLeft,.miCard{min-width:0;border:1px solid var(--line);border-radius:21px;overflow:hidden;background:#0f1928}
+.miLeft{display:flex;flex-direction:column}
+.miTools,.miMeasures{padding:12px 16px}
+.miView .uModes{padding:0;gap:3px;border:0;background:#080f1a}
+.miView .uModes button{padding:8px 15px}
+.miStage{position:relative;isolation:isolate;flex:auto;min-height:clamp(405px,35vw,552px);background:radial-gradient(ellipse at 48% 46%,#19334488,transparent 73%),radial-gradient(#88b3dd18 .85px,transparent .95px) 0 0/23px 23px,#070f1b;border-block:1px solid #aacdee18}
+#miScene{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+#miScene:active{cursor:grabbing}
+.miBadge,.miFloat,#miStatus{position:absolute}
+.miFloat{top:13px;right:14px;gap:6px}
+.miFloat button{background:#101c2cd9;font-size:13px;padding:7px 12px}
+.miBadge,#miStatus{pointer-events:none;text-shadow:0 1px 4px #030912}
+.miBadge{top:19px;left:18px;color:#b2d7df;font-weight:500;max-width:calc(100% - 185px);text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.miBadge:before{content:'';background:#87dbba;display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 9px 2px 0;box-shadow:0 0 12px #87dbba}
+#miStatus{bottom:12px;left:50%;padding:5px 15px;border-radius:10px;transform:translateX(-50%);width:max-content;max-width:98%;text-align:center;font-size:14px;color:#e5cca1;background:#0c1422bb;font-variant-numeric:tabular-nums}
+.miRow button,#miLayers button{background:#162334;min-height:36px}
+.miView button:disabled{opacity:.42;cursor:default}
+.miCard{padding:21px;display:flex;flex-direction:column}
+.miMeta{font-size:13px;color:#99cbbf}
+.miMeta span{color:#97abc2}
+.miCard h2{margin:16px 0 4px;font-size:clamp(23px,1.85vw,30px);line-height:1.35}
+.miCard em{font:italic 17px/1.4 Georgia,serif;color:#acbfd6;overflow-wrap:anywhere}
+.miKey{margin-top:17px;gap:11px 14px;font-size:14px}
+.miKey a,.miKey span{gap:7px;color:#c3d7ec}
+.miKey a:hover{color:var(--gold)}
+.miKey i{width:11px;height:11px;box-shadow:inset 1px 1px 3px #fff5,inset -1px -1px 4px #040a115a;border-radius:50%}
+.miCard dl{margin:17px 0 10px}
+.miCard dl div{padding:10px 0;border-bottom:1px solid #adc9f018;font-size:14px;line-height:1.55}
+.miCard dt{color:#9cb0c8;white-space:nowrap}
+.miCard dd{margin:0;text-align:right;overflow-wrap:anywhere;color:#e0ebf8}
+.miCard p,.miFoot{font-size:14px;color:#a9bbcf;line-height:1.8}
+.miCard p{margin:4px 0 21px}
+.miCard .primary{margin-top:auto;gap:7px;justify-content:center}
+.miFoot{margin:12px 0 18px}
+.miView .uMethod a{display:inline-block;margin:5px 12px 5px 0}
+@media(max-width:970px){.miColumns{grid-template-columns:minmax(0,1fr) 260px}.miCard{padding:15px}.miView .uModes button,.miFloat button,.miRow button,#miLayers button{padding:7px 10px}.miView .uOptions{gap:10px;font-size:13px}.miSelect select{width:220px}.miQuick button{padding:7px 10px}.miView .miTools,.miView .miMeasures{padding:10px}}
+@media(max-width:810px){.miColumns{grid-template-columns:100%}.miStage{min-height:408px}.miCard{padding:18px}.miSelect{width:100%}.miSelect select{width:100%}.miQuick{width:100%;justify-content:start}.miChoose{margin-bottom:11px;gap:10px}.miTabs{justify-content:space-between;gap:0;font-size:14px}}
+@media(max-width:590px){.miTabs{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:14px;gap:4px 0}.miTabs a{padding:5px 0 7px}.miStage{min-height:clamp(320px,92vw,410px)}.miView .uModes button{padding:8px 10px}.miView .uModes{width:100%}.miView .uModes button{flex:1}.miView .uOptions{padding:5px 4px 0;gap:20px}.miBadge{font-size:13px;top:16px;left:11px;max-width:calc(100% - 155px)}.miFloat{top:8px;right:8px}.miFloat button,.miQuick button{font-size:13px;padding:7px 10px}.miQuick{gap:5px}.miQuick button{flex:1 0 auto}.miMeasures .miRow{flex:auto}.miMeasures button{flex:1}.miRow button,#miLayers button{font-size:13px;white-space:nowrap;padding:7px}.miFoot,#miStatus{font-size:13px}#miStatus{bottom:5px;padding:6px 8px}.miCard h2{margin:8px 0 3px}}
+
+
+@media(max-width:590px){
+ .miPage>.breadcrumb,.miPage>.sharedAtlas h1{display:none}
+ .miPage>.sharedAtlas{margin-bottom:11px}
+ .miPage .miTabs{gap:2px 0;margin-bottom:11px}
+ .miPage .miChoose{gap:8px}
+ .miPage .miQuick{display:grid;grid-template-columns:repeat(6,auto);justify-content:stretch;gap:4px}
+ .miPage .miQuick button{padding:8px 2px;font-size:12px}
+ .miPage .miStage{min-height:clamp(304px,86vw,396px)}
+ .miPage .miTools{padding:8px}
+}
+@media(max-width:371px){.miPage .miQuick{grid-template-columns:repeat(3,1fr)}.miPage .miQuick button{padding:5px 2px}}
