@@ -2,7 +2,20 @@
 
 **[打开万象志](https://aileenhyl.github.io/omnatlas/)**
 
-V1.4.1 收录 **58,424 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+V1.5「自然万象」收录 **101,424 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+
+## V1.5 · 自然万象
+
+- [新增物种](https://aileenhyl.github.io/omnatlas/#browse?kind=species15) 共 43,000 种，包括 26,000 种动物、14,000 种植物和 3,000 种真菌与微生物。动物中含 7,700 种昆虫、5,400 种鸟以及 3,790 种辐鳍鱼和软骨鱼。[生命之树](https://aileenhyl.github.io/omnatlas/#life) 可查 69,718 种，分类和常用名取自 [iNaturalist contributors，2026 年 12 月 1 日](https://www.inaturalist.org/taxa/inaturalist-taxonomy.dwca.zip)。探索页仅用于查询、分类、筛选和浏览。各图谱从主导航或相关条目进入。
+- [物种分布](https://aileenhyl.github.io/omnatlas/#atlas?mode=range) 位于图谱的世界地图中。可以用中文名和学名查找，切换原生、引入和观测图层。原生与引入用分区代表点示意，动物只标注部分有资料支持的地区。未标记的地区也可能有该物种。
+- [植物与生境](https://aileenhyl.github.io/omnatlas/#browse?kind=plants15) 精确匹配 20,218 种植物的接受学名和科名，20,199 种有原生分区，6,341 种有引入分区，两者有重叠。可从分区、生活型和典型生境组合筛选。分区排除存疑和当地已灭绝的记录。来源为 Govaerts R (ed.). 2026. [WCVP, World Checklist of Vascular Plants](https://doi.org/10.34885/egs6-cp24). Royal Botanic Gardens, Kew，2026 年 6 月 4 日快照。选取、翻译并按 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 标示。地图基于 Natural Earth 和 [TDWG WGSRPD](https://www.tdwg.org/standards/wgsrpd/) 三级植物地理分区，分区位置据 Justin Moat / Royal Botanic Gardens, Kew 的资料概化。
+- [GBIF.org](https://www.gbif.org/) 样本覆盖 233 个物种，共 2,316 条人工观测，逐条附记录编号和发布数据集。仅选用标为 CC0 的存在记录，位置概化到 5° × 5° 网格中心。同物种同网格限一条，样本不代表完整分布、种群规模或确切坐标。点击查询或更新时，浏览器将学名及筛选条件发送给 GBIF，取前 50 条结果再按学名、科、界和空间信息核对，最多显示 18 个网格。查询失败时保留已有样本。
+- [动物生活资料](https://aileenhyl.github.io/omnatlas/#browse?kind=animals15) 涉及 7,816 种。按条目提供食性、觅食环境、活动时段、参考体重、寿命或分布信息。其中 7,810 种有 [EltonTraits 1.0](https://doi.org/10.6084/m9.figshare.c.3306933.v1)（Wilman 等，2014）或 [AnAge Build 15](https://genomics.senescence.info/species/index.html)（© João Pedro de Magalhães，[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)）的资料。最长寿命指具体饲养或野外条件下的个体纪录，不能用来估计平均寿命。
+- [矿物鉴别](https://aileenhyl.github.io/omnatlas/#browse?kind=rocks15) 补充 1,253 条矿物物性资料，57 种附硬度、条痕、光泽、透明度及代表产地。原始资料见条目所附的 [Handbook of Mineralogy](https://handbookofmineralogy.org/) 等来源和 Wikidata 结构化声明。另校补 5,329 条矿物符号，与物性资料有重叠。
+- [自然札记](https://aileenhyl.github.io/omnatlas/#browse?kind=notes15) 收录 102 篇中文短文，含 45 篇动植物和 57 篇矿物，逐篇列出来源。各条目的资料详略不同，保护现状按所引资料标注。
+- [新增影像](https://aileenhyl.github.io/omnatlas/#browse?kind=images15) 为 4,124 个物种首次配图。来自 iNaturalist 开放影像库，636 张标注 CC0、2,697 张 CC BY、791 张 CC BY-SA，详见[配图与许可](https://aileenhyl.github.io/omnatlas/#credits)。全站共 19,584 条附来源配图，其中 5,117 条有本站预览，14,467 条按需联网加载。
+
+下面各节中的数量为相应版本发布时的统计。
 
 ## V1.4.1 · 图谱导航与自定义收藏夹
 
@@ -16,7 +29,7 @@ V1.4.1 收录 **58,424 条记录**，覆盖八个分馆。可按中文名、别�
 - [分类树](https://aileenhyl.github.io/omnatlas/#life) 按界、门、纲、目、科、属、种逐层展开，共收录 26,718 种。可直接定位[大熊猫](https://aileenhyl.github.io/omnatlas/#life?id=1islija)，也可在任意分支打开名录继续筛选。新增 [12,000 条物种记录](https://aileenhyl.github.io/omnatlas/#browse?kind=species14)，含 2,900 条昆虫记录。两个物种未列出目，树中跳过该级。
 - [亲缘比较](https://aileenhyl.github.io/omnatlas/#life?mode=kin) 并列两个物种的分类路径，同名但上级不同的分类单元分开处理。仅显示名录内最细的共同分类阶元，不能由此估算遗传相似度和分化年代。
 - [地质年代轴](https://aileenhyl.github.io/omnatlas/#life?mode=time) 展示 15 个时期、28 个带来源的事件。1,617 条古生物记录按原目录早期化石记录或地质年代的起始段归组。12 条年龄范围跨纪的条目未定段，仍可在古生物馆查询。年代界线译自 [International Chronostratigraphic Chart](https://stratigraphy.org/chart/) © International Commission on Stratigraphy, 2026，v2026/06，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。时间以距今百万年为单位，省略误差范围。
-- [本版补图](https://aileenhyl.github.io/omnatlas/#browse?kind=images14) 覆盖 6,143 条记录，其中 275 条来自原名录，含 [100 张古生物照片](https://aileenhyl.github.io/omnatlas/#browse?h=5&kind=images14)。全站配图记录 15,460 条，其中 5,117 条带本站预览，10,343 条通过外部图片服务按需加载。标本、骨架装架、翻模与复原按来源标记。公有领域标记的依据与适用地区请查阅图片原始页。
+- [V1.4 补图](https://aileenhyl.github.io/omnatlas/#browse?kind=images14) 覆盖 6,143 条记录，其中 275 条来自原名录，含 [100 张古生物照片](https://aileenhyl.github.io/omnatlas/#browse?h=5&kind=images14)。全站配图记录 15,460 条，其中 5,117 条带本站预览，10,343 条通过外部图片服务按需加载。标本、骨架装架、翻模与复原按来源标记。公有领域标记的依据与适用地区请查阅图片原始页。
 
 ## V1.2 · 深度图鉴
 
@@ -55,3 +68,5 @@ V1.4.1 收录 **58,424 条记录**，覆盖八个分馆。可按中文名、别�
 下载并解压仓库，保留目录结构，在浏览器打开 index.html。在线照片、大尺寸影像和外部资料需要联网。网页使用静态文件，data.js 保存初始名录，catalog11.js 按原顺序追加新记录并修订分类和图片字段。edition12.js 包含本版图注、许可、深度解说和结构图索引，按目录原始顺序装载。
 
 species14.js 在原目录后保留南极磷虾、浮游植物、磷虾、硅藻四条记录，追加物种名录。media14.js 与 timeline14.js 按索引补充配图、年代资料。修改目录须保留记录顺序。生命之树按需生成，旧收藏及详情链接继续使用由原条目名称和分馆生成的标识。
+
+V1.5 的 catalog15_1.js、catalog15_2.js 和 catalog15_3.js 按顺序追加物种。plants15.js、traits15.js、rocks15.js、nature15.js、records15.js 和 images15.js 根据原索引写入资料，range15.js 提供地图、自然札记及来源展示。更新数据时需同时核对索引和站内标识。

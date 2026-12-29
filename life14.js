@@ -10,14 +10,13 @@ const life14=(()=>{
   return `<svg class="lArt" viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">${bars}</svg>`
  };
  function door(){
-  return `<section class="lDoors"><div class="sectionhead"><h2>生命之树</h2><span class="num">V1.4 <em>·</em> ${num(A.filter(valid).length)} 个物种</span><a href="#browse?kind=species14" class="quiet">新增物种 ${I('next',14)}</a></div>
+  return `<section class="lDoors"><div class="sectionhead"><h2>生命之树</h2><span class="num">V1.5 <em>·</em> ${num(A.filter(valid).length)} 个物种</span><a href="#browse?kind=species15" class="quiet">新增物种 ${I('next',14)}</a></div>
    <div class="lTrip">${modes.map(([mode,name,icon,desc],i)=>`<a href="${tree(mode?{mode}:{})}">${art(i)}<b>${name} ${I('next',14)}</b><span>${desc}</span></a>`).join('')}</div></section>`
  }
  function entry(r){
-  if(valid(r))return `<div class="lEntry"><a href="${tree({id:r.id})}">${I('leaf',17)}在生命之树定位</a><a href="${kin(r)}">${I('compare',17)}亲缘比较</a></div>`;
+  if(valid(r))return `<div class="lEntry"><a href="${tree({id:r.id})}">${I('leaf',17)}在生命之树定位</a><a href="${kin(r)}">${I('compare',17)}亲缘比较</a><a href="${nature15.url(r)}">${I('globe',17)}物种分布</a></div>`;
   return r.h!==5?'':`<div class="lEntry"><a href="${time(r.epoch14)}">${I('fossil',17)}地质年代轴 · ${window.OMN_ERAS?.[r.epoch14]?.name||'年代区间待定'}</a></div>`
  }
- const hall=h=>`<div class="lEntry">${h===5?`<a href="${time()}">${I('fossil',17)}地质年代轴</a>`:`<a href="#life">${I('leaf',17)}生命之树</a><a href="${kin()}">${I('compare',17)}亲缘比较</a>`}</div>`;
  let root,nodes,paths;
  function build(){
   if(root)return;
@@ -225,6 +224,6 @@ const life14=(()=>{
   if(mode[0]==='time')chronology();
   else{build();if(mode[0]==='kin')compareKin();else taxonomy()}
  }
- return {door,entry,hall,render,valid,scope}
+ return {door,entry,render,valid,scope}
 })();
 

@@ -3,11 +3,14 @@
 let filterContext,disposeAtlas;
 const dimensions=[['所在星座','天体类型','发现方法','发现年份','环绕天体','宿主星','发现设施','系统行星数','形态分类'],...Array.from({length:3},()=>['门','纲','目','科','属']),['式中元素','首次发现地','IMA 状态','晶系','陨石分类','岩石类型','所属材料'],['早期化石记录','科名','分类级别','地质年代'],['区域','地理分区','现象类型'],['元素类别','标准状态','组成元素']];
 
+dimensions[1].push('食性','觅食环境','活动时段');
+dimensions[2].push('原生分区','引入分区','生活型','典型生境');
+dimensions[4].push('莫氏硬度','条痕','光泽','透明度');
 function facetsFor(h,rows){
  if(h==null||!rows.length)return [];
  return dimensions[h].filter(k=>rows.some(r=>r.f[k]));
 }
-const splitKey=k=>k==='组成元素'||k==='式中元素';
+const splitKey=k=>['组成元素','式中元素','原生分区','引入分区','活动时段'].includes(k);
 const valsOf=(r,k)=>!r.f[k]?[]:splitKey(k)?String(r.f[k]).split('、'):[String(r.f[k])];
 function readFacets(s,fields,rows){
  const pairs=fields.filter(k=>s['f.'+k]).map(k=>[k,s['f.'+k]]);
@@ -18,6 +21,10 @@ const narrow=(rows,pairs)=>!pairs.length?rows:rows.filter(r=>pairs.every(([k,v])
 const filterLink=(h,k,v)=>browse({h,['f.'+k]:v});
 function fieldJump(r,k,v){
  if(!dimensions[r.h].includes(k))return esc(v);
+ if(['原生分区','引入分区','活动时段'].includes(k)){
+  const parts=valsOf(r,k),links=parts.map(t=>`<a class="jump" href="${filterLink(r.h,k,t)}">${esc(t)}</a>`).join('、');
+  return parts.length>10?`<details class="geoMore"><summary>${esc(parts.slice(0,3).join('、'))}等 ${parts.length} 个分区</summary>${links}</details>`:links
+ }
  if(splitKey(k))return valsOf(r,k).map(x=>{const it=groups[7].find(y=>y.n===x&&y.f.元素符号);return it?`<a class="jump" href="${detailUrl(it)}">${esc(x)}</a>`:esc(x)}).join('、');
  return `<a class="jump" title="查找相同${k}的条目" href="${filterLink(r.h,k,v)}">${esc(v)} ${I('next',13)}</a>`
 }
@@ -40,9 +47,8 @@ function newParams(pairs){
  return params
 }
 function currentFilters(pairs,h){
- const mode={0:'sky',6:'earth',7:'elements'}[h];
- if(!pairs.length&&!mode)return '';
- return `<div class="chosenFilters">${pairs.map(([k,v])=>`<a href="${browse(newParams(pairs.filter(t=>t[0]!==k)))}">${k} · ${esc(v)} ${I('close',14)}</a>`).join('')}${mode?`<a class="toAtlas" href="${modeUrl(mode)}">${I('globe',16)}打开${atlasNames[mode]} ${I('next',14)}</a>`:''}</div>`
+ if(!pairs.length)return '';
+ return `<div class="chosenFilters">${pairs.map(([k,v])=>`<a href="${browse(newParams(pairs.filter(t=>t[0]!==k)))}">${k} · ${esc(v)} ${I('close',14)}</a>`).join('')}</div>`
 }
 function openFilters(){
  const box=$('#filters'),{fields,applied,raw}=filterContext;
@@ -114,7 +120,7 @@ function atomPosition(z){
 }
 function atlasDoors(){
  return `<div class="sectionhead"><h2>交互图谱</h2></div>
- <div class="doors">${Object.entries(atlasNames).map(([key,name],i)=>`<a class="door d${i}" href="${modeUrl(key)}"><canvas data-mini="${key}" aria-hidden="true" width="440" height="220"></canvas><div><span>${['CELESTIAL','EARTH','ELEMENTS'][i]}</span><h3>${name} ${I('next',16)}</h3><small>${num(key==='elements'?elements().length:key==='sky'?groups[0].filter(t=>t.f['赤经（J2000）']).length:groups[6].filter(t=>t.xy).length)} ${['个天体','处地理标记','种元素'][i]}</small></div></a>`).join('')}</div>`
+ <div class="doors">${Object.entries(atlasNames).map(([key,name],i)=>`<a class="door d${i}" href="${modeUrl(key)}"><canvas data-mini="${key}" aria-hidden="true" width="440" height="220"></canvas><div><span>${['CELESTIAL','EARTH','ELEMENTS'][i]}</span><h3>${name} ${I('next',16)}</h3><small>${num(key==='elements'?elements().length:key==='sky'?groups[0].filter(t=>t.f['赤经（J2000）']).length:groups[6].filter(t=>t.xy).length)} ${['个天体','处地理标记 · 物种分布','种元素'][i]}</small></div></a>`).join('')}</div>`
 }
 function drawDoors(){
  for(const cv of $$('[data-mini]')){
@@ -153,6 +159,7 @@ function showAtlas(){
  const options=[...new Set(list.map(r=>periodic?r.f.元素类别:r.c))];
  const colors=periodic?atomColors:sky?skyColors:earthColors;
  app.innerHTML=`<div class="wrap page atlas">${atlasHeading(mode)}
+ ${mode==='earth'?nature15.switcher(false):''}
  <div class="mapTools"><div class="mapFind"><label>${I('search',17)}<input id="mq" type="search" aria-label="图内查找" autocomplete="off" maxlength="70" placeholder="${periodic?'搜索元素、符号或原子序数':sky?'定位天体，如 M31、天狼星':'定位地名，如 长江、冰岛'}"></label><div id="mapHits" hidden></div></div>
  <select id="mc" aria-label="图谱类型">${opt('',periodic?'全部元素类别':sky?'全部天体类型':'全部地理类型','')}${options.map(c=>opt(c,c,'')).join('')}</select>
  <span class="mcount" id="mcount"></span></div>

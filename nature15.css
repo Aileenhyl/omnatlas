@@ -1,0 +1,113 @@
+/* V1.5 · 自然札记、植物地理分区与观测网格 */
+.fieldNote{padding:20px 22px;margin:23px 0 25px;border:1px solid #448e7b51;border-radius:16px;background:linear-gradient(128deg,#132d30,#101c29)}
+.fieldNote h3,.geoModes,.geoSearch,.geoExamples,.geoSearch label,#gsResults a,.geoSpecies,.geoSpecies a,#geoTabs,.geoTop,.geoZoom,#geoLegend,#geoAreas{display:flex;align-items:center;gap:9px}
+.fieldNote h3{font:600 18px/1.6 var(--serif);color:#a3e5c9}
+.fieldNote p{margin:10px 0 7px;line-height:1.9;color:#dce6ea;font-size:16px}
+.fieldNote .outside{font-size:12px;color:#a9cfc7;margin:5px 12px 0 0}
+.fieldFoot,.geoNote{color:#9fb2c4;font-size:13px;line-height:1.9;margin:18px 0 0}
+.geoNote a,.geoNote a:hover,.geoMore summary{color:var(--gold);cursor:pointer}
+.geoModes{gap:23px;border-bottom:1px solid var(--line);margin:0 0 21px;color:#aabacc}
+.geoModes+ .mapTools{margin-top:0}
+.geoModes a{font-size:15px;padding:2px 2px 11px;border-bottom:2px solid transparent}
+.geoModes [aria-current]{color:var(--gold);border-color:var(--gold)}
+.geoSearch{justify-content:space-between;gap:14px;margin-bottom:17px;flex-wrap:wrap}
+.geoSearch form{max-width:480px;position:relative;flex:1;min-width:min(268px,100%);z-index:4}
+.geoSearch label{height:44px;border:1px solid var(--line);border-radius:12px;padding:0 15px;background:#101c2b;color:#aebfd1}
+.geoSearch label:focus-within{border-color:#dab77c}
+.geoSearch input{border:0;outline:none;background:none;color:#eff4fa;font-size:16px;flex:1;min-width:0}
+#gsResults{position:absolute;top:calc(100% + 4px);left:0;right:0;max-height:min(58vh,435px);overflow:auto;background:#122236;border:1px solid #435569;border-radius:13px;box-shadow:0 12px 34px #0008;padding:7px}
+#gsResults a{padding:9px;font-size:14px;color:#f3f5fa;gap:12px;border-radius:10px}
+#gsResults a:hover,#gsResults a:focus-visible{background:#ffffff10}
+#gsResults span,.geoSpecies span{min-width:0;overflow-wrap:anywhere}
+#gsResults small,.geoSpecies small{display:block;color:var(--muted);font:italic 15px/1.35 Georgia,serif}
+#gsResults em{font-size:12px;color:#9ed7bd;flex:none;margin-left:auto}
+#gsResults p{font-size:14px;color:var(--muted);padding:11px}
+.geoExamples{font-size:13px;color:#b8cadd;gap:7px;flex-wrap:wrap}
+.geoExamples a,#geoAreas button{border:1px solid var(--line);border-radius:22px;background:#ffffff05;padding:6px 13px;line-height:1.5}
+.geoExamples a.isChosen,.geoExamples a:hover{border-color:#ccad7466;color:var(--gold);background:#dec2870b}
+.geoLayout{--spot:#8aebbd;display:grid;grid-template-columns:minmax(0,1fr) minmax(258px,26%);gap:20px;align-items:start}
+.geoLayout[data-layer=introduced]{--spot:#c4abff}
+.geoLayout[data-layer=observed]{--spot:#ffcb80}
+.geoMap,.geoCard{min-width:0;background:#101b2a;border:1px solid #9db4cc35;border-radius:18px;overflow:hidden}
+.geoTop,#geoLegend{justify-content:space-between;padding:13px 18px;color:#adbed2;flex-wrap:wrap}
+#geoTabs{flex-wrap:wrap;gap:3px}
+#geoTabs button{font-size:14px;padding:8px 13px;border-radius:10px;gap:5px}
+#geoTabs small{font-size:12px;opacity:.86}
+#geoTabs [aria-pressed=true]{background:#ffffff0c;color:var(--spot)}
+.geoZoom{gap:5px}
+.geoZoom button{font-size:18px;color:#dce6ee;background:#1a293a;height:32px;min-width:33px;border:1px solid var(--line);border-radius:10px}
+.geoZoom button:last-child{font-size:13px;padding:0 11px}
+.geoZoom button:hover{color:var(--gold)}
+#geoView{background:radial-gradient(ellipse at 40% 50%,#132837,#081522 77%);border-block:1px solid var(--line)}
+#geoCanvas{position:relative;aspect-ratio:2;width:100%}
+#geoCanvas svg,#geoDots{position:absolute;inset:0;display:block;width:100%;height:100%}
+#geoDots button{position:absolute;transform:translate(-50%,-50%) scale(var(--invZoom,1));width:18px;height:18px;isolation:isolate}
+#geoDots button:before,#geoLegend span:before{content:"";display:inline-block;width:7px;height:7px;background:var(--spot);box-shadow:0 0 8px #0009,0 0 0 1px #072431b0;border-radius:99px}
+#geoDots button:is(:hover,[aria-pressed=true]){z-index:1}
+#geoDots button:is(:hover,[aria-pressed=true]):before{width:10px;height:10px;box-shadow:0 0 0 5px #0716249e,0 0 0 6px var(--spot),0 0 18px var(--spot)}
+#geoLegend{font-size:13px;padding-bottom:5px}
+#geoLegend span:before{margin-right:9px}
+#geoLegend small{font-size:12px;color:var(--muted)}
+#geoFetch{font-size:13px;color:var(--gold);border:1px solid #e1c59042;border-radius:9px;padding:5px 10px}
+#geoAreas{position:relative;align-content:start;gap:7px;max-height:168px;overflow:auto;scrollbar-color:#4b6175 transparent;flex-wrap:wrap;padding:10px 17px 18px;color:#c6d6dd}
+#geoAreas button{padding:5px 12px;gap:4px;font-size:13px}
+#geoAreas button span{font:11px/1.3 system-ui;opacity:.77}
+#geoAreas button[aria-pressed=true],#geoAreas button:hover{color:var(--spot);border-color:var(--spot)}
+#geoLegend:has(+[hidden]){padding-bottom:14px}
+.geoCard{padding:20px}
+.geoSpecies{justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:17px}
+.geoSpecies .tiny{width:44px;height:44px;object-fit:cover;border-radius:12px;flex:none}
+.geoSpecies a{min-width:0;gap:12px}
+.geoSpecies .bookmark{border:1px solid var(--line);border-radius:50%;width:35px;height:35px;flex:none}
+.geoSpecies b{font:600 22px/1.55 var(--serif)}
+.geoSpecies small{font-size:14px}
+#geoSummary{margin:18px 0;font-size:14px;overflow-wrap:anywhere}
+#geoSummary small{font-size:12px;color:var(--spot)}
+#geoSummary h2{font-size:23px;margin:5px 0 10px}
+#geoSummary p{line-height:1.8;color:#bdcbd7;font-size:14px;margin:7px 0 11px}
+#geoSummary .outside{display:flex;width:fit-content;margin:8px 0;font-size:13px}
+.geoCard .linebtn{font-size:14px;height:39px;width:100%}
+@media(max-width:1040px){
+ .geoLayout{gap:14px;grid-template-columns:minmax(0,1fr) 252px}
+ .geoTop{padding:10px 12px}#geoTabs button{padding:8px}
+ .geoCard{padding:16px}
+}
+@media(max-width:850px){
+ .geoLayout{grid-template-columns:100%}.geoSearch{display:grid;grid-template-columns:100%;gap:11px}.geoSearch form{max-width:none}
+ .geoCard .linebtn{width:fit-content}
+}
+@media(max-width:710px){
+ .geoModes{margin-bottom:15px}.geoModes a{font-size:14px;padding-bottom:8px}
+ .geoExamples{flex-wrap:nowrap;overflow-x:auto;padding:1px;scrollbar-width:none}
+ .geoExamples a{font-size:12px;white-space:nowrap;flex:none;padding:5px 11px}
+ .geoSearch{margin-bottom:12px}
+ .geoTop{padding:8px;gap:6px}
+ .geoZoom{gap:3px}
+ .geoZoom button{height:29px;min-width:28px}
+ .geoZoom button:last-child{font-size:12px;padding-inline:6px}
+ #geoTabs{gap:1px}
+ #geoTabs button{font-size:12px;padding:7px 8px}
+ #geoTabs button small{font-size:10px}
+ #geoLegend{padding:10px 12px 3px;font-size:12px}
+ #geoLegend small{font-size:11px}
+ #geoAreas{padding:9px 11px 12px;max-height:121px}
+ #geoAreas button{font-size:12px;padding:5px 10px}
+ #geoDots button:before{height:6px;width:6px}
+ .geoCard{padding:15px}
+ .geoSpecies b{font-size:20px}
+ .geoSpecies{padding-bottom:12px}
+ #geoSummary{margin:14px 0}
+ #geoSummary h2{font-size:21px}
+ .fieldNote{padding:16px;margin-inline:0}.fieldNote p{font-size:15px}
+}
+@media(max-width:570px){
+ .geoMap{display:flex;flex-direction:column}
+ .geoZoom{margin-left:auto}
+ #geoTabs:has(button:nth-child(3)){flex:1 1 auto;justify-content:space-between}
+ #geoTabs:has(button:nth-child(3)) button{flex:1;white-space:nowrap}
+ #geoTabs:has(button:nth-child(3)) button{padding:8px 3px;gap:3px}
+ .geoZoom button:first-child,.geoZoom button:nth-child(2){display:none}
+ #geoCanvas{aspect-ratio:1.86}#geoCanvas svg{position:absolute;inset:0;object-fit:fill}
+}
+
+@media(max-width:385px){#geoTabs:has(button:nth-child(3)) small{display:none}}
