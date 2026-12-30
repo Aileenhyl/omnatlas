@@ -2,24 +2,48 @@
 
 **[打开万象志](https://aileenhyl.github.io/omnatlas/)**
 
-V1.9.2「自然影像」收录 **105,546 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+V1.9.3「自然影像」收录 **105,546 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+
+## V1.9.3 · 馆藏与观测补图
+
+[只看新增](https://aileenhyl.github.io/omnatlas/#gallery?fresh=1) · [陨石薄片](https://aileenhyl.github.io/omnatlas/#gallery?fresh=1&h=4&q=陨石薄片) · [小行星反演模型](https://aileenhyl.github.io/omnatlas/#gallery?type=model) · [署名与许可](https://aileenhyl.github.io/omnatlas/#credits)
+
+此次为 **1,034 条**原先缺图的记录补充主图。已有主图的条目由 82,602 条增至 **83,636 条**，占全库的 **79.2%**。按图鉴条目计算，包含图版、复原图、反演模型与已标明范围的观测视场。
+
+| 分馆 | 本次补图 | 已配图 / 总条目 | 仍缺主图 |
+| --- | ---: | ---: | ---: |
+| [宇宙天体](https://aileenhyl.github.io/omnatlas/#gallery?h=0&fresh=1) | 192 | 16,556 / 25,048 | 8,492 |
+| [动物世界](https://aileenhyl.github.io/omnatlas/#gallery?h=1&fresh=1) | 589 | 33,377 / 41,452 | 8,075 |
+| [植物王国](https://aileenhyl.github.io/omnatlas/#gallery?h=2&fresh=1) | 30 | 21,806 / 22,791 | 985 |
+| [真菌与微生物](https://aileenhyl.github.io/omnatlas/#gallery?h=3&fresh=1) | 168 | 3,928 / 5,478 | 1,550 |
+| [矿物与地质](https://aileenhyl.github.io/omnatlas/#gallery?h=4&fresh=1) | 20 | 3,851 / 6,323 | 2,472 |
+| [古生物](https://aileenhyl.github.io/omnatlas/#gallery?h=5&fresh=1) | 30 | 1,362 / 1,629 | 267 |
+| [地球与自然](https://aileenhyl.github.io/omnatlas/#gallery?h=6) | 0 | 2,593 / 2,593 | 0 |
+| [元素与物质](https://aileenhyl.github.io/omnatlas/#gallery?h=7&fresh=1) | 5 | 163 / 232 | 69 |
+| **合计** | **1,034** | **83,636 / 105,546** | **21,910** |
+
+- 生物主图来自 GBIF 对应的博物馆和物种观测记录、iNaturalist、Wikimedia Commons 及开放论文。标本照片可能只展示局部，多物种图版请看图注中的分图。科研图版和历史绘图在图注中单独标识。
+- [史密森尼开放馆藏](https://www.si.edu/openaccess)提供了广饶、宁强等六件陨石的单偏光显微影像。矿物、古生物还补入了馆藏与开放期刊图版。元素图中，钷展示其硝酸盐水合物，镄展示与镱形成的合金，均在图注明示。
+- [彗星观测](https://aileenhyl.github.io/omnatlas/#gallery?fresh=1&q=彗星)含 ZTF、NEOWISE、Spitzer、2MASS 及 SOHO (ESA & NASA) 等的资料。请按各图的档案与授权记录使用。致谢 [NASA/IPAC IRSA 及相关观测项目](https://irsa.ipac.caltech.edu/ack.html)，ZTF 影像服务 DOI 为 [10.26131/IRSA539](https://doi.org/10.26131/IRSA539)。
+- 小行星主图来自查理大学天文研究所的 [DAMIT](https://damit.cuni.cz/projects/damit/pages/about_damit)（Ďurech、Sidorin 与 Kaasalainen，2010，A&A 513, A46），采用 CC BY 4.0。按小行星编号、名称及模型编号匹配，保留模型档案和可查到的论文记录。图中明暗来自模拟光照，实际地形不能从中直接判定。
+- 新图逐条留有出处、署名和使用条件。原图由外站提供，访问速度与可用性会变化。分类鉴定和模型可能随研究更新，仍缺图的条目可继续查找可靠资料。
 
 ## V1.9.2 · 馆藏与观测影像
 
-[本次补图](https://aileenhyl.github.io/omnatlas/#gallery?fresh=1) · [定位 SOHO-1319](https://aileenhyl.github.io/omnatlas/#gallery?type=lasco&q=SOHO-1319) · [分馆统计](https://aileenhyl.github.io/omnatlas/#about) · [署名与许可](https://aileenhyl.github.io/omnatlas/#credits)
+[查看 V1.9.2 补图](https://aileenhyl.github.io/omnatlas/#browse?kind=images192) · [定位 SOHO-1319](https://aileenhyl.github.io/omnatlas/#gallery?type=lasco&q=SOHO-1319) · [分馆统计](https://aileenhyl.github.io/omnatlas/#about) · [署名与许可](https://aileenhyl.github.io/omnatlas/#credits)
 
 为 **3,212 条**原先缺图的记录补入主图。全库已有主图的条目从 79,390 条增至 **82,602 条**，覆盖率 **78.3%**。沿用原有统计口径，每个条目只计一次。主图包括实拍、标本、科研图版、复原图和标明范围的观测视场。
 
 | 分馆 | 本次补图 | 已配图 / 总条目 | 仍缺主图 |
 | --- | ---: | ---: | ---: |
-| [宇宙天体](https://aileenhyl.github.io/omnatlas/#gallery?h=0&fresh=1) | 1,289 | 16,364 / 25,048 | 8,684 |
-| [动物世界](https://aileenhyl.github.io/omnatlas/#gallery?h=1&fresh=1) | 988 | 32,788 / 41,452 | 8,664 |
-| [植物王国](https://aileenhyl.github.io/omnatlas/#gallery?h=2&fresh=1) | 648 | 21,776 / 22,791 | 1,015 |
-| [真菌与微生物](https://aileenhyl.github.io/omnatlas/#gallery?h=3&fresh=1) | 147 | 3,760 / 5,478 | 1,718 |
-| [矿物与地质](https://aileenhyl.github.io/omnatlas/#gallery?h=4&fresh=1) | 45 | 3,831 / 6,323 | 2,492 |
-| [古生物](https://aileenhyl.github.io/omnatlas/#gallery?h=5&fresh=1) | 87 | 1,332 / 1,629 | 297 |
+| [宇宙天体](https://aileenhyl.github.io/omnatlas/#browse?kind=images192&h=0) | 1,289 | 16,364 / 25,048 | 8,684 |
+| [动物世界](https://aileenhyl.github.io/omnatlas/#browse?kind=images192&h=1) | 988 | 32,788 / 41,452 | 8,664 |
+| [植物王国](https://aileenhyl.github.io/omnatlas/#browse?kind=images192&h=2) | 648 | 21,776 / 22,791 | 1,015 |
+| [真菌与微生物](https://aileenhyl.github.io/omnatlas/#browse?kind=images192&h=3) | 147 | 3,760 / 5,478 | 1,718 |
+| [矿物与地质](https://aileenhyl.github.io/omnatlas/#browse?kind=images192&h=4) | 45 | 3,831 / 6,323 | 2,492 |
+| [古生物](https://aileenhyl.github.io/omnatlas/#browse?kind=images192&h=5) | 87 | 1,332 / 1,629 | 297 |
 | [地球与自然](https://aileenhyl.github.io/omnatlas/#gallery?h=6) | 0 | 2,593 / 2,593 | 0 |
-| [元素与物质](https://aileenhyl.github.io/omnatlas/#gallery?h=7&fresh=1) | 8 | 158 / 232 | 74 |
+| [元素与物质](https://aileenhyl.github.io/omnatlas/#browse?kind=images192&h=7) | 8 | 158 / 232 | 74 |
 | **合计** | **3,212** | **82,602 / 105,546** | **22,944** |
 
 - [彗星观测视场](https://aileenhyl.github.io/omnatlas/#gallery?type=lasco)收录 1,268 条。按 [NRL Sungrazer 项目](https://sungrazer.nrl.navy.mil/soho-discoveries) 的编号、时间、相机和位置对应到 SOHO (ESA & NASA) 的 LASCO 影像。点开大图可放大定位，隐藏圆环可看原始画面。坐标仅供科普辨认，部分目标微弱，不能据此判定大小或亮度。影像按 [SOHO 使用说明](https://soho.nascom.nasa.gov/data/summary/copyright.html) 用于非商业科普。

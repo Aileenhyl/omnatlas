@@ -125,3 +125,10 @@ img[data-img]:is([alt*="复原插画"],[alt*="结构图解"],[alt*="骨骼与复
 
 #zoom:has(.plate192 .noImage) .locate192{display:none}
 @media (min-height:780px) and (max-width:620px){#zoom.g14-dialog:has(.plate192) figcaption{max-height:29dvh}}
+
+.g19pic img[alt*="形状反演"],.visual img[alt*="形状反演"],.g19pic img[alt*="馆藏标本"],.g19pic img[alt*="论文图版"]{object-fit:contain}
+.g19pic:has(img[alt*="形状反演"]),.visual:has(img[alt*="形状反演"]){background:#000}
+
+@media(max-width:710px) and (min-height:580px){
+ #zoom.g14-dialog:has([data-source193]) figcaption{max-height:min(38dvh,282px);overflow-wrap:anywhere}
+}
