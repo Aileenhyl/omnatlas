@@ -140,7 +140,8 @@ window.omniZoom14=(()=>{
    dlg.removeEventListener('close',close);dlg.removeEventListener('keydown',keys)
   }
   function close(){if(!dlg.open)cleanup()}
-  mounted.set(dlg,cleanup);dlg.addEventListener('close',close);dlg.addEventListener('keydown',keys)
+  mounted.set(dlg,cleanup);dlg.addEventListener('close',close);dlg.addEventListener('keydown',keys);
+  return controls
  }
  return {bind,frame,dialog}
 })();

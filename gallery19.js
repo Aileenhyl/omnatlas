@@ -1,12 +1,13 @@
 'use strict';
 // 只索引有来源的图像。独立于全站的搜索、分页和排序。
 const gallery19=(()=>{
- const types=[['','全部影像类型'],['photo','实物与观测影像'],['sky','近红外天区图'],['ground','卫星区域图'],['art','插画与图解']];
- const terms=[['','全部许可与来源'],['zero','CC0'],['by','CC BY'],['sa','CC BY-SA'],['pd','公有领域标记'],['fal','自由艺术许可'],['source','机构使用说明']];
+ const types=[['','全部影像类型'],['photo','实物与观测影像'],['lasco','彗星观测视场'],['sky','近红外天区图'],['ground','卫星区域图'],['art','插画与图解']];
+ const terms=[['','全部许可与来源'],['zero','CC0'],['by','CC BY'],['sa','CC BY-SA'],['pd','公有领域标记'],['fal','自由艺术许可'],['soho','SOHO 教育与非商业使用'],['source','其他机构使用说明']];
  const tags={sky:'天区图',ground:'区域图',art:'插画与图解'};
- const type=r=>r.field19||(isArt(r)?'art':'photo');
+ const type=r=>r.plate192?'lasco':r.field19||(isArt(r)?'art':'photo');
  function license(r){
   const l=r.m[2],u=r.m[4]||'';
+  if(r.plate192)return 'soho';
   if(l.startsWith('FAL'))return 'fal';
   if(/CC0/.test(l)||u.includes('/zero/'))return 'zero';
   if(/CC BY-SA/.test(l)||u.includes('/by-sa/'))return 'sa';
@@ -15,6 +16,11 @@ const gallery19=(()=>{
   return 'source'
  }
  function label(r){
+  if(r.plate192)return '彗星定位';
+  if(r.image192&&r.kind.includes('模型对照'))return '观测与模型';
+  if(r.image192&&/翻模|复制品/.test(r.kind))return '复制品';
+  if(r.image192&&r.kind.includes('骨架展陈'))return '骨架展陈';
+  if(r.image192&&r.reconstruction19)return r.kind.includes('历史')?'历史图版':r.kind.includes('图版')?'科研图版':'插画与图解';
   if(r.field19)return tags[r.field19];
   if(r.reconstruction19)return /结构/.test(r.kind)?'结构图解':/插画/.test(r.kind)?'复原插画':'复原示意';
   return isArt(r)?'艺术想象图':''
@@ -48,7 +54,7 @@ const gallery19=(()=>{
   const buckets=halls.map(()=>[]);
   let total=0;
   for(const r of order){
-   if(!r.m||fresh&&!r.image191||state.type&&type(r)!==state.type||state.lic&&license(r)!==state.lic)continue;
+   if(!r.m||fresh&&!r.image192||state.type&&type(r)!==state.type||state.lic&&license(r)!==state.lic)continue;
    if(words.length){
     const line=norm([r.n,r.e,r.a,r.c,r.kind,r.m[1],r.artTitle,r.f.星表编号,r.f.元素符号,r.f.梅西耶编号].join('|'));
     if(!words.every(w=>line.includes(w)))continue
@@ -56,8 +62,9 @@ const gallery19=(()=>{
    buckets[r.h].push(r);total++
   }
   results=current<0?mix(buckets):mix([buckets[current]]);
+  if(state.type==='lasco')results.sort((a,b)=>a.plate192.rank-b.plate192.rank);
   const active=fresh||query||state.type||state.lic||current>=0;
-  const info=state.type==='sky'?'2MASS 近红外合成图以星表位置为中心，视场中的暗弱目标未必可见。':state.type==='ground'?'NASA 蓝色弹珠合成图叠加地形与水深晕渲，以地理代表点附近取景。':state.type==='art'?'复原形态和色彩包含推测，点开图片可核对原作与署名。':'点图片看大图，点名称读图鉴。天区图和区域图按坐标取景，部分影像需联网加载。';
+  const info=state.type==='lasco'?'圆环按档案坐标标出彗星位置。点开可定位、隐藏标记或核对原始记录，暗弱目标可能难以分辨。':state.type==='sky'?'2MASS 近红外合成图以星表位置为中心，视场中的暗弱目标未必可见。':state.type==='ground'?'NASA 蓝色弹珠合成图叠加地形与水深晕渲，以地理代表点附近取景。':state.type==='art'?'含图版、插画和复原图。复原形态和色彩包含推测。':'点图片看大图，点名称读图鉴。天区图和区域图按坐标取景，部分影像需联网加载。';
   app.innerHTML=`<div class="wrap page g19">${heading('影像图库')}
     <div class="pagehead"><div><h1>影像图库</h1><p>${info}</p></div><a href="#credits" class="linebtn">${I('info',17)}署名与许可</a></div>
     <div class="g19halls" aria-label="按分馆筛选">${['全部',...halls].map((name,i)=>`<a href="${esc(routeLink({h:i?i-1:null}))}" ${current===i-1?'aria-current="true"':''}>${I(i?marks[i-1]:'grid',20)}<span>${name}<small>${num(i?buckets[i-1].length:total)}</small></span></a>`).join('')}</div>

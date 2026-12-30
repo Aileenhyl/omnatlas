@@ -2,24 +2,47 @@
 
 **[打开万象志](https://aileenhyl.github.io/omnatlas/)**
 
-V1.9.1「自然影像」收录 **105,546 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+V1.9.2「自然影像」收录 **105,546 条记录**，覆盖八个分馆。可按中文名、别名、学名、化学式、天体编号搜索，也可将 2 至 4 条记录并排对比。收藏和浏览足迹保存在当前浏览器中。
+
+## V1.9.2 · 馆藏与观测影像
+
+[本次补图](https://aileenhyl.github.io/omnatlas/#gallery?fresh=1) · [定位 SOHO-1319](https://aileenhyl.github.io/omnatlas/#gallery?type=lasco&q=SOHO-1319) · [分馆统计](https://aileenhyl.github.io/omnatlas/#about) · [署名与许可](https://aileenhyl.github.io/omnatlas/#credits)
+
+为 **3,212 条**原先缺图的记录补入主图。全库已有主图的条目从 79,390 条增至 **82,602 条**，覆盖率 **78.3%**。沿用原有统计口径，每个条目只计一次。主图包括实拍、标本、科研图版、复原图和标明范围的观测视场。
+
+| 分馆 | 本次补图 | 已配图 / 总条目 | 仍缺主图 |
+| --- | ---: | ---: | ---: |
+| [宇宙天体](https://aileenhyl.github.io/omnatlas/#gallery?h=0&fresh=1) | 1,289 | 16,364 / 25,048 | 8,684 |
+| [动物世界](https://aileenhyl.github.io/omnatlas/#gallery?h=1&fresh=1) | 988 | 32,788 / 41,452 | 8,664 |
+| [植物王国](https://aileenhyl.github.io/omnatlas/#gallery?h=2&fresh=1) | 648 | 21,776 / 22,791 | 1,015 |
+| [真菌与微生物](https://aileenhyl.github.io/omnatlas/#gallery?h=3&fresh=1) | 147 | 3,760 / 5,478 | 1,718 |
+| [矿物与地质](https://aileenhyl.github.io/omnatlas/#gallery?h=4&fresh=1) | 45 | 3,831 / 6,323 | 2,492 |
+| [古生物](https://aileenhyl.github.io/omnatlas/#gallery?h=5&fresh=1) | 87 | 1,332 / 1,629 | 297 |
+| [地球与自然](https://aileenhyl.github.io/omnatlas/#gallery?h=6) | 0 | 2,593 / 2,593 | 0 |
+| [元素与物质](https://aileenhyl.github.io/omnatlas/#gallery?h=7&fresh=1) | 8 | 158 / 232 | 74 |
+| **合计** | **3,212** | **82,602 / 105,546** | **22,944** |
+
+- [彗星观测视场](https://aileenhyl.github.io/omnatlas/#gallery?type=lasco)收录 1,268 条。按 [NRL Sungrazer 项目](https://sungrazer.nrl.navy.mil/soho-discoveries) 的编号、时间、相机和位置对应到 SOHO (ESA & NASA) 的 LASCO 影像。点开大图可放大定位，隐藏圆环可看原始画面。坐标仅供科普辨认，部分目标微弱，不能据此判定大小或亮度。影像按 [SOHO 使用说明](https://soho.nascom.nasa.gov/data/summary/copyright.html) 用于非商业科普。
+- 生物部分使用 GBIF 收录的标本馆、博物馆和观测资料，以及 iNaturalist 和 Wikimedia Commons 的逐图授权信息。按学名和分类记录匹配。科级归属有分歧的记录附有说明。标本可能只显示局部，真菌等照片可含寄主和病征。
+- 矿物及古生物补入《Mineralogical Magazine》《European Journal of Mineralogy》《Minerals》和 PubMed Central 收录的开放论文图版，以及馆藏标本、翻模和展陈照片。通过原文图号核对相关分图和共生矿物。另补充小行星观测与模型对照、物质样品和显微影像。
+- 新增主图通过原站或其媒体服务在线加载。署名、原图出处与使用条件可逐条查看。各图保留各自许可，站点代码的许可不适用于外部作品。已逐条检查新增记录的来源和授权字段，抽验图片加载与画面内容，外链仍可能失效。剩余空缺保留待核，未用近缘种或其他对象替代。
 
 ## V1.9.1 · 主图补录
 
-[只看这次补图](https://aileenhyl.github.io/omnatlas/#gallery?fresh=1) · [各馆配图统计](https://aileenhyl.github.io/omnatlas/#about) · [核对署名和使用条件](https://aileenhyl.github.io/omnatlas/#credits)
+[查看 V1.9.1 补图](https://aileenhyl.github.io/omnatlas/#browse?kind=images191) · [各馆配图统计](https://aileenhyl.github.io/omnatlas/#about) · [核对署名和使用条件](https://aileenhyl.github.io/omnatlas/#credits)
 
 本次为 **9,817 条**原先缺图的记录补入主图，沿用原条目链接。已有主图的记录从 69,573 条增至 **79,390 条**，占名录的 **75.2%**。覆盖率沿用 V1.9 的统计方法，包含已标明类型的天区图、区域图、图解和复原图。仅有元素符号、结构式或占位图的条目不计入。
 
 | 分馆 | 本次补图 | 已配图 / 总条目 | 仍缺主图 |
 | --- | ---: | ---: | ---: |
-| [宇宙天体](https://aileenhyl.github.io/omnatlas/#gallery?h=0&fresh=1) | 246 | 15,075 / 25,048 | 9,973 |
-| [动物世界](https://aileenhyl.github.io/omnatlas/#gallery?h=1&fresh=1) | 4,347 | 31,800 / 41,452 | 9,652 |
-| [植物王国](https://aileenhyl.github.io/omnatlas/#gallery?h=2&fresh=1) | 3,391 | 21,128 / 22,791 | 1,663 |
-| [真菌与微生物](https://aileenhyl.github.io/omnatlas/#gallery?h=3&fresh=1) | 528 | 3,613 / 5,478 | 1,865 |
-| [矿物与地质](https://aileenhyl.github.io/omnatlas/#gallery?h=4&fresh=1) | 1,114 | 3,786 / 6,323 | 2,537 |
-| [古生物](https://aileenhyl.github.io/omnatlas/#gallery?h=5&fresh=1) | 75 | 1,245 / 1,629 | 384 |
+| [宇宙天体](https://aileenhyl.github.io/omnatlas/#browse?kind=images191&h=0) | 246 | 15,075 / 25,048 | 9,973 |
+| [动物世界](https://aileenhyl.github.io/omnatlas/#browse?kind=images191&h=1) | 4,347 | 31,800 / 41,452 | 9,652 |
+| [植物王国](https://aileenhyl.github.io/omnatlas/#browse?kind=images191&h=2) | 3,391 | 21,128 / 22,791 | 1,663 |
+| [真菌与微生物](https://aileenhyl.github.io/omnatlas/#browse?kind=images191&h=3) | 528 | 3,613 / 5,478 | 1,865 |
+| [矿物与地质](https://aileenhyl.github.io/omnatlas/#browse?kind=images191&h=4) | 1,114 | 3,786 / 6,323 | 2,537 |
+| [古生物](https://aileenhyl.github.io/omnatlas/#browse?kind=images191&h=5) | 75 | 1,245 / 1,629 | 384 |
 | [地球与自然](https://aileenhyl.github.io/omnatlas/#gallery?h=6) | 0 | 2,593 / 2,593 | 0 |
-| [元素与物质](https://aileenhyl.github.io/omnatlas/#gallery?h=7&fresh=1) | 116 | 150 / 232 | 82 |
+| [元素与物质](https://aileenhyl.github.io/omnatlas/#browse?kind=images191&h=7) | 116 | 150 / 232 | 82 |
 | **合计** | **9,817** | **79,390 / 105,546** | **26,156** |
 
 - 生物图像来自 iNaturalist、GBIF 馆藏或观测档案与 Wikimedia Commons。按学名或分类标识匹配，亚种和馆藏标本在图注里区分。矿物标本可能伴有其他矿物，化石按属对应，骨架展陈可能含复制件。

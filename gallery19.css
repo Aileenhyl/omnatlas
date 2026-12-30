@@ -103,3 +103,25 @@ img[data-img]:is([alt*="复原插画"],[alt*="结构图解"],[alt*="骨骼与复
 .audit191 meter::-webkit-meter-bar{background:#2a3548;border:none}
 .audit191 meter::-webkit-meter-optimum-value{background:#9ccfc4}
 @media(max-width:740px){.audit191{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.audit191>a{padding:10px}.audit191 b{font-size:14px}}
+
+/* Keep a separate marker over the original square LASCO field. */
+.plate192{display:block;position:relative;height:100%;aspect-ratio:1;width:auto;max-width:100%;margin:auto;font-style:normal}
+.visual .plate192{position:absolute;inset:0}
+.g19pic .plate192 img,.visual .plate192 img,#zoom .plate192 img{display:block;width:100%;height:100%;max-height:none;max-width:none;object-fit:contain;transform:none!important}
+.mark192{display:block;position:absolute;left:var(--x);top:var(--y);width:max(9px,3.5%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #ffe4a3;box-shadow:0 0 0 1px #080b17aa;pointer-events:none}
+.plate192 .noImage+.mark192{display:none}
+#zoom.g14-dialog .g14-inner .wideDiagram.plate192{width:min(84vw,51dvh,820px);height:auto;padding:0;max-height:none;aspect-ratio:1}
+#zoom .plate192 .noImage{min-width:0;width:100%;height:100%;min-height:0}
+#zoom .plate192 .mark192{border-color:#fff2ac;box-shadow:0 0 0 .65px #111827b0}
+.locate192{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 2px;font-size:13px}
+.locate192 button{display:flex;gap:6px;align-items:center;justify-content:center;background:#152434;border:1px solid #354957;border-radius:9px;min-height:33px;color:var(--ink);padding:3px 12px}
+.locate192 [data-aim]{color:var(--gold)}
+.locate192 small{font-variant-numeric:tabular-nums;color:#acc1d4;margin-left:5px}
+@media(max-width:620px),(max-height:560px){.locate192 small{display:none}}
+@media(max-height:620px){#zoom.g14-dialog .g14-inner .wideDiagram.plate192{width:min(80vw,37dvh)}}
+@media(max-height:480px) and (orientation:landscape){#zoom.g14-dialog:has(.plate192){overflow:auto}.locate192{margin:2px auto}.locate192 button{min-height:28px}}
+.rowlist .plate192{height:auto;width:100%}
+.g19tile.h4 .g19pic img[alt*="显微"],.g19tile .g19pic img[alt*="图版"],.tile .visual img[alt*="图版"]{object-fit:contain}
+
+#zoom:has(.plate192 .noImage) .locate192{display:none}
+@media (min-height:780px) and (max-width:620px){#zoom.g14-dialog:has(.plate192) figcaption{max-height:29dvh}}
